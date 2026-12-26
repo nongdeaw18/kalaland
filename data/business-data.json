@@ -1,0 +1,22 @@
+{
+  "businesses": [
+    { "id": "amulet_shop", "name": "สำนักอาจารย์ดังและวัตถุมงคล", "track": "ความเชื่อ", "price": 15000, "income": 2200, "reqPartnerLv": 0, "heat": 0, "img": "assets/businesses/amulet_shop.jpg" },
+    { "id": "tutor_hub", "name": "สถาบันกวดวิชาและใบเซอร์เร่งด่วน", "track": "บริษัท", "price": 18000, "income": 2600, "reqPartnerLv": 1, "heat": 0, "img": "assets/businesses/tutor_hub.jpg" },
+    { "id": "cafe_studio", "name": "สตูดิโอไลฟ์สดและปั่นกระแส", "track": "สื่อและกระแสสังคม", "price": 22000, "income": 3200, "reqPartnerLv": 1, "heat": 1, "img": "assets/businesses/cafe_studio.jpg" },
+    { "id": "online_shop", "name": "โกดังรับเหมาและขนส่งล็อตพิเศษ", "track": "ช่างและผู้รับเหมา", "price": 35000, "income": 4800, "reqPartnerLv": 2, "heat": 3, "img": "assets/businesses/online_shop.jpg" },
+    { "id": "beauty_clinic", "name": "คลินิกความงามและสูตรลับเฉพาะ", "track": "บริษัท", "price": 42000, "income": 5600, "reqPartnerLv": 3, "heat": 1, "img": "assets/businesses/beauty_clinic.jpg" },
+    { "id": "media_agency", "name": "เพจข่าวดังและเอเจนซี่คุมกระแส", "track": "สื่อและกระแสสังคม", "price": 48000, "income": 6800, "reqPartnerLv": 3, "heat": 2, "img": "assets/businesses/media_agency.jpg" },
+    { "id": "fortune_pavilion", "name": "ตำหนักพยากรณ์และพิธีแก้กรรม", "track": "ความเชื่อ", "price": 52000, "income": 7200, "reqPartnerLv": 4, "heat": 1, "img": "assets/businesses/fortune_pavilion.jpg" },
+    { "id": "night_lounge", "name": "เลานจ์ VIP และห้องรับรองผู้ใหญ่", "track": "เจ้าหน้าที่รัฐ", "price": 58000, "income": 8400, "reqPartnerLv": 4, "heat": 5, "img": "assets/businesses/night_lounge.jpg" },
+    { "id": "grey_finance", "name": "บริษัทเคลียร์บัญชีและสินเชื่อดอกลอย", "track": "ทุนเทาและโลกมืด", "price": 78000, "income": 11200, "reqPartnerLv": 5, "heat": 7, "img": "assets/businesses/grey_finance.jpg" },
+    { "id": "underground_casino", "name": "เครือข่ายเว็บพนันและบ่อนครบวงจร", "track": "ทุนเทาและโลกมืด", "price": 110000, "income": 16000, "reqPartnerLv": 6, "heat": 10, "img": "assets/businesses/underground_casino.jpg" }
+  ],
+  "offers": [
+    { "id": 50001, "npc": 7, "img": "assets/npcs/35.webp", "name": "แอดมินเพจดัง · ปั่นกระแส", "ask": "ช่วยโปรโมทแคมเปญลับยอดวิวพุ่ง เดี๋ยวแบ่งเปอร์เซ็นต์ให้", "rate": 1800, "risk": 2, "track": "สื่อและกระแสสังคม" },
+    { "id": 50002, "npc": 1, "img": "assets/npcs/51.webp", "name": "ผู้จัดการฝ่ายจัดซื้อ · ดีลบริษัท", "ask": "มีงานซัพพลายเออร์ด่วน แค่เซ็นรับรองก็รับค่าคอมทันที", "rate": 2100, "risk": 1, "track": "บริษัท" },
+    { "id": 50003, "npc": 12, "img": "assets/npcs/71.webp", "name": "หมอดูไพ่ยิปซี · ศรัทธา", "ask": "ชวนเปิดเพจดูดวงและปล่อยเครื่องรางรุ่นลิมิเต็ด", "rate": 2400, "risk": 2, "track": "ความเชื่อ" },
+    { "id": 50004, "npc": 8, "img": "assets/npcs/12.webp", "name": "ผู้รับเหมาใหญ่ · งานประมูล", "ask": "มีงานยื่นซองประมูลพื้นที่ ขอคนช่วยประสานเอกสารหน้างาน", "rate": 3800, "risk": 6, "track": "ช่างและผู้รับเหมา" },
+    { "id": 50005, "npc": 0, "img": "assets/npcs/face_01.png", "name": "หัวหน้าฝ่าย · ประสานโครงการ", "ask": "ช่วยเร่งเอกสารอนุมัติงบประมาณ เดี๋ยวมีค่าน้ำชาตอบแทน", "rate": 3400, "risk": 4, "track": "เจ้าหน้าที่รัฐ" },
+    { "id": 50006, "npc": 10, "img": "assets/npcs/46.webp", "name": "เจ้ามือรายใหญ่ · ทุนเทา", "ask": "ชวนถือหุ้นเว็บพนันและคนหมุนเงินนอกระบบ กำไรเน้นๆ", "rate": 4500, "risk": 10, "track": "ทุนเทาและโลกมืด" }
+  ]
+}

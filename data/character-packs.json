@@ -1,0 +1,46 @@
+[
+  {
+    "id": "pack_female_1",
+    "setNo": 1,
+    "gender": "female",
+    "name": "ชุดที่ 1 · แฟชั่นเริ่มต้น (หญิง)",
+    "isBuiltin": true,
+    "enabled": true,
+    "syncToShop": false,
+    "slimImg": "assets/slim.png",
+    "normalImg": "assets/normal.png",
+    "curveImg": "assets/curve.png",
+    "headsImg": "assets/heads.png",
+    "hairNames": ["ลอนยาว","บ๊อบหน้าม้า","หางม้าสูง","มวยสูง","ตรงหน้าม้า","พิกซี่","มวยคู่","เปียข้าง","บ๊อบลอน","ครึ่งหัวผูกโบ"],
+    "outfits": [
+      { "slot": 0, "name": "สูทชมพู", "price": 0, "beauty": 0, "energy": 0, "iq": 0, "luck": 0 },
+      { "slot": 1, "name": "เดรสปาร์ตี้", "price": 15000, "beauty": 6, "energy": 0, "iq": 0, "luck": 2 },
+      { "slot": 2, "name": "เจ้าหญิง VIP", "price": 35000, "beauty": 12, "energy": 0, "iq": 2, "luck": 4 },
+      { "slot": 3, "name": "เสื้อยืดและยีนส์", "price": 6000, "beauty": 2, "energy": 4, "iq": 0, "luck": 0 },
+      { "slot": 4, "name": "สูทผู้บริหาร", "price": 28000, "beauty": 8, "energy": 0, "iq": 6, "luck": 0 },
+      { "slot": 5, "name": "ชุดกีฬา", "price": 8500, "beauty": 1, "energy": 8, "iq": 0, "luck": 0 }
+    ]
+  },
+  {
+    "id": "pack_male_1",
+    "setNo": 1,
+    "gender": "male",
+    "name": "ชุดที่ 1 · แฟชั่นเริ่มต้น (ชาย)",
+    "isBuiltin": true,
+    "enabled": true,
+    "syncToShop": false,
+    "slimImg": "assets/slim_male.png?v=3",
+    "normalImg": "assets/normal_male.png?v=3",
+    "curveImg": "assets/curve_male.png?v=3",
+    "headsImg": "assets/heads_male.png",
+    "hairNames": ["สลิคแบ็คเรียบหรู","หน้าม้าเกาหลี","ปัดข้างคอมม่า","แสกกลางลอนเซอร์","สกินเฟดสั้น","แสกกลางละมุน","ดัดหยิกวอลลุ่ม","มัดจุกอันเดอร์คัต","รองทรงมีเครา","ผมยาวประบ่าเท่"],
+    "outfits": [
+      { "slot": 0, "name": "สตรีทเสื้อยืดยีนส์", "price": 0, "beauty": 0, "energy": 0, "iq": 0, "luck": 0 },
+      { "slot": 1, "name": "สูทผู้บริหารกรมท่า", "price": 15000, "beauty": 6, "energy": 0, "iq": 4, "luck": 2 },
+      { "slot": 2, "name": "สูทดำ VIP", "price": 35000, "beauty": 12, "energy": 0, "iq": 4, "luck": 4 },
+      { "slot": 3, "name": "ชุดวอร์มสปอร์ตเขียว", "price": 6000, "beauty": 2, "energy": 6, "iq": 0, "luck": 0 },
+      { "slot": 4, "name": "สตรีทออลแบล็ก", "price": 28000, "beauty": 8, "energy": 4, "iq": 2, "luck": 2 },
+      { "slot": 5, "name": "สปอร์ตไนท์มิดไนท์", "price": 8500, "beauty": 3, "energy": 8, "iq": 0, "luck": 0 }
+    ]
+  }
+]

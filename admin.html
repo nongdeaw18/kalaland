@@ -1,0 +1,3122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>กะลาแลนด์ — Admin Dashboard (Landscape)</title>
+  <style>
+    :root {
+      --bg-overlay: rgba(15, 23, 42, 0.80);
+      --panel: rgba(30, 41, 59, 0.93);
+      --panel-dark: rgba(15, 23, 42, 0.86);
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background-color: #0f172a;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .backdrop {
+      min-height: 100vh;
+      background: var(--bg-overlay);
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 17px; }
+    .toolbar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    button, .btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #0369a1; }
+    button.good { background: #15803d; border-color: #166534; }
+    button.warn { background: #b45309; border-color: #92400e; }
+    button.danger { background: #991b1b; border-color: #7f1d1d; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 9px 18px;
+      background: rgba(15, 23, 42, 0.78);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    /* 4-Column Landscape Master-Detail Workspace */
+    main.workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 205px 265px minmax(340px, 1fr) 305px;
+      gap: 12px;
+      padding: 12px 16px;
+      align-items: start;
+    }
+    @media (max-width: 1240px) {
+      main.workspace {
+        grid-template-columns: 185px 240px 1fr;
+      }
+      #previewPanel {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 860px) {
+      main.workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .col-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Column 1: Category Sidebar */
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 74vh;
+      overflow-y: auto;
+    }
+    .cat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--panel-dark);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-btn:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.10); }
+    .cat-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+    .cat-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cat-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .cat-btn.active .cat-count {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    /* Column 2: Filtered Item List */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 66vh;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .list-item {
+      background: var(--panel-dark);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .list-item:hover { border-color: var(--accent); }
+    .list-item.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+    .list-item.disabled { opacity: 0.5; }
+    .list-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+    .list-meta { flex: 1; min-width: 0; }
+    .list-title {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .list-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Column 3: Detail Editor */
+    .editor-scroll {
+      max-height: 75vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--panel-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .card.disabled { opacity: 0.65; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+    textarea { resize: vertical; min-height: 56px; }
+    label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #334155;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .badge.good { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .badge.bad { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge.unexpected { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+    .badge.info { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+
+    /* Pill Toggle Switch */
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      margin: 0;
+      font-size: 11px;
+      color: var(--text);
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background: #475569;
+      border-radius: 999px;
+      transition: background 0.18s;
+      border: 1px solid var(--border);
+    }
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 2px;
+      top: 2px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.18s;
+    }
+    .switch input:checked + .switch-slider {
+      background: var(--good);
+      border-color: #16a34a;
+    }
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(16px);
+    }
+
+    /* Range Sliders */
+    .slider-field {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .slider-val {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 11px;
+      background: rgba(56, 189, 248, 0.14);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .slider-field input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 16px;
+    }
+    .drawer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .stat-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stat-drawer.collapsed { display: none; }
+
+    /* Track Matchup Toggle Chips */
+    .matchup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .matchup-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .matchup-item.is-counter { border-color: rgba(239, 68, 68, 0.55); background: rgba(127, 29, 29, 0.25); }
+    .matchup-item.is-synergy { border-color: rgba(34, 197, 94, 0.55); background: rgba(20, 83, 45, 0.25); }
+    .summary-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* Column 4: Mobile Live Preview */
+    .phone {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      height: 500px;
+      border: 7px solid #020617;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 6px;
+      border-radius: 10px;
+      font-size: 10px;
+      text-align: center;
+    }
+    .bubble-preview {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+    .bubble-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .bubble-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .asset-grid {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .asset-item {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .asset-item:hover { border-color: var(--accent); }
+    .asset-item img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #020617;
+    }
+    .asset-item span {
+      font-size: 10px;
+      color: var(--muted);
+      width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop">
+    <header>
+      <div>
+        <h1>🎮 กะลาแลนด์ — Admin Dashboard (แนวนอน)</h1>
+        <div style="font-size:11px;color:var(--muted);">แยกหมวดหมู่ชัดเจน: คอลัมน์ 1 เลือกหมวด · คอลัมน์ 2 เลือกรายการ · คอลัมน์ 3 แก้ไขสถานะ/สไลด์/สุ่มค่า</div>
+      </div>
+      <div class="toolbar">
+        <div id="playerDisplayWrap" style="display:flex;align-items:center;gap:6px;background:#0f172a;border:1px solid var(--border);padding:4px 8px;border-radius:8px;">
+          <img id="playerDisplayThumb" src="" alt="" style="width:26px;height:26px;object-fit:cover;border-radius:50%;display:none;border:1px solid var(--accent);" />
+          <span id="playerDisplayStatus" style="font-size:11px;color:var(--muted);">Display ผู้เล่น: ค่าเริ่มต้น</span>
+          <label class="btn" style="margin:0;padding:4px 7px;font-size:11px;color:var(--text);">
+            👤 รูปผู้เล่น
+            <input type="file" id="playerDisplayInput" accept="image/*" class="hidden" />
+          </label>
+          <button type="button" id="pickPlayerDisplayBtn" style="padding:4px 7px;font-size:11px;">🗂️</button>
+          <button type="button" id="resetPlayerDisplayBtn" style="padding:4px 7px;font-size:11px;">รีเซ็ต</button>
+        </div>
+        <div id="adminBgPreviewWrap" style="display:flex;align-items:center;gap:6px;background:#0f172a;border:1px solid var(--border);padding:4px 8px;border-radius:8px;">
+          <img id="adminBgThumb" src="" alt="" style="width:32px;height:22px;object-fit:cover;border-radius:4px;display:none;border:1px solid var(--border);" />
+          <span id="adminBgStatus" style="font-size:11px;color:var(--muted);">ไม่มีพื้นหลัง</span>
+        </div>
+        <label class="btn" style="margin:0;color:var(--text);">
+          🖼️ พื้นหลังแอดมิน
+          <input type="file" id="adminBgInput" accept="image/*" class="hidden" />
+        </label>
+        <button id="pickAdminBgBtn">🗂️ คลังพื้นหลัง</button>
+        <button id="resetAdminBgBtn">รีเซ็ต</button>
+        <button class="warn" id="randomItemBtn">🎲 สุ่มสร้างรายการใหม่</button>
+        <button class="primary" id="addIntegrityBtn" title="เพิ่มไอเทม + ตรวจและซ่อมความสมบูรณ์ของข้อมูล">🛡️ Add Integrity</button>
+        <button class="primary" id="saveLocalBtn">💾 บันทึกเข้าเกม</button>
+        <button class="good" id="exportJsonBtn">📦 Export JSON + รูป</button>
+        <label class="btn" style="margin:0;color:var(--text);">
+          📂 นำเข้า JSON
+          <input type="file" id="importJsonInput" accept="application/json" class="hidden" />
+        </label>
+        <button id="resetCacheBtn" title="ล้างแคชในเครื่องและโหลดจาก data/ ใหม่">🧹 โหลด data/ ใหม่</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="careers">👤 อาชีพ & NPC (Bubble)</button>
+      <button class="tab-btn" data-tab="events">⚡ Event (ดี / ไม่ดี / เหนือความคาดหมาย)</button>
+      <button class="tab-btn" data-tab="eventDirector">🎛️ ควบคุมการสุ่ม Event</button>
+      <button class="tab-btn" data-tab="items">💍 ไอเทมเสริม (30 ชิ้น)</button>
+      <button class="tab-btn" data-tab="businessUpgrades">🏢 ของแต่งกิจการ (10 ชิ้น)</button>
+      <button class="tab-btn" data-tab="characterPacks">👗 ชุดตัวละคร & แฟชั่น</button>
+      <button class="tab-btn" data-tab="identities">🪪 เลือกตัวละคร</button>
+      <button class="tab-btn" data-tab="tracks">🧭 6 หมวดหลัก (แพ้ทาง / เกื้อหนุน)</button>
+    </div>
+
+    <main class="workspace">
+      <!-- Column 1: Category Selector -->
+      <aside class="panel" id="categoryPanel">
+        <div class="col-title">
+          <span id="catColTitle">📂 1. เลือกหมวดหมู่</span>
+        </div>
+        <div id="categoryList" class="cat-list"></div>
+      </aside>
+
+      <!-- Column 2: Filtered Item List -->
+      <section class="panel" id="listPanel">
+        <div class="col-title">
+          <span id="listColTitle">📋 2. รายการในหมวด</span>
+          <span class="badge info" id="listCountBadge">0</span>
+        </div>
+        <div id="listControls" style="display:flex;flex-direction:column;gap:6px;">
+          <input type="text" id="searchInput" placeholder="ค้นหาชื่อ / บทพูด / Event..." />
+          <div class="row" style="gap:6px;">
+            <select id="levelFilter" style="flex:1;">
+              <option value="">ทุกเลเวล</option>
+              <option value="1">Lv.1</option>
+              <option value="2">Lv.2</option>
+              <option value="3">Lv.3</option>
+              <option value="4">Lv.4</option>
+              <option value="5">Lv.5</option>
+            </select>
+            <button class="primary" id="addItemBtn" style="white-space:nowrap;">+ เพิ่มใหม่</button>
+          </div>
+        </div>
+        <div id="contentList" class="item-list"></div>
+      </section>
+
+      <!-- Column 3: Full Detail Editor -->
+      <section class="panel" id="editorPanel">
+        <div class="col-title">
+          <span id="editorColTitle">✏️ 3. แก้ไขรายละเอียด & สถานะ</span>
+        </div>
+        <div id="editorContainer" class="editor-scroll"></div>
+      </section>
+
+      <!-- Column 4: Live Mobile Preview -->
+      <aside class="panel" id="previewPanel">
+        <div class="col-title">
+          <span>📱 Live Preview</span>
+          <span class="badge" id="previewTypeBadge">Bubble</span>
+        </div>
+        <div class="phone" id="phonePreview">
+          <div class="hud">
+            <div>อดทน<br><strong>80</strong></div>
+            <div>ฉลาด<br><strong>55</strong></div>
+            <div>ดวง<br><strong>40</strong></div>
+            <div>เสน่ห์<br><strong>60</strong></div>
+          </div>
+
+          <div style="display:flex;justify-content:center;align-items:center;min-height:100px;">
+            <img id="previewPlayerAvatar" src="" alt="" style="max-height:120px;max-width:120px;object-fit:contain;border-radius:12px;display:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.6));" />
+          </div>
+
+          <div class="bubble-preview" id="previewCard">
+            <div class="bubble-avatar" id="previewAvatar">🎭</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:13px;" id="previewTitle">เลือกรายการทางซ้าย</div>
+              <div style="font-size:11px;color:#475569;margin:2px 0;" id="previewSpeech">เพื่อดูตัวอย่างการแสดงผลในเกมจริง</div>
+              <div style="font-weight:700;font-size:12px;color:#15803d;" id="previewCash">+0 บาท</div>
+            </div>
+          </div>
+
+          <div class="bottom-nav">
+            <div>รับงาน</div>
+            <div>Connection</div>
+            <div>ร้านค้า</div>
+            <div>พักผ่อน</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.45;" id="previewMeta">
+          * เลือกหมวดในคอลัมน์ 1 → เลือกรายการในคอลัมน์ 2 → ปรับค่าด้วยสไลด์หรือกดสุ่มในคอลัมน์ 3
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="assetPickerModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <strong style="font-size:14px;">🗂️ คลังรูปภาพในเครื่อง (assets/)</strong>
+          <button type="button" class="tab-btn asset-tab active" data-kind="npcs">👤 NPC</button>
+          <button type="button" class="tab-btn asset-tab" data-kind="backgrounds">🖼️ พื้นหลัง</button>
+          <button type="button" class="tab-btn asset-tab" data-kind="gifs">🎞️ GIF ตัวละคร</button>
+        </div>
+        <button type="button" id="closeAssetPickerBtn">✕ ปิด</button>
+      </div>
+      <div id="assetPickerGrid" class="asset-grid"></div>
+    </div>
+  </div>
+
+  <script src="js/portraits.js"></script>
+  <script src="js/event-director.js?v=1"></script>
+  <script src="data/integrity.js"></script>
+  <script>
+    const DEFAULT_TRACK_BUFFS = {
+      gov_state: [[1, 3, 0, -1], [0, 2, 0, 0]],
+      corp: [[-2, 3, 0, 2], [0, 2, 0, 1]],
+      craft_contractor: [[4, 1, 0, -2], [2, 0, 0, 0]],
+      media_trend: [[-2, 0, 1, 4], [0, 0, 1, 2]],
+      faith: [[0, -2, 4, 1], [0, 0, 2, 0]],
+      grey_under: [[-3, 0, 3, 2], [-1, 0, 2, 0]]
+    };
+
+    const state = {
+      tracks: [],
+      careers: [],
+      events: [],
+      items: [],
+      businessUpgrades: [],
+      characterPacks: [],
+      identities: [],
+      eventDirector: (typeof EventDirector !== 'undefined' ? EventDirector.normalizeConfig(null) : {}),
+      adminBg: '',
+      playerAvatar: '',
+      manifest: { npcs: [], backgrounds: [], gifs: [] },
+      activeTab: 'careers',
+      activeCategory: {
+        careers: '',
+        events: '',
+        eventDirector: '',
+        items: '',
+        businessUpgrades: '',
+        characterPacks: '',
+        identities: '',
+        tracks: ''
+      },
+      selected: null,
+      drawerState: {}
+    };
+
+    const BG_KEY = 'kalaland_admin_bg';
+    const DATA_KEY = 'kalaland_admin_data_v1';
+
+    function resolveImg(src) {
+      if (!src || src.startsWith('blob:')) return '';
+      return src;
+    }
+    function safeCssUrl(src) {
+      const s = resolveImg(src);
+      if (!s) return '';
+      return s.startsWith('data:') ? s : encodeURI(s);
+    }
+    function getEventBgInfo(ev) {
+      const explicit = resolveImg(ev?.bgImage);
+      if (explicit && !explicit.includes('rooms.webp')) {
+        const name = explicit.startsWith('data:') ? 'รูปอัปโหลดเอง' : explicit.split('/').pop();
+        return { url: explicit, locked: true, name };
+      }
+      const bgs = (state.manifest?.backgrounds || []).filter(p => p && !p.includes('rooms.webp'));
+      const gemini = bgs.filter(p => p.split('/').pop().toLowerCase().startsWith('gemini'));
+      const pool = gemini.length ? gemini : bgs;
+      if (!pool.length) return { url: '', locked: false, name: 'สุ่มอัตโนมัติ' };
+      const idx = Math.max(0, state.events.indexOf(ev));
+      const pick = pool[idx % pool.length];
+      return { url: pick, locked: false, name: pick.split('/').pop() };
+    }
+
+    function applyAdminBg(dataUrl) {
+      state.adminBg = dataUrl || '';
+      const thumb = document.getElementById('adminBgThumb');
+      const status = document.getElementById('adminBgStatus');
+      const resolved = resolveImg(dataUrl);
+      if (resolved) {
+        document.body.style.backgroundImage = `url("${safeCssUrl(resolved)}")`;
+        if (thumb) { thumb.src = safeCssUrl(resolved); thumb.style.display = 'block'; }
+        if (status) status.textContent = 'พื้นหลังแอดมิน';
+      } else {
+        document.body.style.backgroundImage = 'none';
+        if (thumb) { thumb.src = ''; thumb.style.display = 'none'; }
+        if (status) status.textContent = 'ไม่มีพื้นหลัง';
+      }
+    }
+
+    const savedBg = localStorage.getItem(BG_KEY);
+    if (savedBg) applyAdminBg(savedBg);
+
+    document.getElementById('adminBgInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { localStorage.setItem(BG_KEY, reader.result); } catch {}
+        applyAdminBg(reader.result);
+        persistAdminState();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('resetAdminBgBtn').addEventListener('click', () => {
+      localStorage.removeItem(BG_KEY);
+      applyAdminBg('');
+      persistAdminState();
+    });
+
+    function applyPlayerAvatar(dataUrl) {
+      state.playerAvatar = dataUrl || '';
+      const thumb = document.getElementById('playerDisplayThumb');
+      const status = document.getElementById('playerDisplayStatus');
+      const prev = document.getElementById('previewPlayerAvatar');
+      const resolved = resolveImg(dataUrl);
+      if (resolved) {
+        if (thumb) { thumb.src = resolved; thumb.style.display = 'block'; }
+        if (status) status.textContent = 'Display ผู้เล่น: กำหนดเอง';
+        if (prev) { prev.src = resolved; prev.style.display = 'block'; }
+      } else {
+        if (thumb) { thumb.src = ''; thumb.style.display = 'none'; }
+        if (status) status.textContent = 'Display ผู้เล่น: ค่าเริ่มต้น';
+        if (prev) { prev.src = ''; prev.style.display = 'none'; }
+      }
+    }
+
+    document.getElementById('playerDisplayInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { applyPlayerAvatar(reader.result); persistAdminState(); };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('pickPlayerDisplayBtn').addEventListener('click', () => {
+      openAssetPicker('gifs', (path) => { applyPlayerAvatar(path); persistAdminState(); });
+    });
+    document.getElementById('resetPlayerDisplayBtn').addEventListener('click', () => {
+      applyPlayerAvatar(''); persistAdminState();
+    });
+    document.getElementById('pickAdminBgBtn').addEventListener('click', () => {
+      openAssetPicker('backgrounds', (path) => {
+        try { localStorage.setItem(BG_KEY, path); } catch {}
+        applyAdminBg(path);
+        persistAdminState();
+      });
+    });
+
+    let assetPickerCb = null;
+    function renderAssetGrid(kind) {
+      document.querySelectorAll('.asset-tab').forEach(b => b.classList.toggle('active', b.dataset.kind === kind));
+      const grid = document.getElementById('assetPickerGrid');
+      const list = state.manifest[kind] || [];
+      grid.innerHTML = list.map(p => {
+        const name = p.split('/').pop();
+        return `<div class="asset-item" data-path="${escapeAttr(p)}"><img src="${safeCssUrl(p)}" loading="lazy" alt="" /><span title="${escapeAttr(name)}">${escapeAttr(name)}</span></div>`;
+      }).join('');
+      grid.querySelectorAll('.asset-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const chosen = el.dataset.path;
+          document.getElementById('assetPickerModal').classList.add('hidden');
+          if (assetPickerCb) assetPickerCb(chosen);
+        });
+      });
+    }
+    function openAssetPicker(defaultKind, cb) {
+      assetPickerCb = cb;
+      renderAssetGrid(defaultKind || 'npcs');
+      document.getElementById('assetPickerModal').classList.remove('hidden');
+    }
+    document.querySelectorAll('.asset-tab').forEach(btn => {
+      btn.addEventListener('click', () => renderAssetGrid(btn.dataset.kind));
+    });
+    document.getElementById('closeAssetPickerBtn').addEventListener('click', () => {
+      document.getElementById('assetPickerModal').classList.add('hidden');
+    });
+
+    function persistAdminState() {
+      try {
+        localStorage.setItem(DATA_KEY, JSON.stringify({
+          tracks: state.tracks,
+          careers: state.careers,
+          events: state.events,
+          items: state.items,
+          businessUpgrades: state.businessUpgrades,
+          characterPacks: state.characterPacks,
+          identities: state.identities,
+          eventDirector: state.eventDirector,
+          adminBg: state.adminBg,
+          playerAvatar: state.playerAvatar,
+          updatedAt: Date.now()
+        }));
+      } catch (err) {
+        console.warn('localStorage quota exceeded:', err);
+      }
+    }
+
+    function ensureTrackDefaults(t) {
+      if (!Array.isArray(t.counters)) t.counters = [];
+      if (!Array.isArray(t.synergies)) t.synergies = [];
+      if (!Array.isArray(t.buffs) || t.buffs.length !== 2) {
+        const def = DEFAULT_TRACK_BUFFS[t.trackKey] || [[1, 1, 0, 0], [0, 1, 0, 0]];
+        t.buffs = [def[0].slice(), def[1].slice()];
+      }
+      if (typeof t.description !== 'string') t.description = '';
+      return t;
+    }
+
+    async function loadData(forceFresh = false) {
+      const q = '?v=' + Date.now();
+      const [tRes, cRes, eRes, iRes, bRes, pRes, idRes, mRes, bgApiRes, dirRes] = await Promise.all([
+        fetch('data/tracks.json' + q, { cache: 'no-store' }),
+        fetch('data/careers.json' + q, { cache: 'no-store' }),
+        fetch('data/events.json' + q, { cache: 'no-store' }),
+        fetch('data/items.json' + q, { cache: 'no-store' }).catch(() => null),
+        fetch('data/business_upgrades.json' + q, { cache: 'no-store' }).catch(() => null),
+        fetch('data/character-packs.json' + q, { cache: 'no-store' }).catch(() => null),
+        fetch('data/identities.json' + q, { cache: 'no-store' }).catch(() => null),
+        fetch('data/assets-manifest.json' + q, { cache: 'no-store' }).catch(() => null),
+        (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+          ? fetch('api/backgrounds' + q, { cache: 'no-store' }).catch(() => null)
+          : Promise.resolve(null),
+        fetch('data/event-director.json' + q, { cache: 'no-store' }).catch(() => null)
+      ]);
+      state.tracks = (await tRes.json()).map(ensureTrackDefaults);
+      state.careers = await cRes.json();
+      state.events = await eRes.json();
+      if (iRes && iRes.ok) state.items = await iRes.json();
+      if (bRes && bRes.ok) state.businessUpgrades = await bRes.json();
+      if (pRes && pRes.ok) state.characterPacks = await pRes.json();
+      if (idRes && idRes.ok) state.identities = await idRes.json();
+      if (mRes && mRes.ok) state.manifest = await mRes.json();
+      if (bgApiRes && bgApiRes.ok) {
+        const liveBgs = await bgApiRes.json();
+        if (Array.isArray(liveBgs) && liveBgs.length) state.manifest.backgrounds = liveBgs;
+      }
+      if (dirRes && dirRes.ok) {
+        state.eventDirector = EventDirector.normalizeConfig(await dirRes.json());
+      } else {
+        state.eventDirector = EventDirector.normalizeConfig(state.eventDirector);
+      }
+
+      if (!forceFresh) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
+          if (saved && Array.isArray(saved.tracks) && saved.tracks.length) {
+            const savedTrackMap = new Map(saved.tracks.map(t => [t.trackKey, t]));
+            state.tracks = state.tracks.map(t => ensureTrackDefaults(savedTrackMap.has(t.trackKey) ? { ...t, ...savedTrackMap.get(t.trackKey) } : t));
+          }
+          if (saved && Array.isArray(saved.careers) && saved.careers.length) {
+            const savedCareerMap = new Map(saved.careers.map(c => [c.id, c]));
+            state.careers = state.careers.map(c => savedCareerMap.has(c.id) ? { ...c, ...savedCareerMap.get(c.id) } : c);
+            saved.careers.forEach(c => { if (!state.careers.some(x => x.id === c.id)) state.careers.unshift(c); });
+          }
+          if (saved && Array.isArray(saved.events) && saved.events.length) {
+            const savedEventMap = new Map(saved.events.map(ev => [ev.id, ev]));
+            state.events = state.events.map(ev => {
+              if (!savedEventMap.has(ev.id)) return ev;
+              const merged = { ...ev, ...savedEventMap.get(ev.id) };
+              if (!merged.avatarImage || (!merged.avatarImage.startsWith('assets/npcs/') && !merged.avatarImage.startsWith('data:'))) {
+                merged.avatarImage = ev.avatarImage;
+              }
+              if (merged.bgImage && merged.bgImage.includes('rooms.webp')) {
+                merged.bgImage = '';
+              }
+              return merged;
+            });
+            saved.events.forEach(ev => { if (!state.events.some(x => x.id === ev.id)) state.events.unshift(ev); });
+          }
+          if (saved && Array.isArray(saved.items) && saved.items.length) state.items = saved.items;
+          if (saved && Array.isArray(saved.businessUpgrades) && saved.businessUpgrades.length) state.businessUpgrades = saved.businessUpgrades;
+          if (saved && Array.isArray(saved.characterPacks) && saved.characterPacks.length) {
+            const pkMap = new Map(saved.characterPacks.map(pk => [pk.id, pk]));
+            state.characterPacks = state.characterPacks.map(pk => {
+              if (!pkMap.has(pk.id)) return pk;
+              const merged = { ...pk, ...pkMap.get(pk.id) };
+              if (pk.id === 'pack_male_1') {
+                for (const f of ['slimImg', 'normalImg', 'curveImg', 'headsImg']) {
+                  if (!merged[f] || String(merged[f]).startsWith('assets/')) merged[f] = pk[f];
+                }
+                if (Array.isArray(pk.outfits) && pk.outfits.length === 6) merged.outfits = pk.outfits;
+              }
+              return merged;
+            });
+            saved.characterPacks.forEach(pk => { if (!state.characterPacks.some(x => x.id === pk.id)) state.characterPacks.push(pk); });
+          }
+          if (saved && Array.isArray(saved.identities) && saved.identities.length) {
+            const idMap = new Map(saved.identities.map(x => [x.id, x]));
+            state.identities = state.identities.map(x => idMap.has(x.id) ? { ...x, ...idMap.get(x.id) } : x);
+            saved.identities.forEach(x => { if (!state.identities.some(y => y.id === x.id)) state.identities.push(x); });
+          }
+          if (saved && saved.eventDirector && typeof saved.eventDirector === 'object') {
+            state.eventDirector = EventDirector.normalizeConfig({ ...state.eventDirector, ...saved.eventDirector });
+          }
+          if (saved && saved.adminBg) applyAdminBg(saved.adminBg);
+          if (saved && saved.playerAvatar) applyPlayerAvatar(saved.playerAvatar);
+        } catch {}
+      }
+
+      if (!state.activeCategory.tracks && state.tracks.length) {
+        state.activeCategory.tracks = state.tracks[0].trackKey;
+      }
+      renderAll();
+    }
+
+    function getTrackObj(key) {
+      return state.tracks.find(x => x.trackKey === key) || null;
+    }
+    function getTrackLogo(key) {
+      const t = getTrackObj(key);
+      if (t && t.logoImg) return `<img src="${resolveImg(t.logoImg)}" alt="" style="width:22px;height:22px;border-radius:5px;object-fit:cover;vertical-align:middle;" />`;
+      return t ? t.logo : '❓';
+    }
+    function getTrackAdminLabel(key) {
+      const t = getTrackObj(key);
+      return t ? `${t.logo} ${t.trackLabelAdmin}` : '❓ ไม่ระบุหมวด';
+    }
+    function getTrackAdminHtml(key) {
+      const t = getTrackObj(key);
+      if (!t) return '❓ ไม่ระบุหมวด';
+      const ico = t.logoImg ? `<img src="${resolveImg(t.logoImg)}" alt="" style="width:20px;height:20px;border-radius:5px;object-fit:cover;vertical-align:middle;" />` : (t.logo || '❓');
+      return `${ico} ${t.trackLabelAdmin}`;
+    }
+    function getEventCategoryKey(ev) {
+      if (ev.type === 'unexpected') return 'unexpected';
+      return ev.polarity === 'good' ? 'good' : 'bad';
+    }
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderToggle(cls, checked, labelText = 'เปิดใช้', extraAttr = '') {
+      return `
+        <label class="switch-wrap">
+          <span class="switch">
+            <input type="checkbox" class="${cls}" ${checked ? 'checked' : ''} ${extraAttr} />
+            <span class="switch-slider"></span>
+          </span>
+          ${labelText ? `<span>${labelText}</span>` : ''}
+        </label>
+      `;
+    }
+
+    function renderSlider(cls, label, min, max, step, rawVal, unit = '', prefix = '') {
+      const val = Number.isFinite(Number(rawVal)) ? Number(rawVal) : 0;
+      const lo = Math.min(min, val);
+      const hi = Math.max(max, val);
+      const sign = (lo < 0 && val > 0 && !prefix) ? '+' : '';
+      return `
+        <div class="slider-field">
+          <div class="slider-head">
+            <span>${label}</span>
+            <span class="slider-val" data-val-for="${cls}">${prefix}${sign}${val.toLocaleString()}${unit}</span>
+          </div>
+          <input type="range" class="${cls}" min="${lo}" max="${hi}" step="${step}" value="${val}" data-unit="${unit}" data-prefix="${prefix}" data-signed="${lo < 0 && !prefix ? '1' : '0'}" />
+        </div>
+      `;
+    }
+
+    function bindSlider(root, cls, onChange) {
+      const el = root.querySelector('.' + cls);
+      if (!el) return;
+      const badge = root.querySelector(`.slider-val[data-val-for="${cls}"]`);
+      el.addEventListener('input', (e) => {
+        const v = Number(e.target.value) || 0;
+        if (badge) {
+          const unit = el.dataset.unit || '';
+          const prefix = el.dataset.prefix || '';
+          const sign = (el.dataset.signed === '1' && v > 0) ? '+' : '';
+          badge.textContent = `${prefix}${sign}${v.toLocaleString()}${unit}`;
+        }
+        onChange(v);
+      });
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function pickOne(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    const RAND_POOLS = {
+      careerNames: [
+        'นายหน้าดีลลับ', 'ผู้ช่วยผู้บริหาร', 'ช่างเทคนิคเร่งด่วน', 'แอดมินเพจดัง', 'หมอดูไพ่ยิปซี',
+        'ผู้จัดการคลับวีไอพี', 'โค้ชสร้างตัว', 'ตัวแทนประมูล', 'นักจัดอีเวนต์', 'เจ้าของโกดังสินค้า',
+        'พิธีกรงานเปิดตัว', 'ที่ปรึกษากฎหมาย', 'นักวิเคราะห์ข่าวลือ', 'ดีเจปาร์ตี้ลับ', 'ซัพพลายเออร์รายใหญ่'
+      ],
+      careerSpeeches: [
+        'มีงานด่วนค่าตอบแทนดี ปิดจ๊อบคืนนี้เลยไหม',
+        'ช่วยเคลียร์คิวลูกค้าวีไอพีให้หน่อย เดี๋ยวมีทิปพิเศษ',
+        'เรื่องนี้ขอเก็บเงียบไว้ก่อน จบงานแล้วแบ่งส่วนให้ทันที',
+        'ต้องการคนช่วยประสานงานด่วน จ่ายสดหลังจบงาน',
+        'โปรเจกต์ใหม่กำลังจะเปิด สนใจมารับหน้าเสื่อไหม',
+        'มีดีลใหญ่เข้ามาด่วน ถ้าทำได้ตรงเวลาโบนัสเพิ่มอีก'
+      ],
+      eventTitlesGood: ['ลูกค้าวีไอพีแจกโบนัส', 'กระแสไวรัลช่วยดันยอด', 'ดีลลับปิดสำเร็จเกินคาด', 'หุ้นส่วนใจดีแบ่งกำไรพิเศษ'],
+      eventTitlesBad: ['ลูกค้ายกเลิกคิวกะทันหัน', 'ข่าวลือป่วนวงการ', 'ค่าใช้จ่ายแฝงพุ่งสูง', 'คู่แข่งตัดราคาหนัก'],
+      eventTitlesUnexp: ['ชุดตรวจการลงพื้นที่กะทันหัน', 'พายุข่าวดราม่าข้ามคืน', 'ระบบการเงินถูกอายัดชั่วคราว', 'บัญชีลับหลุดกลางโซเชียล'],
+      eventDescs: [
+        'สถานการณ์เปลี่ยนกะทันหัน ต้องรีบตัดสินใจว่าจะรับมืออย่างไร',
+        'มีคนส่งสัญญาณเตือนเข้ามา หากเลือกทางผิดอาจเสียทั้งเงินและชื่อเสียง',
+        'โอกาสและความเสี่ยงมาพร้อมกัน เลือกทางที่เหมาะกับสถานะของคุณ'
+      ],
+      itemNames: [
+        'นาฬิกาหรูรุ่นจำกัด', 'แหวนตราประจำตระกูล', 'กระเป๋าหนังวีไอพี', 'แว่นกันแดดคลาสสิก',
+        'เครื่องรางเรียกทรัพย์', 'เข็มกลัดทองคำ', 'ปากกาหมึกซึมสั่งทำ', 'สร้อยคอคริสตัล',
+        'สมาร์ทวอทช์รุ่นท็อป', 'รองเท้าหนังอิตาลี'
+      ],
+      bizUpgradeNames: [
+        'ระบบกล้องวงจรปิดอัจฉริยะ', 'โซนรับรองวีไอพี', 'ป้ายไฟนีออนดึงดูดลูกค้า', 'ระบบบัญชีอัตโนมัติ',
+        'ทีมประชาสัมพันธ์มืออาชีพ', 'ตู้เซฟนิรภัยระดับสูง', 'บาร์เครื่องดื่มพรีเมียม', 'ระบบจองคิวออนไลน์'
+      ]
+    };
+
+    function randomizeCareerFields(item, keepCategory = true) {
+      if (!keepCategory || !item.category) {
+        const tr = state.tracks.length ? pickOne(state.tracks) : { trackKey: 'corp' };
+        item.category = tr.trackKey;
+      }
+      const lv = randInt(1, 5);
+      item.rankTier = lv;
+      item.minVenueTier = Math.min(6, Math.max(1, lv + randInt(0, 1)));
+      item.minPlayerLevel = Math.max(1, (lv - 1) * 3);
+      item.speechNames = [pickOne(RAND_POOLS.careerNames)];
+      item.speech = pickOne(RAND_POOLS.careerSpeeches);
+      item.cash = lv * 1800 + randInt(2, 15) * 100;
+      item.riskDelta = randInt(-2, lv * 4);
+      item.statEffect = {
+        stat: pickOne(['endurance', 'intelligence', 'luck', 'charm']),
+        delta: randInt(-5, 10) || 2
+      };
+      item.magnetWeight = +(1 + lv * 0.15).toFixed(2);
+    }
+
+    function randomizeEventFields(item, forcedCat = '') {
+      let evCat = forcedCat;
+      if (!evCat) {
+        const r = Math.random();
+        evCat = r < 0.28 ? 'unexpected' : (r < 0.62 ? 'good' : 'bad');
+      }
+      const isUnexp = evCat === 'unexpected';
+      const isGood = evCat === 'good';
+      item.type = isUnexp ? 'unexpected' : 'special';
+      item.polarity = isGood ? 'good' : 'bad';
+      item.title = isUnexp
+        ? pickOne(RAND_POOLS.eventTitlesUnexp)
+        : (isGood ? pickOne(RAND_POOLS.eventTitlesGood) : pickOne(RAND_POOLS.eventTitlesBad));
+      item.desc = pickOne(RAND_POOLS.eventDescs);
+      item.minDay = randInt(1, 15);
+      item.minLevel = randInt(1, 5);
+      const tr = state.tracks.length ? pickOne(state.tracks).trackKey : 'corp';
+      item.synergyTracks = [tr];
+      item.choices = [
+        {
+          label: isGood ? 'รับข้อเสนอทันที' : 'ยอมจ่ายเคลียร์ปัญหา',
+          cashDelta: isGood ? randInt(10, 60) * 100 : -randInt(10, 50) * 100,
+          riskDelta: isGood ? randInt(-4, 6) : randInt(-10, -2),
+          stats: { endurance: randInt(-5, 6), intelligence: randInt(-3, 8), luck: randInt(-4, 8), charm: randInt(-3, 8) }
+        },
+        {
+          label: isGood ? 'ต่อรองขอส่วนแบ่งเพิ่ม' : 'ลองเสี่ยงลุยต่อเอง',
+          cashDelta: isGood ? randInt(20, 90) * 100 : randInt(-20, 25) * 100,
+          riskDelta: randInt(2, 16),
+          stats: { endurance: randInt(-8, 4), intelligence: randInt(-4, 8), luck: randInt(-6, 10), charm: randInt(-5, 6) }
+        }
+      ];
+    }
+
+    function randomizeItemFields(item, keepCategory = true) {
+      if (!keepCategory || !item.category) {
+        const tr = state.tracks.length ? pickOne(state.tracks) : { trackKey: 'corp' };
+        item.category = tr.trackKey;
+      }
+      item.connectionTracks = [item.category];
+      item.name = pickOne(RAND_POOLS.itemNames);
+      item.price = randInt(15, 250) * 100;
+      item.upgradeLevel = randInt(0, 5);
+      item.maxUpgrade = 5;
+      item.powerBonus = randInt(1, 18);
+      item.wealthBonus = randInt(2, 50) * 100;
+      item.riskDelta = randInt(-8, 6);
+      item.stats = {
+        endurance: randInt(-3, 12),
+        intelligence: randInt(-3, 12),
+        luck: randInt(-3, 12),
+        charm: randInt(-3, 12)
+      };
+    }
+
+    function randomizeBizUpgradeFields(item, keepCategory = true) {
+      if (!keepCategory || !Array.isArray(item.synergyTracks) || !item.synergyTracks.length) {
+        const tr = state.tracks.length ? pickOne(state.tracks) : { trackKey: 'corp' };
+        item.synergyTracks = [tr.trackKey];
+      }
+      item.name = pickOne(RAND_POOLS.bizUpgradeNames);
+      item.price = randInt(30, 400) * 100;
+      item.incomeBonus = randInt(5, 60) * 100;
+      item.upgradeLevel = randInt(0, 5);
+      item.maxUpgrade = 5;
+      item.powerBonus = randInt(2, 20);
+      item.wealthBonus = randInt(5, 80) * 100;
+      item.riskDelta = randInt(-10, 10);
+    }
+
+    function isDrawerOpen(tab, id) {
+      const key = `${tab}:${id}`;
+      return state.drawerState[key] !== false;
+    }
+
+    function getFilteredList(tab) {
+      const cat = state.activeCategory[tab] || '';
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const lf = document.getElementById('levelFilter')?.value || '';
+
+      if (tab === 'careers') {
+        return state.careers.filter(c => {
+          if (cat && c.category !== cat) return false;
+          if (lf && String(c.rankTier) !== lf) return false;
+          if (q) {
+            const hay = `${(c.speechNames || []).join(' ')} ${c.speech || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+      if (tab === 'events') {
+        return state.events.filter(ev => {
+          if (cat && getEventCategoryKey(ev) !== cat) return false;
+          if (q) {
+            const hay = `${ev.title || ''} ${ev.desc || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+      if (tab === 'items') {
+        return (state.items || []).filter(it => {
+          if (cat && it.category !== cat) return false;
+          if (q && !(it.name || '').toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+      if (tab === 'businessUpgrades') {
+        return (state.businessUpgrades || []).filter(bu => {
+          if (cat && !(bu.synergyTracks || []).includes(cat)) return false;
+          if (q && !(bu.name || '').toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+      if (tab === 'characterPacks') {
+        return (state.characterPacks || []).filter(pk => {
+          if (cat && pk.gender !== cat) return false;
+          if (q && !(pk.name || '').toLowerCase().includes(q)) return false;
+          return true;
+        }).sort((a, b) => (a.setNo || 1) - (b.setNo || 1));
+      }
+      if (tab === 'identities') {
+        return (state.identities || []).filter(id => {
+          if (cat && id.bodyType !== cat) return false;
+          if (q && !(id.label || id.id || '').toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+      return state.tracks;
+    }
+
+    function updatePreview(item, type) {
+      if (!item) return;
+      state.selected = { item, type };
+      const phone = document.getElementById('phonePreview');
+      const avatar = document.getElementById('previewAvatar');
+      const title = document.getElementById('previewTitle');
+      const speech = document.getElementById('previewSpeech');
+      const cash = document.getElementById('previewCash');
+      const badge = document.getElementById('previewTypeBadge');
+      const meta = document.getElementById('previewMeta');
+
+      const previewBgUrl = type === 'events' ? getEventBgInfo(item).url : resolveImg(item.bgImage);
+      if (previewBgUrl) {
+        phone.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.38), rgba(15,23,42,0.68)), url("${safeCssUrl(previewBgUrl)}")`;
+      } else {
+        phone.style.backgroundImage = 'none';
+      }
+
+      if (type === 'careers') {
+        badge.textContent = `Bubble · Lv.${item.rankTier || 1}`;
+        const avSrc = resolveImg(item.avatarImage);
+        avatar.innerHTML = avSrc ? `<img src="${avSrc}" alt="" />` : getTrackLogo(item.category);
+        title.textContent = (item.speechNames && item.speechNames[0]) || 'ไม่มีชื่อ';
+        speech.textContent = item.speech || '';
+        cash.textContent = `+${Number(item.cash || 0).toLocaleString()} บาท`;
+        cash.style.color = '#15803d';
+        meta.textContent = `สังกัดหลังบ้าน: ${getTrackAdminLabel(item.category)} | ด่านขั้นต่ำ: T${item.minVenueTier || 1} | เสี่ยง: ${item.riskDelta || 0}%`;
+      } else if (type === 'events') {
+        const evCat = getEventCategoryKey(item);
+        badge.textContent = evCat === 'unexpected' ? 'Event · เหนือความคาดหมาย' : (evCat === 'good' ? 'Event · ดี' : 'Event · ไม่ดี');
+        const firstTrack = (item.synergyTracks && item.synergyTracks[0]) || (item.counterTracks && item.counterTracks[0]) || '';
+        const fallbackIcon = evCat === 'unexpected' ? '🚨' : (evCat === 'good' ? '✨' : '⚠️');
+        const evAvSrc = resolveImg(item.avatarImage);
+        avatar.innerHTML = evAvSrc ? `<img src="${evAvSrc}" alt="" />` : (firstTrack ? getTrackLogo(firstTrack) : fallbackIcon);
+        title.textContent = item.title || '';
+        speech.textContent = item.desc || '';
+        cash.textContent = `วันเริ่ม: ${item.minDay || 1} | Lv.${item.minLevel || 1}`;
+        cash.style.color = evCat === 'good' ? '#15803d' : '#b91c1c';
+        const evBgInfo = getEventBgInfo(item);
+        meta.textContent = `ทางเลือก: ${(item.choices || []).length} ข้อ | พื้นหลัง: ${evBgInfo.locked ? '🖼️ ล็อก (' + evBgInfo.name + ')' : '🎲 สุ่มอัตโนมัติ (Gemini ก่อน · ตัวอย่าง ' + evBgInfo.name + ')'}`;
+      } else if (type === 'items') {
+        badge.textContent = `เพิ่มระดับ +${item.upgradeLevel || 0}/5`;
+        const src = resolveImg(item.img);
+        avatar.innerHTML = src ? `<img src="${src}" alt="" />` : getTrackLogo(item.category);
+        title.textContent = item.name || '';
+        speech.textContent = `อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} ฿ · เสี่ยง ${item.riskDelta || 0}%`;
+        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} บาท`;
+        cash.style.color = '#15803d';
+        meta.textContent = `หมวด: ${getTrackAdminLabel(item.category)} | ตีบวกสูงสุด +${item.maxUpgrade || 5}`;
+      } else if (type === 'businessUpgrades') {
+        badge.textContent = `แต่งกิจการ +${item.upgradeLevel || 0}/5`;
+        const src = resolveImg(item.img);
+        avatar.innerHTML = src ? `<img src="${src}" alt="" />` : '🏢';
+        title.textContent = item.name || '';
+        speech.textContent = `รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} ฿ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%`;
+        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} บาท`;
+        cash.style.color = '#15803d';
+        meta.textContent = `หมวดที่เกื้อหนุน: ${(item.synergyTracks || []).map(getTrackAdminLabel).join(', ') || '-'} | สูงสุด +${item.maxUpgrade || 5}`;
+      } else if (type === 'characterPacks') {
+        badge.textContent = `ชุดที่ ${item.setNo || 1} · ${item.gender === 'male' ? 'ชาย' : 'หญิง'}`;
+        const hSrc = resolveImg(item.headsImg);
+        avatar.innerHTML = hSrc
+          ? `<div style="width:100%;height:100%;background-image:url('${hSrc}');background-size:500% 200%;background-position:0% 0%;background-repeat:no-repeat;"></div>`
+          : (item.gender === 'male' ? '👨' : '👩');
+        title.textContent = item.name || `ชุดที่ ${item.setNo || 1}`;
+        speech.textContent = `6 เสื้อผ้า (${item.syncToShop !== false && !item.isBuiltin ? 'ซิงก์เข้าหน้าร้านค้าอัตโนมัติ' : 'ชุดพื้นฐานในเกม'})`;
+        cash.textContent = `ผอม:${item.slimImg ? '✓' : '—'} · ปกติ:${item.normalImg ? '✓' : '—'} · อ้วน:${item.curveImg ? '✓' : '—'} · หน้า:${item.headsImg ? '✓' : '—'}`;
+        cash.style.color = '#0369a1';
+        meta.textContent = `เมื่อบันทึกแล้ว จะแสดงเป็นปุ่ม "ชุดที่ ${item.setNo || 1}" ในหน้าแต่งตัว และเพิ่ม 6 ชุดเข้าร้านค้า/ไอเทมทันที`;
+      } else if (type === 'identities') {
+        badge.textContent = `เลือกตัวละคร · ${item.bodyType === 'male' ? 'ร่างชาย' : 'ร่างหญิง'}`;
+        const ic = resolveImg(item.icon);
+        avatar.innerHTML = ic ? `<img src="${ic}" alt="" />` : (item.bodyType === 'male' ? '👨' : '👩');
+        title.textContent = item.label || item.id;
+        const parts = [item.bodyType === 'male' ? 'ร่างชาย' : 'ร่างหญิง'];
+        if (item.energyDelta) parts.push(`❤️ ${item.energyDelta > 0 ? '+' : ''}${item.energyDelta}`);
+        if (item.iqDelta) parts.push(`🧠 ${item.iqDelta > 0 ? '+' : ''}${item.iqDelta}`);
+        if (item.luckDelta) parts.push(`🎲 ${item.luckDelta > 0 ? '+' : ''}${item.luckDelta}`);
+        if (item.beautyDelta) parts.push(`✨ ${item.beautyDelta > 0 ? '+' : ''}${item.beautyDelta}`);
+        if (item.incomeBonusPct) parts.push(`💰 ${item.incomeBonusPct > 0 ? '+' : ''}${item.incomeBonusPct}%`);
+        if (item.riskDelta) parts.push(`⚠️ ${item.riskDelta > 0 ? '+' : ''}${item.riskDelta}%`);
+        speech.textContent = parts.join(' · ');
+        cash.textContent = item.cashDelta ? `💵 เงินสดเริ่มต้น ${item.cashDelta > 0 ? '+' : ''}${Number(item.cashDelta).toLocaleString()} บาท` : 'ใช้ในการ์ดหน้าเลือกตัวละคร';
+        cash.style.color = '#0369a1';
+        meta.textContent = `รหัส: ${item.id} | เปลี่ยนรูปไอคอน ชื่อ รูปร่าง และสถานะเริ่มต้นได้ทั้งหมด`;
+      } else {
+        badge.textContent = 'หมวดหลัก';
+        avatar.textContent = item.logo || '🧭';
+        title.textContent = item.trackLabelAdmin || '';
+        const counterLabels = (item.counters || []).map(getTrackAdminLabel).join(', ') || 'ไม่มี';
+        const synLabels = (item.synergies || []).map(getTrackAdminLabel).join(', ') || 'ไม่มี';
+        speech.textContent = `แพ้ทาง: ${counterLabels}`;
+        cash.textContent = `เกื้อหนุน: ${synLabels}`;
+        cash.style.color = '#0369a1';
+        meta.textContent = `คีย์: ${item.trackKey} | ซ่อนชื่อหมวดบน Bubble ในเกม (แสดงเฉพาะโลโก้ ${item.logo})`;
+      }
+    }
+
+    function renderCategoryColumn() {
+      const tab = state.activeTab;
+      const catList = document.getElementById('categoryList');
+      const catTitle = document.getElementById('catColTitle');
+      catList.innerHTML = '';
+
+      let categories = [];
+      if (tab === 'careers') {
+        catTitle.textContent = '📂 1. หมวด NPC';
+        categories.push({ key: '', label: '🌐 ทั้งหมด', count: state.careers.length });
+        state.tracks.forEach(t => {
+          const count = state.careers.filter(c => c.category === t.trackKey).length;
+          categories.push({ key: t.trackKey, label: `${getTrackAdminHtml(t.trackKey)}`, count });
+        });
+      } else if (tab === 'events') {
+        catTitle.textContent = '📂 1. หมวด Event';
+        const goodCount = state.events.filter(e => getEventCategoryKey(e) === 'good').length;
+        const badCount = state.events.filter(e => getEventCategoryKey(e) === 'bad').length;
+        const unexpCount = state.events.filter(e => getEventCategoryKey(e) === 'unexpected').length;
+        categories = [
+          { key: '', label: '🌐 อีเวนต์ทั้งหมด', count: state.events.length },
+          { key: 'good', label: '✨ อีเวนต์ดี', count: goodCount },
+          { key: 'bad', label: '⚠️ อีเวนต์ไม่ดี', count: badCount },
+          { key: 'unexpected', label: '🚨 เหนือความคาดหมาย', count: unexpCount }
+        ];
+      } else if (tab === 'items') {
+        catTitle.textContent = '📂 1. หมวดไอเทมเสริม';
+        categories.push({ key: '', label: '🌐 ทั้งหมด', count: state.items.length });
+        state.tracks.forEach(t => {
+          const count = state.items.filter(it => it.category === t.trackKey).length;
+          categories.push({ key: t.trackKey, label: `${getTrackAdminHtml(t.trackKey)}`, count });
+        });
+      } else if (tab === 'businessUpgrades') {
+        catTitle.textContent = '📂 1. หมวดของแต่งกิจการ';
+        categories.push({ key: '', label: '🌐 ทั้งหมด', count: state.businessUpgrades.length });
+        state.tracks.forEach(t => {
+          const count = state.businessUpgrades.filter(bu => (bu.synergyTracks || []).includes(t.trackKey)).length;
+          categories.push({ key: t.trackKey, label: `${getTrackAdminHtml(t.trackKey)}`, count });
+        });
+      } else if (tab === 'characterPacks') {
+        catTitle.textContent = '📂 1. เพศของชุดตัวละคร';
+        const fCount = (state.characterPacks || []).filter(pk => pk.gender === 'female').length;
+        const mCount = (state.characterPacks || []).filter(pk => pk.gender === 'male').length;
+        categories = [
+          { key: '', label: '🌐 ชุดทั้งหมด', count: (state.characterPacks || []).length },
+          { key: 'female', label: '👩 ชุดตัวละครหญิง', count: fCount },
+          { key: 'male', label: '👨 ชุดตัวละครชาย', count: mCount }
+        ];
+      } else if (tab === 'eventDirector') {
+        catTitle.textContent = '🎚️ 1. Template ความยาก';
+        const d = EventDirector.normalizeConfig(state.eventDirector);
+        state.eventDirector = d;
+        const wInfo = EventDirector.getWindowInfo(d);
+        Object.values(EventDirector.TEMPLATES).forEach(tpl => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-btn' + (d.template === tpl.id ? ' active' : '');
+          btn.style.flexDirection = 'column';
+          btn.style.alignItems = 'flex-start';
+          btn.style.gap = '3px';
+          btn.innerHTML = `
+            <div style="display:flex;width:100%;justify-content:space-between;align-items:center;">
+              <strong style="font-size:12px;">${tpl.icon} ${tpl.name}</strong>
+              <span class="cat-count">${d.template === tpl.id ? 'ใช้งานอยู่' : 'เลือก'}</span>
+            </div>
+            <div style="font-size:10px;color:var(--muted);text-align:left;line-height:1.3;">${tpl.subtitle}</div>
+          `;
+          btn.addEventListener('click', () => {
+            state.eventDirector = EventDirector.applyTemplate(state.eventDirector, tpl.id);
+            persistAdminState();
+            renderAll();
+          });
+          catList.appendChild(btn);
+        });
+        const liveCard = document.createElement('div');
+        liveCard.className = 'summary-box';
+        liveCard.style.marginTop = '8px';
+        liveCard.innerHTML = `
+          <div style="font-size:11px;font-weight:700;color:#7dd3fc;">📡 สถานะรอบสุ่มสด</div>
+          <div style="font-size:12px;font-weight:700;">${wInfo.effectiveModeObj.icon} ${wInfo.effectiveModeObj.shortName}</div>
+          <div style="font-size:11px;color:var(--muted);">รอบสับถัดไป (${d.intervalMinutes} นาที): <strong style="color:#fde047;" data-dir-countdown>${EventDirector.formatCountdown(wInfo.remainingMs)}</strong></div>
+          ${d.mode === 'schedule_rotate' ? `<div style="font-size:11px;color:var(--muted);">สลับวิธีสุ่มใน (${d.modeRotateMinutes} นาที): <strong style="color:#c4b5fd;" data-dir-rot-countdown>${EventDirector.formatCountdown(wInfo.rotRemainingMs)}</strong></div>` : ''}
+          <div style="font-size:10px;color:var(--muted);">Window #${wInfo.windowId} · Nonce #${d.manualNonce}</div>
+          <button type="button" class="warn" id="col1ReshuffleBtn" style="width:100%;margin-top:4px;">🎲 สับลำดับใหม่ทันที</button>
+        `;
+        catList.appendChild(liveCard);
+        liveCard.querySelector('#col1ReshuffleBtn').addEventListener('click', () => {
+          state.eventDirector.manualNonce = (state.eventDirector.manualNonce || 0) + 1;
+          persistAdminState();
+          renderAll();
+        });
+        return;
+      } else if (tab === 'identities') {
+        catTitle.textContent = '📂 1. รูปร่างตัวละคร';
+        const fCount = (state.identities || []).filter(x => x.bodyType === 'female').length;
+        const mCount = (state.identities || []).filter(x => x.bodyType === 'male').length;
+        categories = [
+          { key: '', label: '🌐 ตัวละครทั้งหมด', count: (state.identities || []).length },
+          { key: 'female', label: '👩 ร่างหญิง', count: fCount },
+          { key: 'male', label: '👨 ร่างชาย', count: mCount }
+        ];
+      } else {
+        catTitle.textContent = '📂 1. เลือกหมวดหลัก (6 หมวด)';
+        categories = state.tracks.map(t => ({
+          key: t.trackKey,
+          label: `${t.logo} ${t.trackLabelAdmin}`,
+          count: `⚔️${(t.counters || []).length} · 🤝${(t.synergies || []).length}`
+        }));
+      }
+
+      const activeKey = state.activeCategory[tab] || (tab === 'tracks' ? state.tracks[0]?.trackKey || '' : '');
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-btn' + (activeKey === cat.key ? ' active' : '');
+        btn.dataset.catKey = cat.key;
+        btn.innerHTML = `<span class="cat-name">${cat.label}</span><span class="cat-count">${cat.count}</span>`;
+        btn.addEventListener('click', () => {
+          state.activeCategory[tab] = cat.key;
+      if (tab === 'tracks') {
+            const tr = getTrackObj(cat.key);
+            if (tr) state.selected = { item: tr, type: 'tracks' };
+          } else {
+            const filtered = getFilteredList(tab);
+            if (!filtered.includes(state.selected?.item)) {
+              state.selected = filtered.length ? { item: filtered[0], type: tab } : null;
+            }
+          }
+          renderAll();
+        });
+        catList.appendChild(btn);
+      });
+    }
+
+    function renderListColumn() {
+      const tab = state.activeTab;
+      const container = document.getElementById('contentList');
+      const listTitle = document.getElementById('listColTitle');
+      const countBadge = document.getElementById('listCountBadge');
+      const listControls = document.getElementById('listControls');
+      const levelFilter = document.getElementById('levelFilter');
+      container.innerHTML = '';
+
+      if (tab === 'eventDirector') {
+        listControls.classList.add('hidden');
+        listTitle.textContent = '🎲 2. วิธีสุ่ม Event (7 แบบ)';
+        const d = EventDirector.normalizeConfig(state.eventDirector);
+        state.eventDirector = d;
+        countBadge.textContent = EventDirector.MODES.length;
+        state.selected = { item: d, type: 'eventDirector' };
+        EventDirector.MODES.forEach(m => {
+          const isSel = d.mode === m.id;
+          const row = document.createElement('div');
+          row.className = 'list-item' + (isSel ? ' selected' : '');
+          row.style.alignItems = 'flex-start';
+          row.innerHTML = `
+            <div class="list-thumb" style="font-size:20px;flex-shrink:0;">${m.icon}</div>
+            <div class="list-meta" style="white-space:normal;">
+              <div class="list-title" style="white-space:normal;line-height:1.25;">${escapeAttr(m.name)}</div>
+              <div class="list-sub" style="white-space:normal;line-height:1.35;margin-top:2px;">${escapeAttr(m.desc)}</div>
+            </div>
+            <span class="badge ${isSel ? 'good' : ''}" style="flex-shrink:0;">${isSel ? '✓ เลือก' : ''}</span>
+          `;
+          row.addEventListener('click', () => {
+            state.eventDirector.mode = m.id;
+            state.eventDirector.template = 'custom';
+            persistAdminState();
+            renderAll();
+          });
+          container.appendChild(row);
+        });
+        return;
+      }
+
+      if (tab === 'tracks') {
+        listControls.classList.add('hidden');
+        listTitle.textContent = '📊 2. ภาพรวม & ความเชื่อมโยง';
+        const trackKey = state.activeCategory.tracks || state.tracks[0]?.trackKey || '';
+        const tr = getTrackObj(trackKey) || state.tracks[0];
+        if (!tr) return;
+        state.selected = { item: tr, type: 'tracks' };
+        countBadge.textContent = tr.logo;
+
+        const npcList = state.careers.filter(c => c.category === tr.trackKey);
+        const itemList = state.items.filter(it => it.category === tr.trackKey);
+        const bizList = state.businessUpgrades.filter(bu => (bu.synergyTracks || []).includes(tr.trackKey));
+        const evList = state.events.filter(ev => (ev.synergyTracks || []).includes(tr.trackKey) || (ev.counterTracks || []).includes(tr.trackKey));
+        const beatsTracks = state.tracks.filter(other => other.trackKey !== tr.trackKey && (other.counters || []).includes(tr.trackKey));
+
+        container.innerHTML = `
+          <div class="summary-box">
+            <div style="font-size:15px;font-weight:800;">${tr.logo} ${escapeAttr(tr.trackLabelAdmin)}</div>
+            <div style="font-size:11px;color:var(--muted);">รหัสหมวด: <code>${tr.trackKey}</code></div>
+            <div>
+              <div style="font-size:11px;color:#fca5a5;font-weight:700;margin-bottom:4px;">⚔️ แพ้ทาง (${(tr.counters || []).length})</div>
+              <div class="pill-group">
+                ${(tr.counters || []).length ? tr.counters.map(k => `<span class="badge bad">${getTrackAdminLabel(k)}</span>`).join('') : '<span class="badge">ไม่มี</span>'}
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:#7dd3fc;font-weight:700;margin-bottom:4px;">🏆 ชนะทาง (${beatsTracks.length})</div>
+              <div class="pill-group">
+                ${beatsTracks.length ? beatsTracks.map(o => `<span class="badge info">${o.logo} ${escapeAttr(o.trackLabelAdmin)}</span>`).join('') : '<span class="badge">ไม่มี</span>'}
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:#86efac;font-weight:700;margin-bottom:4px;">🤝 เกื้อหนุน (${(tr.synergies || []).length})</div>
+              <div class="pill-group">
+                ${(tr.synergies || []).length ? tr.synergies.map(k => `<span class="badge good">${getTrackAdminLabel(k)}</span>`).join('') : '<span class="badge">ไม่มี</span>'}
+              </div>
+            </div>
+          </div>
+          <div class="summary-box">
+            <strong style="font-size:12px;">📦 ข้อมูลที่ผูกกับหมวดนี้</strong>
+            <button type="button" class="jump-btn" data-jump-tab="careers" style="text-align:left;display:flex;justify-content:space-between;">
+              <span>👤 NPC / อาชีพในหมวดนี้</span><span class="badge info">${npcList.length}</span>
+            </button>
+            <button type="button" class="jump-btn" data-jump-tab="items" style="text-align:left;display:flex;justify-content:space-between;">
+              <span>💍 ไอเทมเสริมในหมวดนี้</span><span class="badge info">${itemList.length}</span>
+            </button>
+            <button type="button" class="jump-btn" data-jump-tab="businessUpgrades" style="text-align:left;display:flex;justify-content:space-between;">
+              <span>🏢 ของแต่งกิจการที่เกื้อหนุน</span><span class="badge info">${bizList.length}</span>
+            </button>
+            <div style="font-size:11px;color:var(--muted);padding:2px 4px;">⚡ Event ที่อ้างอิงหมวดนี้: <strong>${evList.length}</strong> รายการ</div>
+          </div>
+        `;
+        container.querySelectorAll('.jump-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.dataset.jumpTab;
+            state.activeTab = targetTab;
+            state.activeCategory[targetTab] = tr.trackKey;
+            document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === targetTab));
+            const filtered = getFilteredList(targetTab);
+            state.selected = filtered.length ? { item: filtered[0], type: targetTab } : null;
+            renderAll();
+          });
+        });
+        return;
+      }
+
+      listControls.classList.remove('hidden');
+      levelFilter.classList.toggle('hidden', tab !== 'careers');
+      const items = getFilteredList(tab);
+      countBadge.textContent = items.length;
+
+      const catKey = state.activeCategory[tab] || '';
+      if (tab === 'careers') {
+        listTitle.textContent = catKey ? `👤 2. ${getTrackAdminLabel(catKey)}` : '👤 2. NPC ทั้งหมด';
+      } else if (tab === 'events') {
+        const evCatLabel = catKey === 'good' ? '✨ อีเวนต์ดี' : (catKey === 'bad' ? '⚠️ อีเวนต์ไม่ดี' : (catKey === 'unexpected' ? '🚨 เหนือความคาดหมาย' : '⚡ อีเวนต์ทั้งหมด'));
+        listTitle.textContent = `2. ${evCatLabel}`;
+      } else if (tab === 'items') {
+        listTitle.textContent = catKey ? `💍 2. ${getTrackAdminLabel(catKey)}` : '💍 2. ไอเทมเสริมทั้งหมด';
+      } else if (tab === 'characterPacks') {
+        listTitle.textContent = catKey === 'male' ? '👨 2. ชุดตัวละครชาย' : (catKey === 'female' ? '👩 2. ชุดตัวละครหญิง' : '👗 2. ชุดตัวละครทั้งหมด');
+      } else if (tab === 'identities') {
+        listTitle.textContent = catKey === 'male' ? '👨 2. ตัวละครร่างชาย' : (catKey === 'female' ? '👩 2. ตัวละครร่างหญิง' : '🪪 2. ตัวละครหน้าเลือกทั้งหมด');
+      } else {
+        listTitle.textContent = catKey ? `🏢 2. ${getTrackAdminLabel(catKey)}` : '🏢 2. ของแต่งกิจการทั้งหมด';
+      }
+
+      if (!items.length) {
+        container.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:12px;">ไม่พบรายการในหมวดนี้<br/>กด "+ เพิ่มใหม่" หรือ "🎲 สุ่มสร้างรายการใหม่" เพื่อเพิ่มได้ทันที</div>`;
+        if (state.selected?.type === tab) state.selected = null;
+        return;
+      }
+
+      if (!state.selected || state.selected.type !== tab || !items.includes(state.selected.item)) {
+        state.selected = { item: items[0], type: tab };
+      }
+
+      items.forEach(item => {
+        const row = document.createElement('div');
+        const isSel = state.selected?.item === item;
+        row.className = 'list-item' + (isSel ? ' selected' : '') + (item.enabled === false ? ' disabled' : '');
+
+        let thumbHtml = '';
+        let titleText = '';
+        let subText = '';
+
+        if (tab === 'careers') {
+          const av = resolveImg(item.avatarImage);
+          thumbHtml = av ? `<img class="list-thumb" src="${av}" alt="" />` : `<div class="list-thumb">${getTrackLogo(item.category)}</div>`;
+          titleText = (item.speechNames && item.speechNames[0]) || 'ไม่มีชื่อ';
+          subText = `Lv.${item.rankTier || 1} · +${Number(item.cash || 0).toLocaleString()} ฿ · เสี่ยง ${item.riskDelta || 0}%`;
+        } else if (tab === 'events') {
+          const evCat = getEventCategoryKey(item);
+          const av = resolveImg(item.avatarImage || item.bgImage);
+          const icon = evCat === 'unexpected' ? '🚨' : (evCat === 'good' ? '✨' : '⚠️');
+          thumbHtml = av ? `<img class="list-thumb" src="${av}" alt="" />` : `<div class="list-thumb">${icon}</div>`;
+          titleText = item.title || 'ไม่มีชื่อ';
+          subText = `${icon} ${(item.choices || []).length} ทางเลือก · วัน ${item.minDay || 1}`;
+        } else if (tab === 'items') {
+          const img = resolveImg(item.img);
+          thumbHtml = img ? `<img class="list-thumb" src="${img}" alt="" />` : `<div class="list-thumb">${getTrackLogo(item.category)}</div>`;
+          titleText = item.name || 'ไม่มีชื่อ';
+          subText = `+${item.upgradeLevel || 0}/5 · ${Number(item.price || 0).toLocaleString()} ฿`;
+        } else if (tab === 'characterPacks') {
+          const bImg = resolveImg(item.normalImg || item.slimImg || item.headsImg);
+          thumbHtml = bImg
+            ? `<div class="list-thumb" style="background-image:url('${bImg}');background-size:300% 200%;background-position:0% 0%;background-repeat:no-repeat;background-color:#fff;"></div>`
+            : `<div class="list-thumb">${item.gender === 'male' ? '👨' : '👩'}</div>`;
+          titleText = `ชุดที่ ${item.setNo || 1} · ${item.name || ''}`;
+          subText = `${item.gender === 'male' ? '👨 ชาย' : '👩 หญิง'} · ${(item.outfits || []).length} เสื้อผ้า · ${item.syncToShop !== false && !item.isBuiltin ? '🛒 ซิงก์ร้านค้า' : 'พื้นฐาน'}`;
+      } else if (tab === 'identities') {
+          const ic = resolveImg(item.icon);
+          thumbHtml = ic ? `<img class="list-thumb" src="${ic}" alt="" style="border-radius:50%;" />` : `<div class="list-thumb">${item.bodyType === 'male' ? '👨' : '👩'}</div>`;
+          titleText = item.label || item.id;
+          const st = [
+            item.bodyType === 'male' ? 'ร่างชาย' : 'ร่างหญิง',
+            item.energyDelta ? `❤️${item.energyDelta > 0 ? '+' : ''}${item.energyDelta}` : '',
+            item.iqDelta ? `🧠${item.iqDelta > 0 ? '+' : ''}${item.iqDelta}` : '',
+            item.luckDelta ? `🎲${item.luckDelta > 0 ? '+' : ''}${item.luckDelta}` : '',
+            item.beautyDelta ? `✨${item.beautyDelta > 0 ? '+' : ''}${item.beautyDelta}` : '',
+            item.incomeBonusPct ? `💰${item.incomeBonusPct > 0 ? '+' : ''}${item.incomeBonusPct}%` : ''
+          ].filter(Boolean);
+          subText = st.join(' · ');
+        } else {
+          const img = resolveImg(item.img);
+          thumbHtml = img ? `<img class="list-thumb" src="${img}" alt="" />` : `<div class="list-thumb">🏢</div>`;
+          titleText = item.name || 'ไม่มีชื่อ';
+          subText = `+${item.upgradeLevel || 0}/5 · รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} ฿`;
+        }
+
+        row.innerHTML = `
+          ${thumbHtml}
+          <div class="list-meta">
+            <div class="list-title">${escapeAttr(titleText)}</div>
+            <div class="list-sub">${escapeAttr(subText)}</div>
+          </div>
+          <div class="list-toggle" title="เปิด/ปิดการใช้งาน">
+            ${renderToggle('quick-en', item.enabled !== false, '')}
+          </div>
+        `;
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('.list-toggle')) return;
+          state.selected = { item, type: tab };
+          renderListColumn();
+          renderEditorColumn();
+          updatePreview(item, tab);
+        });
+        row.querySelector('.quick-en').addEventListener('change', (e) => {
+          item.enabled = e.target.checked;
+          row.classList.toggle('disabled', !item.enabled);
+          persistAdminState();
+          if (state.selected?.item === item) renderEditorColumn();
+        });
+        container.appendChild(row);
+      });
+    }
+
+    function renderEditorColumn() {
+      const container = document.getElementById('editorContainer');
+      const editorTitle = document.getElementById('editorColTitle');
+      container.innerHTML = '';
+
+      if (!state.selected || !state.selected.item) {
+        editorTitle.textContent = '✏️ 3. แก้ไขรายละเอียด & สถานะ';
+        container.innerHTML = `<div style="padding:28px;text-align:center;color:var(--muted);font-size:13px;">เลือกรายการจากคอลัมน์ 2 เพื่อเริ่มแก้ไข</div>`;
+        return;
+      }
+
+      const { item, type } = state.selected;
+      const card = document.createElement('div');
+      card.className = 'card' + (item.enabled === false ? ' disabled' : '');
+
+      if (type === 'careers') {
+        editorTitle.textContent = `✏️ 3. แก้ไข NPC · ${(item.speechNames || [])[0] || ''}`;
+        const drawerOpen = isDrawerOpen('careers', item.id);
+        const avSrc = resolveImg(item.avatarImage);
+        const npcThumbHtml = avSrc
+          ? `<img src="${avSrc}" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />`
+          : `<div style="width:56px;height:56px;border-radius:10px;background:#1e293b;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">${getTrackLogo(item.category)}</div>`;
+
+        card.innerHTML = `
+          <div class="row" style="flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span class="badge">${getTrackAdminLabel(item.category)}</span>
+              <span class="badge info">Bubble · Lv.${item.rankTier || 1}</span>
+            </div>
+            ${renderToggle('toggle-en', item.enabled !== false, 'เปิดใช้')}
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;background:rgba(30,41,59,0.55);padding:9px;border-radius:9px;border:1px solid var(--border);">
+            ${npcThumbHtml}
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr((item.speechNames || [])[0] || 'ไม่มีชื่อ')}</div>
+              <div style="margin-top:4px;">${item.avatarImage ? '<span class="badge good">มีรูป NPC</span>' : '<span class="badge bad">ยังไม่ใส่รูป</span>'}</div>
+            </div>
+            <button type="button" class="warn btn-rand-card" title="สุ่มชื่อ บทพูด เงิน และสถานะ (คงรูปเดิมไว้)">🎲 สุ่มค่า</button>
+          </div>
+          <div class="row" style="flex-wrap:wrap;">
+            <label class="btn" style="margin:0;flex:1;text-align:center;">
+              📷 เปลี่ยนรูป NPC <input type="file" accept="image/*" class="hidden inp-avatar" />
+            </label>
+            <button type="button" class="btn-pick-avatar">🗂️ คลังรูป</button>
+            <button type="button" class="btn-reset-avatar">🗑️ ลบรูป</button>
+          </div>
+          <div class="grid2">
+            <div>
+              <label>หมวดหมู่ (สังกัดหลังบ้าน)</label>
+              <select class="inp-cat">
+                ${state.tracks.map(t => `<option value="${t.trackKey}" ${item.category === t.trackKey ? 'selected' : ''}>${t.logo} ${escapeAttr(t.trackLabelAdmin)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label>💰 เงิน (บาท)</label>
+              <input type="number" class="inp-cash" value="${item.cash || 0}" />
+            </div>
+          </div>
+          <div>
+            <label>ชื่อบน Bubble (คั่นด้วย , ถ้ามี 2 ชื่อ)</label>
+            <input type="text" class="inp-names" value="${escapeAttr((item.speechNames || []).join(', '))}" />
+          </div>
+          <div>
+            <label>บทพูด</label>
+            <textarea class="inp-speech">${escapeAttr(item.speech || '')}</textarea>
+          </div>
+          <div class="drawer-bar">
+            <span>⚙️ ปรับสถานะ & ระดับ (สไลด์)</span>
+            ${renderToggle('toggle-drawer', drawerOpen, drawerOpen ? 'แสดง' : 'ซ่อน')}
+          </div>
+          <div class="stat-drawer ${drawerOpen ? '' : 'collapsed'}">
+            ${renderSlider('inp-risk', '⚠️ ความเสี่ยง', -10, 25, 1, item.riskDelta || 0, '%')}
+            <div class="grid2">
+              ${renderSlider('inp-rank', '⭐ เลเวล', 1, 5, 1, item.rankTier || 1, '', 'Lv.')}
+              ${renderSlider('inp-venue', '📍 ด่านขั้นต่ำ', 1, 6, 1, item.minVenueTier || 1, '', 'T')}
+            </div>
+            <div class="grid2">
+              <div>
+                <label>สเตตัสที่ส่งผล</label>
+                <select class="inp-stat-key">
+                  <option value="endurance" ${item.statEffect?.stat === 'endurance' ? 'selected' : ''}>❤️ อดทน</option>
+                  <option value="intelligence" ${item.statEffect?.stat === 'intelligence' ? 'selected' : ''}>🧠 ฉลาด</option>
+                  <option value="luck" ${item.statEffect?.stat === 'luck' ? 'selected' : ''}>🎲 ดวง</option>
+                  <option value="charm" ${item.statEffect?.stat === 'charm' ? 'selected' : ''}>✨ เสน่ห์</option>
+                </select>
+              </div>
+              ${renderSlider('inp-stat-delta', '📊 ค่าเพิ่ม/ลดสเตตัส', -20, 20, 1, item.statEffect?.delta || 0)}
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.toggle-en').addEventListener('change', (e) => {
+          item.enabled = e.target.checked;
+          card.classList.toggle('disabled', !item.enabled);
+          persistAdminState(); renderListColumn();
+        });
+        card.querySelector('.toggle-drawer').addEventListener('change', (e) => {
+          state.drawerState[`careers:${item.id}`] = e.target.checked;
+          card.querySelector('.stat-drawer').classList.toggle('collapsed', !e.target.checked);
+          e.target.closest('.switch-wrap').querySelector('span:last-child').textContent = e.target.checked ? 'แสดง' : 'ซ่อน';
+        });
+        card.querySelector('.btn-rand-card').addEventListener('click', () => {
+          randomizeCareerFields(item, true);
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.inp-cat').addEventListener('change', (e) => {
+          item.category = e.target.value;
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.inp-names').addEventListener('input', (e) => {
+          item.speechNames = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+          persistAdminState(); updatePreview(item, 'careers'); renderListColumn();
+        });
+        card.querySelector('.inp-speech').addEventListener('input', (e) => {
+          item.speech = e.target.value; persistAdminState(); updatePreview(item, 'careers');
+        });
+        card.querySelector('.inp-cash').addEventListener('input', (e) => {
+          item.cash = Number(e.target.value) || 0; persistAdminState(); updatePreview(item, 'careers'); renderListColumn();
+        });
+        bindSlider(card, 'inp-risk', (v) => { item.riskDelta = v; persistAdminState(); updatePreview(item, 'careers'); renderListColumn(); });
+        bindSlider(card, 'inp-rank', (v) => { item.rankTier = Math.max(1, Math.min(5, v)); persistAdminState(); updatePreview(item, 'careers'); renderListColumn(); });
+        bindSlider(card, 'inp-venue', (v) => { item.minVenueTier = Math.max(1, Math.min(6, v)); persistAdminState(); updatePreview(item, 'careers'); });
+        card.querySelector('.inp-stat-key').addEventListener('change', (e) => {
+          item.statEffect = { ...(item.statEffect || { delta: 0 }), stat: e.target.value };
+          persistAdminState(); updatePreview(item, 'careers');
+        });
+        bindSlider(card, 'inp-stat-delta', (v) => {
+          item.statEffect = { ...(item.statEffect || { stat: 'charm' }), delta: v };
+          persistAdminState(); updatePreview(item, 'careers');
+        });
+        card.querySelector('.inp-avatar').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { item.avatarImage = r.result; persistAdminState(); renderAll(); };
+          r.readAsDataURL(f);
+        });
+        card.querySelector('.btn-pick-avatar').addEventListener('click', () => {
+          openAssetPicker('npcs', (path) => { item.avatarImage = path; persistAdminState(); renderAll(); });
+        });
+        card.querySelector('.btn-reset-avatar').addEventListener('click', () => {
+          item.avatarImage = ''; persistAdminState(); renderAll();
+        });
+      } else if (type === 'events') {
+        editorTitle.textContent = `✏️ 3. แก้ไข Event · ${item.title || ''}`;
+        const drawerOpen = isDrawerOpen('events', item.id);
+        const evCat = getEventCategoryKey(item);
+        const bClass = evCat === 'unexpected' ? 'unexpected' : (evCat === 'good' ? 'good' : 'bad');
+        const typeLabel = evCat === 'unexpected' ? '🚨 เหนือความคาดหมาย' : (evCat === 'good' ? '✨ อีเวนต์ดี' : '⚠️ อีเวนต์ไม่ดี');
+        const evAvSrc = resolveImg(item.avatarImage);
+        const evBgInfo = getEventBgInfo(item);
+        const npcThumbHtml = evAvSrc
+          ? `<img src="${safeCssUrl(evAvSrc)}" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />`
+          : `<div style="width:52px;height:52px;border-radius:10px;background:#1e293b;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">${evCat === 'unexpected' ? '🚨' : (evCat === 'good' ? '✨' : '⚠️')}</div>`;
+        const bgThumbHtml = evBgInfo.url
+          ? `<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;" title="${escapeAttr(evBgInfo.name)}"><img src="${safeCssUrl(evBgInfo.url)}" alt="" style="width:84px;height:50px;border-radius:6px;object-fit:cover;border:1px solid ${evBgInfo.locked ? '#38bdf8' : '#f59e0b'};" /><span style="font-size:9px;color:${evBgInfo.locked ? '#7dd3fc' : '#fcd34d'};max-width:86px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${evBgInfo.locked ? '🖼️ ล็อกภาพ' : '🎲 สุ่ม Gemini'}</span></div>`
+          : `<div style="width:84px;height:50px;border-radius:6px;background:#0f172a;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);flex-shrink:0;">ไม่มีพื้นหลัง</div>`;
+
+        card.innerHTML = `
+          <div class="row" style="flex-wrap:wrap;gap:6px;">
+            <span class="badge ${bClass}">${typeLabel}</span>
+            <span class="badge ${evBgInfo.locked ? 'info' : 'good'}" style="font-size:10px;">${evBgInfo.locked ? '🖼️ พื้นหลังล็อก: ' + escapeAttr(evBgInfo.name) : '🎲 สุ่มพื้นหลัง Gemini ก่อน (' + escapeAttr(evBgInfo.name) + ')'}</span>
+            ${renderToggle('toggle-en', item.enabled !== false, 'เปิดใช้')}
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;background:rgba(30,41,59,0.55);padding:9px;border-radius:9px;border:1px solid var(--border);">
+            ${npcThumbHtml}
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(item.title || 'ไม่มีชื่อ')}</div>
+              <div style="margin-top:4px;">${item.avatarImage ? '<span class="badge good">มีรูป NPC</span>' : '<span class="badge bad">ยังไม่ใส่รูป</span>'}</div>
+            </div>
+            ${bgThumbHtml}
+            <button type="button" class="warn btn-rand-card" title="สุ่มหัวข้อ รายละเอียด และทางเลือก (คงรูปเดิมไว้)">🎲 สุ่มค่า</button>
+          </div>
+          <div class="grid2">
+            <div>
+              <label>ประเภท Event</label>
+              <select class="inp-ev-cat">
+                <option value="good" ${evCat === 'good' ? 'selected' : ''}>✨ อีเวนต์ดี</option>
+                <option value="bad" ${evCat === 'bad' ? 'selected' : ''}>⚠️ อีเวนต์ไม่ดี</option>
+                <option value="unexpected" ${evCat === 'unexpected' ? 'selected' : ''}>🚨 เหนือความคาดหมาย</option>
+              </select>
+            </div>
+            <div>
+              <label>ชื่อ Event</label>
+              <input type="text" class="inp-title" value="${escapeAttr(item.title || '')}" />
+            </div>
+          </div>
+          <div>
+            <label>รายละเอียด</label>
+            <textarea class="inp-desc">${escapeAttr(item.desc || '')}</textarea>
+          </div>
+          <div class="row" style="flex-wrap:wrap;">
+            <label class="btn" style="margin:0;flex:1;text-align:center;">
+              📷 เปลี่ยนรูป NPC <input type="file" accept="image/*" class="hidden inp-avatar" />
+            </label>
+            <button type="button" class="btn-pick-avatar">🗂️ คลังรูป</button>
+            <button type="button" class="btn-reset-avatar">🗑️ ลบรูป</button>
+          </div>
+          <div class="row" style="flex-wrap:wrap;">
+            <label class="btn" style="margin:0;flex:1;text-align:center;">
+              🖼️ เปลี่ยนพื้นหลัง Event <input type="file" accept="image/*" class="hidden inp-bg" />
+            </label>
+            <button type="button" class="btn-pick-bg">🗂️ คลังพื้นหลัง</button>
+            <button type="button" class="warn btn-rand-bg">🎲 สุ่มพื้นหลัง</button>
+            <button type="button" class="btn-reset-bg">🔄 โหมดสุ่มอัตโนมัติ</button>
+          </div>
+          <div class="drawer-bar">
+            <span>⚙️ เงื่อนไข & ทางเลือก (${(item.choices || []).length})</span>
+            ${renderToggle('toggle-drawer', drawerOpen, drawerOpen ? 'แสดง' : 'ซ่อน')}
+          </div>
+          <div class="stat-drawer ${drawerOpen ? '' : 'collapsed'}">
+            <div class="grid2">
+              ${renderSlider('inp-day', '📅 วันเริ่ม', 1, 30, 1, item.minDay || 1, '', 'วัน ')}
+              ${renderSlider('inp-lv', '⭐ เลเวลขั้นต่ำ', 1, 5, 1, item.minLevel || 1, '', 'Lv.')}
+            </div>
+            <div style="background:rgba(15,23,42,0.7);border:1px solid var(--border);border-radius:8px;padding:9px;display:flex;flex-direction:column;gap:8px;">
+              <div class="row">
+                <strong style="font-size:12px;">ทางเลือก & เพิ่ม/ลดสถานะ (${(item.choices || []).length})</strong>
+                <button type="button" class="primary btn-add-choice" style="padding:3px 9px;font-size:11px;">+ เพิ่มทางเลือก</button>
+              </div>
+              ${(item.choices || []).map((ch, ci) => `
+                <div class="choice-row" data-ci="${ci}" style="border-top:1px solid var(--border);padding-top:7px;display:flex;flex-direction:column;gap:6px;">
+                  <div class="row">
+                    <input type="text" class="ch-label" value="${escapeAttr(ch.label || '')}" placeholder="ข้อความปุ่มทางเลือก" />
+                    <button type="button" class="danger btn-del-choice" data-ci="${ci}" style="padding:3px 8px;font-size:11px;">✕</button>
+                  </div>
+                  <div><label>💰 เงิน (+/- บาท)</label><input type="number" class="ch-cash" value="${ch.cashDelta || 0}" /></div>
+                  <div class="grid2">
+                    ${renderSlider('ch-risk', '⚠️ เสี่ยง', -25, 35, 1, ch.riskDelta || 0, '%')}
+                    ${renderSlider('ch-end', '❤️ อดทน', -20, 20, 1, ch.stats?.endurance || 0)}
+                    ${renderSlider('ch-int', '🧠 ฉลาด', -20, 20, 1, ch.stats?.intelligence || 0)}
+                    ${renderSlider('ch-luck', '🎲 ดวง', -20, 20, 1, ch.stats?.luck || 0)}
+                    ${renderSlider('ch-charm', '✨ เสน่ห์', -20, 20, 1, ch.stats?.charm || 0)}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.toggle-en').addEventListener('change', (e) => {
+          item.enabled = e.target.checked;
+          card.classList.toggle('disabled', !item.enabled);
+          persistAdminState(); renderListColumn();
+        });
+        card.querySelector('.toggle-drawer').addEventListener('change', (e) => {
+          state.drawerState[`events:${item.id}`] = e.target.checked;
+          card.querySelector('.stat-drawer').classList.toggle('collapsed', !e.target.checked);
+          e.target.closest('.switch-wrap').querySelector('span:last-child').textContent = e.target.checked ? 'แสดง' : 'ซ่อน';
+        });
+        card.querySelector('.btn-rand-card').addEventListener('click', () => {
+          randomizeEventFields(item, getEventCategoryKey(item));
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.inp-ev-cat').addEventListener('change', (e) => {
+          const v = e.target.value;
+          item.type = v === 'unexpected' ? 'unexpected' : 'special';
+          item.polarity = v === 'good' ? 'good' : 'bad';
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.inp-title').addEventListener('input', (e) => {
+          item.title = e.target.value; persistAdminState(); updatePreview(item, 'events'); renderListColumn();
+        });
+        card.querySelector('.inp-desc').addEventListener('input', (e) => {
+          item.desc = e.target.value; persistAdminState(); updatePreview(item, 'events');
+        });
+        bindSlider(card, 'inp-day', (v) => { item.minDay = v; persistAdminState(); updatePreview(item, 'events'); renderListColumn(); });
+        bindSlider(card, 'inp-lv', (v) => { item.minLevel = v; persistAdminState(); updatePreview(item, 'events'); });
+        card.querySelector('.btn-add-choice').addEventListener('click', () => {
+          item.choices = Array.isArray(item.choices) ? item.choices : [];
+          item.choices.push({ label: 'ทางเลือกใหม่', cashDelta: 0, riskDelta: 0, stats: { endurance: 0, intelligence: 0, luck: 0, charm: 0 } });
+          persistAdminState(); renderEditorColumn(); renderListColumn(); updatePreview(item, 'events');
+        });
+        card.querySelectorAll('.btn-del-choice').forEach(btn => {
+          btn.addEventListener('click', () => {
+            item.choices.splice(Number(btn.dataset.ci), 1);
+            persistAdminState(); renderEditorColumn(); renderListColumn(); updatePreview(item, 'events');
+          });
+        });
+        card.querySelectorAll('.choice-row').forEach(row => {
+          const ch = item.choices[Number(row.dataset.ci)];
+          if (!ch) return;
+          ch.stats = ch.stats || {};
+          row.querySelector('.ch-label').addEventListener('input', (e) => { ch.label = e.target.value; persistAdminState(); });
+          row.querySelector('.ch-cash').addEventListener('input', (e) => { ch.cashDelta = Number(e.target.value) || 0; persistAdminState(); });
+          bindSlider(row, 'ch-risk', (v) => { ch.riskDelta = v; persistAdminState(); });
+          bindSlider(row, 'ch-end', (v) => { ch.stats.endurance = v; persistAdminState(); });
+          bindSlider(row, 'ch-int', (v) => { ch.stats.intelligence = v; persistAdminState(); });
+          bindSlider(row, 'ch-luck', (v) => { ch.stats.luck = v; persistAdminState(); });
+          bindSlider(row, 'ch-charm', (v) => { ch.stats.charm = v; persistAdminState(); });
+        });
+        card.querySelector('.inp-avatar').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { item.avatarImage = r.result; persistAdminState(); renderAll(); };
+          r.readAsDataURL(f);
+        });
+        card.querySelector('.btn-pick-avatar').addEventListener('click', () => {
+          openAssetPicker('npcs', (path) => { item.avatarImage = path; persistAdminState(); renderAll(); });
+        });
+        card.querySelector('.btn-reset-avatar').addEventListener('click', () => {
+          item.avatarImage = ''; persistAdminState(); renderAll();
+        });
+        card.querySelector('.inp-bg').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { item.bgImage = r.result; persistAdminState(); renderAll(); };
+          r.readAsDataURL(f);
+        });
+        card.querySelector('.btn-pick-bg').addEventListener('click', () => {
+          openAssetPicker('backgrounds', (path) => { item.bgImage = path; persistAdminState(); renderAll(); });
+        });
+        card.querySelector('.btn-rand-bg').addEventListener('click', () => {
+          const bgs = (state.manifest?.backgrounds || []).filter(p => p && !p.includes('rooms.webp'));
+          const gemini = bgs.filter(p => p.split('/').pop().toLowerCase().startsWith('gemini'));
+          const pool = gemini.length ? gemini : bgs;
+          if (pool.length) {
+            item.bgImage = pickOne(pool);
+            persistAdminState(); renderAll();
+          }
+        });
+        card.querySelector('.btn-reset-bg').addEventListener('click', () => {
+          item.bgImage = ''; persistAdminState(); renderAll();
+        });
+      } else if (type === 'items') {
+        editorTitle.textContent = `✏️ 3. แก้ไขไอเทมเสริม · ${item.name || ''}`;
+        const drawerOpen = isDrawerOpen('items', item.id);
+        const imgSrc = resolveImg(item.img);
+        const thumbHtml = imgSrc
+          ? `<img src="${imgSrc}" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />`
+          : `<div style="width:56px;height:56px;border-radius:10px;background:#1e293b;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">${getTrackLogo(item.category)}</div>`;
+
+        card.innerHTML = `
+          <div class="row" style="flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span class="badge">${getTrackAdminLabel(item.category)}</span>
+              <span class="badge good">เพิ่มระดับ +${item.upgradeLevel || 0}/5</span>
+            </div>
+            ${renderToggle('toggle-en', item.enabled !== false, 'เปิดใช้')}
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;background:rgba(30,41,59,0.55);padding:9px;border-radius:9px;border:1px solid var(--border);">
+            ${thumbHtml}
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(item.name || 'ไม่มีชื่อ')}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} ฿ · เสี่ยง ${item.riskDelta || 0}%</div>
+            </div>
+            <button type="button" class="warn btn-rand-card" title="สุ่มค่าไอเทม (คงรูปเดิมไว้)">🎲 สุ่มค่า</button>
+          </div>
+          <div class="row" style="flex-wrap:wrap;">
+            <label class="btn" style="margin:0;flex:1;text-align:center;">
+              📷 เปลี่ยนรูป <input type="file" accept="image/*" class="hidden inp-img" />
+            </label>
+            <button type="button" class="btn-pick-img">🗂️ คลังรูป</button>
+            <button type="button" class="btn-reset-img">🗑️ ลบรูป</button>
+          </div>
+          <div class="grid2">
+            <div>
+              <label>หมวดหมู่ (สังกัด Connection)</label>
+              <select class="inp-cat">
+                ${state.tracks.map(t => `<option value="${t.trackKey}" ${item.category === t.trackKey ? 'selected' : ''}>${t.logo} ${escapeAttr(t.trackLabelAdmin)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label>💰 ราคา (บาท)</label>
+              <input type="number" class="inp-price" value="${item.price || 0}" />
+            </div>
+          </div>
+          <div>
+            <label>ชื่อไอเทม</label>
+            <input type="text" class="inp-name" value="${escapeAttr(item.name || '')}" />
+          </div>
+          <div class="drawer-bar">
+            <span>⚙️ ปรับสถานะไอเทม (สไลด์)</span>
+            ${renderToggle('toggle-drawer', drawerOpen, drawerOpen ? 'แสดง' : 'ซ่อน')}
+          </div>
+          <div class="stat-drawer ${drawerOpen ? '' : 'collapsed'}">
+            <div class="grid2">
+              ${renderSlider('inp-upglv', '⭐ ระดับตีบวก', 0, 5, 1, item.upgradeLevel || 0, '', '+')}
+              ${renderSlider('inp-pow', '⚡ อำนาจ', -10, 30, 1, item.powerBonus || 0)}
+              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' ฿')}
+              ${renderSlider('inp-risk', '⚠️ เสี่ยง', -15, 15, 1, item.riskDelta || 0, '%')}
+              ${renderSlider('inp-st-end', '❤️ อดทน', -15, 20, 1, item.stats?.endurance || 0)}
+              ${renderSlider('inp-st-int', '🧠 ฉลาด', -15, 20, 1, item.stats?.intelligence || 0)}
+              ${renderSlider('inp-st-luck', '🎲 ดวง', -15, 20, 1, item.stats?.luck || 0)}
+              ${renderSlider('inp-st-charm', '✨ เสน่ห์', -15, 20, 1, item.stats?.charm || 0)}
+            </div>
+          </div>
+        `;
+
+        item.stats = item.stats || {};
+        card.querySelector('.toggle-en').addEventListener('change', (e) => {
+          item.enabled = e.target.checked; card.classList.toggle('disabled', !item.enabled);
+          persistAdminState(); renderListColumn();
+        });
+        card.querySelector('.toggle-drawer').addEventListener('change', (e) => {
+          state.drawerState[`items:${item.id}`] = e.target.checked;
+          card.querySelector('.stat-drawer').classList.toggle('collapsed', !e.target.checked);
+          e.target.closest('.switch-wrap').querySelector('span:last-child').textContent = e.target.checked ? 'แสดง' : 'ซ่อน';
+        });
+        card.querySelector('.btn-rand-card').addEventListener('click', () => {
+          randomizeItemFields(item, true);
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.inp-cat').addEventListener('change', (e) => {
+          item.category = e.target.value;
+          item.connectionTracks = [item.category];
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.inp-name').addEventListener('input', (e) => {
+          item.name = e.target.value; persistAdminState(); updatePreview(item, 'items'); renderListColumn();
+        });
+        card.querySelector('.inp-price').addEventListener('input', (e) => {
+          item.price = Number(e.target.value) || 0; persistAdminState(); updatePreview(item, 'items'); renderListColumn();
+        });
+        bindSlider(card, 'inp-upglv', (v) => { item.upgradeLevel = Math.max(0, Math.min(5, v)); persistAdminState(); updatePreview(item, 'items'); renderListColumn(); });
+        bindSlider(card, 'inp-pow', (v) => { item.powerBonus = v; persistAdminState(); updatePreview(item, 'items'); });
+        bindSlider(card, 'inp-wealth', (v) => { item.wealthBonus = v; persistAdminState(); updatePreview(item, 'items'); });
+        bindSlider(card, 'inp-risk', (v) => { item.riskDelta = v; persistAdminState(); updatePreview(item, 'items'); });
+        bindSlider(card, 'inp-st-end', (v) => { item.stats.endurance = v; persistAdminState(); });
+        bindSlider(card, 'inp-st-int', (v) => { item.stats.intelligence = v; persistAdminState(); });
+        bindSlider(card, 'inp-st-luck', (v) => { item.stats.luck = v; persistAdminState(); });
+        bindSlider(card, 'inp-st-charm', (v) => { item.stats.charm = v; persistAdminState(); });
+        card.querySelector('.inp-img').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { item.img = r.result; persistAdminState(); renderAll(); };
+          r.readAsDataURL(f);
+        });
+        card.querySelector('.btn-pick-img').addEventListener('click', () => {
+          openAssetPicker('npcs', (path) => { item.img = path; persistAdminState(); renderAll(); });
+        });
+        card.querySelector('.btn-reset-img').addEventListener('click', () => {
+          item.img = ''; persistAdminState(); renderAll();
+        });
+      } else if (type === 'businessUpgrades') {
+        editorTitle.textContent = `✏️ 3. แก้ไขของแต่งกิจการ · ${item.name || ''}`;
+        const drawerOpen = isDrawerOpen('businessUpgrades', item.id);
+        const imgSrc = resolveImg(item.img);
+        const thumbHtml = imgSrc
+          ? `<img src="${imgSrc}" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />`
+          : `<div style="width:56px;height:56px;border-radius:10px;background:#1e293b;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🏢</div>`;
+        item.synergyTracks = Array.isArray(item.synergyTracks) ? item.synergyTracks : [];
+
+        card.innerHTML = `
+          <div class="row" style="flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span class="badge">🏢 ของแต่งกิจการ</span>
+              <span class="badge good">เพิ่มระดับ +${item.upgradeLevel || 0}/5</span>
+            </div>
+            ${renderToggle('toggle-en', item.enabled !== false, 'เปิดใช้')}
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;background:rgba(30,41,59,0.55);padding:9px;border-radius:9px;border:1px solid var(--border);">
+            ${thumbHtml}
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(item.name || 'ไม่มีชื่อ')}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} ฿ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%</div>
+            </div>
+            <button type="button" class="warn btn-rand-card" title="สุ่มค่าของแต่งกิจการ (คงรูปเดิมไว้)">🎲 สุ่มค่า</button>
+          </div>
+          <div class="row" style="flex-wrap:wrap;">
+            <label class="btn" style="margin:0;flex:1;text-align:center;">
+              📷 เปลี่ยนรูป <input type="file" accept="image/*" class="hidden inp-img" />
+            </label>
+            <button type="button" class="btn-pick-img">🗂️ คลังรูป</button>
+            <button type="button" class="btn-reset-img">🗑️ ลบรูป</button>
+          </div>
+          <div>
+            <label>ชื่อของแต่งกิจการ</label>
+            <input type="text" class="inp-name" value="${escapeAttr(item.name || '')}" />
+          </div>
+          <div class="grid2">
+            <div><label>💰 ราคา (บาท)</label><input type="number" class="inp-price" value="${item.price || 0}" /></div>
+            <div><label>💵 รายได้ (+/- บาท)</label><input type="number" class="inp-inc" value="${item.incomeBonus || 0}" /></div>
+          </div>
+          <div>
+            <label>หมวดที่เกื้อหนุน (เปิด/ปิดได้หลายหมวด)</label>
+            <div class="matchup-grid">
+              ${state.tracks.map(t => {
+                const on = item.synergyTracks.includes(t.trackKey);
+                return `<div class="matchup-item ${on ? 'is-synergy' : ''}">
+                  <span>${t.logo} ${escapeAttr(t.trackLabelAdmin)}</span>
+                  ${renderToggle('bu-syn-toggle', on, '', `data-tk="${t.trackKey}"`)}
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+          <div class="drawer-bar">
+            <span>⚙️ ปรับสถานะของแต่ง (สไลด์)</span>
+            ${renderToggle('toggle-drawer', drawerOpen, drawerOpen ? 'แสดง' : 'ซ่อน')}
+          </div>
+          <div class="stat-drawer ${drawerOpen ? '' : 'collapsed'}">
+            <div class="grid2">
+              ${renderSlider('inp-upglv', '⭐ ระดับตีบวก', 0, 5, 1, item.upgradeLevel || 0, '', '+')}
+              ${renderSlider('inp-pow', '⚡ อำนาจ', -10, 30, 1, item.powerBonus || 0)}
+              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' ฿')}
+              ${renderSlider('inp-risk', '⚠️ เสี่ยง', -20, 20, 1, item.riskDelta || 0, '%')}
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.toggle-en').addEventListener('change', (e) => {
+          item.enabled = e.target.checked; card.classList.toggle('disabled', !item.enabled);
+          persistAdminState(); renderListColumn();
+        });
+        card.querySelector('.toggle-drawer').addEventListener('change', (e) => {
+          state.drawerState[`businessUpgrades:${item.id}`] = e.target.checked;
+          card.querySelector('.stat-drawer').classList.toggle('collapsed', !e.target.checked);
+          e.target.closest('.switch-wrap').querySelector('span:last-child').textContent = e.target.checked ? 'แสดง' : 'ซ่อน';
+        });
+        card.querySelector('.btn-rand-card').addEventListener('click', () => {
+          randomizeBizUpgradeFields(item, true);
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.inp-name').addEventListener('input', (e) => {
+          item.name = e.target.value; persistAdminState(); updatePreview(item, 'businessUpgrades'); renderListColumn();
+        });
+        card.querySelector('.inp-price').addEventListener('input', (e) => {
+          item.price = Number(e.target.value) || 0; persistAdminState(); updatePreview(item, 'businessUpgrades');
+        });
+        card.querySelector('.inp-inc').addEventListener('input', (e) => {
+          item.incomeBonus = Number(e.target.value) || 0; persistAdminState(); updatePreview(item, 'businessUpgrades'); renderListColumn();
+        });
+        card.querySelectorAll('.bu-syn-toggle').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            const tk = chk.dataset.tk;
+            if (e.target.checked) {
+              if (!item.synergyTracks.includes(tk)) item.synergyTracks.push(tk);
+            } else if (tab === 'characterPacks') {
+          const bImg = resolveImg(item.normalImg || item.slimImg || item.headsImg);
+          thumbHtml = bImg
+            ? `<div class="list-thumb" style="background-image:url('${bImg}');background-size:300% 200%;background-position:0% 0%;background-repeat:no-repeat;background-color:#fff;"></div>`
+            : `<div class="list-thumb">${item.gender === 'male' ? '👨' : '👩'}</div>`;
+          titleText = `ชุดที่ ${item.setNo || 1} · ${item.name || ''}`;
+          subText = `${item.gender === 'male' ? '👨 ชาย' : '👩 หญิง'} · ${(item.outfits || []).length} เสื้อผ้า · ${item.syncToShop !== false && !item.isBuiltin ? '🛒 ซิงก์ร้านค้า' : 'พื้นฐาน'}`;
+        } else {
+              item.synergyTracks = item.synergyTracks.filter(x => x !== tk);
+            }
+            persistAdminState(); renderAll();
+          });
+        });
+        bindSlider(card, 'inp-upglv', (v) => { item.upgradeLevel = Math.max(0, Math.min(5, v)); persistAdminState(); updatePreview(item, 'businessUpgrades'); renderListColumn(); });
+        bindSlider(card, 'inp-pow', (v) => { item.powerBonus = v; persistAdminState(); updatePreview(item, 'businessUpgrades'); });
+        bindSlider(card, 'inp-wealth', (v) => { item.wealthBonus = v; persistAdminState(); updatePreview(item, 'businessUpgrades'); });
+        bindSlider(card, 'inp-risk', (v) => { item.riskDelta = v; persistAdminState(); updatePreview(item, 'businessUpgrades'); });
+        card.querySelector('.inp-img').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { item.img = r.result; persistAdminState(); renderAll(); };
+          r.readAsDataURL(f);
+        });
+        card.querySelector('.btn-pick-img').addEventListener('click', () => {
+          openAssetPicker('backgrounds', (path) => { item.img = path; persistAdminState(); renderAll(); });
+        });
+        card.querySelector('.btn-reset-img').addEventListener('click', () => {
+          item.img = ''; persistAdminState(); renderAll();
+        });
+      } else if (type === 'characterPacks') {
+        editorTitle.textContent = `👗 3. ตั้งค่าชุดที่ ${item.setNo || 1} · ${item.name || ''}`;
+        item.outfits = Array.isArray(item.outfits) && item.outfits.length === 6
+          ? item.outfits
+          : Array.from({ length: 6 }, (_, idx) => ({ slot: idx, name: `ชุดแฟชั่น ${idx + 1}`, price: 6000 + idx * 3000, beauty: 4 + idx, energy: 0, iq: 0, luck: 0 }));
+        const drawerOpen = isDrawerOpen('characterPacks', item.id);
+        const sheetPreview = (src, label, cls) => {
+          const res = resolveImg(src);
+          return `
+            <div style="background:rgba(15,23,42,0.75);border:1px solid var(--border);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:11px;font-weight:700;color:#e2e8f0;">${label}</div>
+              ${res
+                ? `<img src="${res}" alt="" style="width:100%;height:96px;object-fit:contain;background:#fff;border-radius:6px;border:1px solid var(--border);" />`
+                : `<div style="width:100%;height:96px;border-radius:6px;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);">ยังไม่ได้อัปโหลดชีต</div>`}
+              <div class="row" style="gap:5px;">
+                <label class="btn" style="margin:0;flex:1;text-align:center;font-size:11px;padding:4px 6px;">
+                  📷 อัปโหลด PNG <input type="file" accept="image/*" class="hidden ${cls}" />
+                </label>
+                <button type="button" class="btn-clear-sheet" data-field="${cls}" style="padding:4px 7px;font-size:11px;">🗑️</button>
+              </div>
+            </div>
+          `;
+        };
+        const previewSheet = resolveImg(item.normalImg || item.slimImg || item.curveImg || '');
+        card.innerHTML = `
+          <div class="row" style="flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span class="badge info">ชุดที่ ${item.setNo || 1}</span>
+              <span class="badge">${item.gender === 'male' ? '👨 ร่างชาย' : '👩 ร่างหญิง'}</span>
+              ${item.isBuiltin ? '<span class="badge good">ชุดพื้นฐานในเกม</span>' : '<span class="badge good">🛒 ซิงก์เข้าไอเทม/ร้านค้า</span>'}
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              ${renderToggle('toggle-en', item.enabled !== false, 'เปิดใช้')}
+              ${!item.isBuiltin ? renderToggle('toggle-sync', item.syncToShop !== false, 'เพิ่มเข้าไอเทม') : ''}
+            </div>
+          </div>
+          <div class="row" style="flex-wrap:wrap;gap:6px;">
+            <button type="button" class="warn btn-rand-pack" title="สุ่มชื่อเสื้อผ้า ราคา และบัฟสถานะ (คงรูปชีตที่อัปโหลดไว้)">🎲 สุ่มชื่อชุด & สเตตัส</button>
+            ${!item.isBuiltin ? '<button type="button" class="danger btn-del-pack">🗑️ ลบชุดนี้</button>' : ''}
+          </div>
+          <div class="grid2">
+            <div><label>เลขชุด (Set No.)</label><input type="number" min="1" max="99" class="pk-setno" value="${item.setNo || 1}" /></div>
+            <div>
+              <label>เพศของชุดตัวละคร</label>
+              <select class="pk-gender">
+                <option value="female" ${item.gender === 'female' ? 'selected' : ''}>👩 หญิง (ร่างหญิง)</option>
+                <option value="male" ${item.gender === 'male' ? 'selected' : ''}>👨 ชาย (ร่างชาย)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>ชื่อชุดตัวละคร</label>
+            <input type="text" class="pk-name" value="${escapeAttr(item.name || '')}" />
+          </div>
+          <div style="font-size:11px;color:#7dd3fc;">📌 อัปโหลดไฟล์ชีตมาตรฐาน (3×2 ชุดพื้นใส/ขาว คอ-แขนสีฟ้า + ชีตหน้า 5×2 ทรง) ระบบจะตัดและเชื่อมเข้าตัวละคร + ร้านค้าให้อัตโนมัติ</div>
+          <div class="grid2">
+            ${sheetPreview(item.slimImg, '🧍 ชีตหุ่นผอม (3×2)', 'pk-slim')}
+            ${sheetPreview(item.normalImg, '🧍 ชีตหุ่นปกติ (3×2)', 'pk-normal')}
+            ${sheetPreview(item.curveImg, '🧍 ชีตหุ่นอ้วน/อวบ (3×2)', 'pk-curve')}
+            ${sheetPreview(item.headsImg, '👦 ชีตหน้า/ทรงผม (5×2)', 'pk-heads')}
+          </div>
+          <div class="drawer-bar">
+            <span>👗 ตั้งค่า 6 เสื้อผ้าในชุดนี้ (ซิงก์เข้าไอเทม/ร้านค้า)</span>
+            ${renderToggle('toggle-drawer', drawerOpen, drawerOpen ? 'แสดง' : 'ซ่อน')}
+          </div>
+          <div class="stat-drawer ${drawerOpen ? '' : 'collapsed'}">
+            ${item.outfits.map((o, oi) => {
+              const col = oi % 3, row = Math.floor(oi / 3);
+              const thumb = previewSheet
+                ? `<div style="width:42px;height:56px;border-radius:6px;background-color:#fff;background-image:url('${previewSheet}');background-size:300% 200%;background-position:${col * 50}% ${row * 100}%;background-repeat:no-repeat;border:1px solid var(--border);flex-shrink:0;"></div>`
+                : `<div style="width:42px;height:56px;border-radius:6px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">👗</div>`;
+              return `
+                <div class="pk-outfit-row" data-oi="${oi}" style="background:rgba(15,23,42,0.72);border:1px solid var(--border);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    ${thumb}
+                    <div class="grid2" style="flex:1;">
+                      <div><label>ช่องที่ ${oi + 1} · ชื่อชุด</label><input type="text" class="po-name" value="${escapeAttr(o.name || '')}" /></div>
+                      <div><label>💰 ราคา (บาท)</label><input type="number" class="po-price" value="${o.price || 0}" /></div>
+                    </div>
+                  </div>
+                  <div class="grid2">
+                    ${renderSlider('po-beauty', '✨ เสน่ห์', 0, 25, 1, o.beauty || 0)}
+                    ${renderSlider('po-energy', '❤️ อดทน', 0, 25, 1, o.energy || 0)}
+                    ${renderSlider('po-iq', '🧠 ฉลาด', 0, 25, 1, o.iq || 0)}
+                    ${renderSlider('po-luck', '🎲 ดวง', 0, 25, 1, o.luck || 0)}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        card.querySelector('.toggle-en').addEventListener('change', (e) => {
+          item.enabled = e.target.checked; card.classList.toggle('disabled', !item.enabled);
+          persistAdminState(); renderListColumn();
+        });
+        card.querySelector('.toggle-sync')?.addEventListener('change', (e) => {
+          item.syncToShop = e.target.checked; persistAdminState(); renderAll();
+        });
+        card.querySelector('.toggle-drawer').addEventListener('change', (e) => {
+          state.drawerState[`characterPacks:${item.id}`] = e.target.checked;
+          card.querySelector('.stat-drawer').classList.toggle('collapsed', !e.target.checked);
+          e.target.closest('.switch-wrap').querySelector('span:last-child').textContent = e.target.checked ? 'แสดง' : 'ซ่อน';
+        });
+        card.querySelector('.pk-setno').addEventListener('input', (e) => {
+          item.setNo = Math.max(1, Number(e.target.value) || 1); persistAdminState(); renderListColumn(); updatePreview(item, 'characterPacks');
+        });
+        card.querySelector('.pk-gender').addEventListener('change', (e) => {
+          item.gender = e.target.value; persistAdminState(); renderAll();
+        });
+        card.querySelector('.pk-name').addEventListener('input', (e) => {
+          item.name = e.target.value; persistAdminState(); renderListColumn(); updatePreview(item, 'characterPacks');
+        });
+        const sheetFieldMap = { 'pk-slim': 'slimImg', 'pk-normal': 'normalImg', 'pk-curve': 'curveImg', 'pk-heads': 'headsImg' };
+        Object.entries(sheetFieldMap).forEach(([cls, prop]) => {
+          card.querySelector('.' + cls)?.addEventListener('change', (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = () => { item[prop] = r.result; persistAdminState(); renderAll(); };
+            r.readAsDataURL(f);
+          });
+        });
+        card.querySelectorAll('.btn-clear-sheet').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const prop = sheetFieldMap[btn.dataset.field];
+            if (prop) { item[prop] = ''; persistAdminState(); renderAll(); }
+          });
+        });
+        card.querySelector('.btn-rand-pack').addEventListener('click', () => {
+          const styleNames = ['สูทหรูรุ่นใหม่', 'แจ็คเก็ตปาร์ตี้', 'ชุดราตรี VIP', 'สตรีทแฟชั่น', 'สูทผู้บริหารรุ่นพิเศษ', 'ชุดสปอร์ตลิมิเต็ด'];
+          item.outfits.forEach((o, idx) => {
+            o.name = styleNames[idx] + ' #' + randInt(1, 9);
+            o.price = randInt(40, 350) * 100;
+            o.beauty = randInt(2, 16);
+            o.energy = randInt(0, 10);
+            o.iq = randInt(0, 10);
+            o.luck = randInt(0, 10);
+          });
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.btn-del-pack')?.addEventListener('click', () => {
+          if (!confirm(`ลบ ${item.name} ใช่ไหม?`)) return;
+          state.characterPacks = state.characterPacks.filter(x => x.id !== item.id);
+          state.selected = null;
+          persistAdminState(); renderAll();
+        });
+        card.querySelectorAll('.pk-outfit-row').forEach(row => {
+          const o = item.outfits[Number(row.dataset.oi)];
+          if (!o) return;
+          row.querySelector('.po-name').addEventListener('input', (e) => { o.name = e.target.value; persistAdminState(); });
+          row.querySelector('.po-price').addEventListener('input', (e) => { o.price = Number(e.target.value) || 0; persistAdminState(); });
+          bindSlider(row, 'po-beauty', (v) => { o.beauty = v; persistAdminState(); });
+          bindSlider(row, 'po-energy', (v) => { o.energy = v; persistAdminState(); });
+          bindSlider(row, 'po-iq', (v) => { o.iq = v; persistAdminState(); });
+          bindSlider(row, 'po-luck', (v) => { o.luck = v; persistAdminState(); });
+        });
+      } else if (type === 'identities') {
+        editorTitle.textContent = `🪪 3. แก้ไขตัวละคร · ${item.label || item.id}`;
+        const icSrc = resolveImg(item.icon);
+        const drawerOpen = isDrawerOpen('identities', item.id);
+        card.innerHTML = `
+          <div class="card-head">
+            <div class="avatar-box" style="border-radius:50%;overflow:hidden;">
+              ${icSrc ? `<img src="${icSrc}" alt="" />` : `<span>${item.bodyType === 'male' ? '👨' : '👩'}</span>`}
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <span class="badge info">🪪 เลือกตัวละคร · ${item.bodyType === 'male' ? 'ร่างชาย' : 'ร่างหญิง'}</span>
+                ${renderToggle('toggle-en', item.enabled !== false, 'เปิดใช้งาน')}
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px;">ID: ${escapeAttr(item.id)}</div>
+              <div class="card-actions" style="margin-top:6px;">
+                <label class="btn" style="margin:0;color:var(--text);">
+                  📷 อัปโหลดไอคอน
+                  <input type="file" class="id-icon-upload hidden" accept="image/*" />
+                </label>
+                <button type="button" class="btn-pick-id-icon">🗂️ เลือกจากคลัง</button>
+                <button type="button" class="btn-reset-id-icon">ล้างรูป</button>
+                <button type="button" class="warn btn-rand-id">🎲 สุ่มค่าเริ่มต้น</button>
+                ${!['female','trans_f','gay','male','tomboy','lesbian'].includes(item.id) ? '<button type="button" class="danger btn-del-id">🗑 ลบ</button>' : ''}
+              </div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div>
+              <label>ชื่อตัวละครที่แสดงในการ์ด</label>
+              <input type="text" class="id-label" value="${escapeAttr(item.label || '')}" />
+            </div>
+            <div>
+              <label>รูปร่างหลักที่ใช้แต่งตัว</label>
+              <select class="id-bodytype">
+                <option value="female" ${item.bodyType === 'female' ? 'selected' : ''}>👩 ร่างหญิง</option>
+                <option value="male" ${item.bodyType === 'male' ? 'selected' : ''}>👨 ร่างชาย</option>
+              </select>
+            </div>
+          </div>
+          <div class="drawer-bar">
+            <span>📊 สถานะเริ่มต้น & โบนัส (สไลด์ปรับได้ทั้งหมด)</span>
+            ${renderToggle('toggle-drawer', drawerOpen, drawerOpen ? 'แสดง' : 'ซ่อน')}
+          </div>
+          <div class="stat-drawer ${drawerOpen ? '' : 'collapsed'}">
+            <div class="grid2">
+              ${renderSlider('id-energy', '❤️ อดทนเริ่มต้น', -20, 30, 1, item.energyDelta || 0)}
+              ${renderSlider('id-iq', '🧠 ฉลาดเริ่มต้น', -20, 30, 1, item.iqDelta || 0)}
+              ${renderSlider('id-luck', '🎲 ดวงเริ่มต้น', -20, 30, 1, item.luckDelta || 0)}
+              ${renderSlider('id-beauty', '✨ เสน่ห์เริ่มต้น', -20, 30, 1, item.beautyDelta || 0)}
+              ${renderSlider('id-income', '💰 โบนัสรายได้ (%)', -20, 50, 1, item.incomeBonusPct || 0, '%')}
+              ${renderSlider('id-risk', '⚠️ ความเสี่ยงเริ่มต้น (%)', -20, 30, 1, item.riskDelta || 0, '%')}
+            </div>
+            <div>
+              <label>💵 เงินสดเริ่มต้นเพิ่ม / ลด (บาท)</label>
+              <input type="number" class="id-cash" step="500" value="${Number(item.cashDelta || 0)}" />
+            </div>
+          </div>
+        `;
+        card.querySelector('.toggle-en').addEventListener('change', (e) => {
+          item.enabled = e.target.checked; card.classList.toggle('disabled', !item.enabled);
+          persistAdminState(); renderListColumn();
+        });
+        card.querySelector('.toggle-drawer').addEventListener('change', (e) => {
+          state.drawerState[`identities:${item.id}`] = e.target.checked;
+          card.querySelector('.stat-drawer').classList.toggle('collapsed', !e.target.checked);
+          e.target.closest('.switch-wrap').querySelector('span:last-child').textContent = e.target.checked ? 'แสดง' : 'ซ่อน';
+        });
+        card.querySelector('.id-label').addEventListener('input', (e) => {
+          item.label = e.target.value; persistAdminState(); renderListColumn(); updatePreview(item, 'identities');
+        });
+        card.querySelector('.id-bodytype').addEventListener('change', (e) => {
+          item.bodyType = e.target.value; persistAdminState(); renderAll();
+        });
+        card.querySelector('.id-cash').addEventListener('input', (e) => {
+          item.cashDelta = Number(e.target.value) || 0; persistAdminState(); updatePreview(item, 'identities');
+        });
+        bindSlider(card, 'id-energy', (v) => { item.energyDelta = v; persistAdminState(); renderListColumn(); updatePreview(item, 'identities'); });
+        bindSlider(card, 'id-iq', (v) => { item.iqDelta = v; persistAdminState(); renderListColumn(); updatePreview(item, 'identities'); });
+        bindSlider(card, 'id-luck', (v) => { item.luckDelta = v; persistAdminState(); renderListColumn(); updatePreview(item, 'identities'); });
+        bindSlider(card, 'id-beauty', (v) => { item.beautyDelta = v; persistAdminState(); renderListColumn(); updatePreview(item, 'identities'); });
+        bindSlider(card, 'id-income', (v) => { item.incomeBonusPct = v; persistAdminState(); renderListColumn(); updatePreview(item, 'identities'); });
+        bindSlider(card, 'id-risk', (v) => { item.riskDelta = v; persistAdminState(); renderListColumn(); updatePreview(item, 'identities'); });
+        card.querySelector('.id-icon-upload').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { item.icon = r.result; persistAdminState(); renderAll(); };
+          r.readAsDataURL(f);
+        });
+        card.querySelector('.btn-pick-id-icon').addEventListener('click', () => {
+          openAssetPicker('npcs', (p) => { item.icon = p; persistAdminState(); renderAll(); });
+        });
+        card.querySelector('.btn-reset-id-icon').addEventListener('click', () => {
+          item.icon = ''; persistAdminState(); renderAll();
+        });
+        card.querySelector('.btn-rand-id').addEventListener('click', () => {
+          item.energyDelta = randInt(-3, 12);
+          item.iqDelta = randInt(-3, 12);
+          item.luckDelta = randInt(-2, 12);
+          item.beautyDelta = randInt(-2, 12);
+          item.incomeBonusPct = randInt(0, 15);
+          item.riskDelta = randInt(-5, 5);
+          item.cashDelta = randInt(0, 6) * 500;
+          persistAdminState(); renderAll();
+        });
+        card.querySelector('.btn-del-id')?.addEventListener('click', () => {
+          if (!confirm(`ลบตัวละคร "${item.label}" ใช่ไหม?`)) return;
+          state.identities = state.identities.filter(x => x.id !== item.id);
+          state.selected = null;
+          persistAdminState(); renderAll();
+        });
+      } else if (type === 'eventDirector') {
+        const d = EventDirector.normalizeConfig(state.eventDirector);
+        state.eventDirector = d;
+        const wInfo = EventDirector.getWindowInfo(d);
+        const wNorm = EventDirector.getNormalizedWeights(d, { cash: 12000, risk: 18, energy: 80 }, {}, wInfo.effectiveMode);
+        const simList = EventDirector.simulateNextEvents(state.events, d, 10);
+        editorTitle.textContent = `🎛️ 3. ตั้งค่าการเกิด Event · ${wInfo.modeObj.icon} ${wInfo.modeObj.shortName}`;
+
+        card.innerHTML = `
+          <div class="row" style="flex-wrap:wrap;gap:6px;justify-content:space-between;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span class="badge info">${wInfo.modeObj.icon} ${escapeAttr(wInfo.modeObj.shortName)}</span>
+              <span class="badge good">รอบใหม่ใน <b data-dir-countdown>${EventDirector.formatCountdown(wInfo.remainingMs)}</b></span>
+            </div>
+            ${renderToggle('dir-en', d.enabled !== false, 'เปิดใช้ระบบควบคุม')}
+          </div>
+          <div class="row" style="flex-wrap:wrap;gap:6px;">
+            ${Object.values(EventDirector.TEMPLATES).map(tpl =>
+              `<button type="button" class="btn-tpl ${d.template === tpl.id ? 'primary' : ''}" data-tpl="${tpl.id}" style="flex:1;">${tpl.icon} ${tpl.id === 'easy' ? 'ง่าย' : (tpl.id === 'medium' ? 'ปานกลาง (Hybrid)' : 'ยาก')}</button>`
+            ).join('')}
+            <button type="button" class="warn btn-dir-reshuffle">🎲 สับลำดับใหม่ทันที</button>
+          </div>
+          <div style="background:rgba(15,23,42,0.7);border:1px solid var(--border);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:11px;font-weight:700;color:#cbd5e1;">🎯 ขอบเขตที่นำกฎสุ่มไปใช้</div>
+            <div class="row" style="flex-wrap:wrap;gap:10px;">
+              ${renderToggle('dir-ap-good', d.applyTo.good, '✨ Event ดี')}
+              ${renderToggle('dir-ap-bad', d.applyTo.bad, '⚠️ Event ไม่ดี')}
+              ${renderToggle('dir-ap-unexp', d.applyTo.unexpected, '🚨 เหนือความคาดหมาย')}
+              ${renderToggle('dir-ap-bg', d.applyTo.backgrounds, '🖼️ สุ่มพื้นหลัง Gemini ก่อน')}
+              ${renderToggle('dir-defer', d.deferMidEvent, '🛑 ไม่เปลี่ยนกลางคันขณะเปิดอ่าน')}
+            </div>
+          </div>
+          <div class="grid2">
+            ${renderSlider('dir-interval', '⏱️ รอบสับลำดับอัตโนมัติ (นาที)', 1, 60, 1, d.intervalMinutes, ' นาที')}
+            ${renderSlider('dir-rot-min', '🔀 รอบสลับวิธีสุ่ม โหมด 6 (นาที)', 5, 180, 5, d.modeRotateMinutes, ' นาที')}
+          </div>
+          ${d.mode === 'schedule_rotate' ? `
+            <div style="background:rgba(88,28,135,0.22);border:1px solid rgba(168,85,247,0.45);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:11px;font-weight:700;color:#e9d5ff;">🔀 ติ๊กเลือกวิธีสุ่มที่จะให้สลับวนตามช่วงเวลา (กำลังใช้: ${wInfo.effectiveModeObj.icon} ${escapeAttr(wInfo.effectiveModeObj.shortName)})</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                ${EventDirector.MODES.filter(m => m.core).map(m => `
+                  <div class="matchup-item ${d.rotatePool.includes(m.id) ? 'is-synergy' : ''}">
+                    <span style="font-size:11px;">${m.icon} ${escapeAttr(m.shortName)}</span>
+                    ${renderToggle('dir-rot-pool', d.rotatePool.includes(m.id), '', `data-mid="${m.id}"`)}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+          <div style="background:rgba(15,23,42,0.7);border:1px solid var(--border);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;">
+              <span>⚖️ สัดส่วนโอกาสเกิด Event (คำนวณจริง)</span>
+              <span>✨ ${wNorm.good}% · ⚠️ ${wNorm.bad}% · 🚨 ${wNorm.unexpected}%</span>
+            </div>
+            <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:#020617;">
+              <div style="width:${wNorm.good}%;background:#22c55e;"></div>
+              <div style="width:${wNorm.bad}%;background:#f59e0b;"></div>
+              <div style="width:${wNorm.unexpected}%;background:#ef4444;"></div>
+            </div>
+            <div class="grid3">
+              ${renderSlider('dir-w-good', '✨ Event ดี', 0, 100, 1, d.weights.good, '%')}
+              ${renderSlider('dir-w-bad', '⚠️ Event ไม่ดี', 0, 100, 1, d.weights.bad, '%')}
+              ${renderSlider('dir-w-unexp', '🚨 เหนือความคาดหมาย', 0, 100, 1, d.weights.unexpected, '%')}
+            </div>
+          </div>
+          <div class="grid2">
+            ${renderSlider('dir-pity-bad', '🛡️ กันซวยติดกันสูงสุด', 1, 10, 1, d.pityBadStreak, ' ครั้ง')}
+            ${renderSlider('dir-pity-unexp', '🚨 การันตีเหนือความคาดหมายทุก', 1, 15, 1, d.pityUnexpectedGap, ' ครั้ง')}
+            ${renderSlider('dir-norepeat', '🃏 ห้ามซ้ำย้อนหลัง', 0, 30, 1, d.noRepeatWindow, ' อีเวนต์')}
+            ${renderSlider('dir-adaptive', '🎭 ความแรง Adaptive Director', 0, 100, 5, d.adaptiveStrength, '%')}
+          </div>
+          <div style="background:rgba(15,23,42,0.78);border:1px solid var(--border);border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:12px;">🔮 จำลองคิว 10 Event ถัดไป (คลิกดูพรีวิวด้านขวาได้)</strong>
+              <span class="badge info">โหมดจริง: ${wInfo.effectiveModeObj.icon} ${escapeAttr(wInfo.effectiveModeObj.shortName)}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;max-height:230px;overflow-y:auto;">
+              ${simList.map((row, idx) => {
+                const ev = row.event;
+                const bCls = row.category === 'unexpected' ? 'unexpected' : (row.category === 'good' ? 'good' : 'bad');
+                const cLbl = row.category === 'unexpected' ? '🚨 เหนือความคาดหมาย' : (row.category === 'good' ? '✨ ดี' : '⚠️ ไม่ดี');
+                const av = resolveImg(ev.avatarImage);
+                return `
+                  <div class="list-item sim-ev-row" data-si="${idx}" style="padding:5px 7px;">
+                    <span class="badge" style="min-width:26px;text-align:center;">#${row.index}</span>
+                    ${av ? `<img class="list-thumb" src="${safeCssUrl(av)}" alt="" style="width:28px;height:28px;" />` : `<div class="list-thumb" style="width:28px;height:28px;font-size:13px;">⚡</div>`}
+                    <div class="list-meta">
+                      <div class="list-title" style="font-size:11.5px;">${escapeAttr(ev.title || ev.id)}</div>
+                    </div>
+                    <span class="badge ${bCls}" style="font-size:10px;">${cLbl}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.dir-en').addEventListener('change', (e) => { d.enabled = e.target.checked; persistAdminState(); renderAll(); });
+        card.querySelectorAll('.btn-tpl').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.eventDirector = EventDirector.applyTemplate(state.eventDirector, btn.dataset.tpl);
+            persistAdminState(); renderAll();
+          });
+        });
+        card.querySelector('.btn-dir-reshuffle').addEventListener('click', () => {
+          d.manualNonce = (d.manualNonce || 0) + 1; persistAdminState(); renderAll();
+        });
+        card.querySelector('.dir-ap-good').addEventListener('change', (e) => { d.applyTo.good = e.target.checked; persistAdminState(); });
+        card.querySelector('.dir-ap-bad').addEventListener('change', (e) => { d.applyTo.bad = e.target.checked; persistAdminState(); });
+        card.querySelector('.dir-ap-unexp').addEventListener('change', (e) => { d.applyTo.unexpected = e.target.checked; persistAdminState(); });
+        card.querySelector('.dir-ap-bg').addEventListener('change', (e) => { d.applyTo.backgrounds = e.target.checked; persistAdminState(); });
+        card.querySelector('.dir-defer').addEventListener('change', (e) => { d.deferMidEvent = e.target.checked; persistAdminState(); });
+        card.querySelectorAll('.dir-rot-pool').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            const mid = chk.dataset.mid;
+            if (e.target.checked) {
+              if (!d.rotatePool.includes(mid)) d.rotatePool.push(mid);
+            } else if (d.rotatePool.length > 1) {
+              d.rotatePool = d.rotatePool.filter(x => x !== mid);
+            }
+            persistAdminState(); renderAll();
+          });
+        });
+        const markCustomAndRefresh = () => { d.template = 'custom'; persistAdminState(); renderCategoryColumn(); renderEditorColumn(); };
+        bindSlider(card, 'dir-interval', (v) => { d.intervalMinutes = v; persistAdminState(); renderCategoryColumn(); });
+        bindSlider(card, 'dir-rot-min', (v) => { d.modeRotateMinutes = v; persistAdminState(); renderCategoryColumn(); });
+        bindSlider(card, 'dir-w-good', (v) => { d.weights.good = v; d.template = 'custom'; persistAdminState(); });
+        bindSlider(card, 'dir-w-bad', (v) => { d.weights.bad = v; d.template = 'custom'; persistAdminState(); });
+        bindSlider(card, 'dir-w-unexp', (v) => { d.weights.unexpected = v; d.template = 'custom'; persistAdminState(); });
+        bindSlider(card, 'dir-pity-bad', (v) => { d.pityBadStreak = v; d.template = 'custom'; persistAdminState(); });
+        bindSlider(card, 'dir-pity-unexp', (v) => { d.pityUnexpectedGap = v; d.template = 'custom'; persistAdminState(); });
+        bindSlider(card, 'dir-norepeat', (v) => { d.noRepeatWindow = v; d.template = 'custom'; persistAdminState(); });
+        bindSlider(card, 'dir-adaptive', (v) => { d.adaptiveStrength = v; d.template = 'custom'; persistAdminState(); });
+        ['dir-w-good','dir-w-bad','dir-w-unexp','dir-pity-bad','dir-pity-unexp','dir-norepeat','dir-adaptive','dir-interval','dir-rot-min'].forEach(cls => {
+          card.querySelector('.' + cls)?.addEventListener('change', markCustomAndRefresh);
+        });
+        card.querySelectorAll('.sim-ev-row').forEach(r => {
+          r.addEventListener('click', () => {
+            const sim = simList[Number(r.dataset.si)];
+            if (sim?.event) updatePreview(sim.event, 'events');
+          });
+        });
+        if (simList.length && simList[0]?.event) {
+          updatePreview(simList[0].event, 'events');
+        }
+      } else if (type === 'tracks') {
+        ensureTrackDefaults(item);
+        editorTitle.textContent = `🧭 3. ตั้งค่าหมวดหลัก · ${item.logo} ${item.trackLabelAdmin}`;
+        const otherTracks = state.tracks.filter(t => t.trackKey !== item.trackKey);
+        const drawerOpen = isDrawerOpen('tracks', item.trackKey);
+
+        card.innerHTML = `
+          <div class="row" style="flex-wrap:wrap;gap:6px;">
+            <span class="badge info">คีย์หมวด: ${item.trackKey}</span>
+            <span class="badge">ซ่อนชื่อหมวดในเกม (แสดงเฉพาะโลโก้)</span>
+            <button type="button" class="warn btn-rand-track">🎲 สุ่มตั้งค่าแพ้ทาง/บัฟ</button>
+          </div>
+          <div class="grid2">
+            <div>
+              <label>ชื่อหมวดหลังบ้าน</label>
+              <input type="text" class="tr-label" value="${escapeAttr(item.trackLabelAdmin || '')}" />
+            </div>
+            <div>
+              <label>โลโก้ประจำหมวด (Emoji)</label>
+              <input type="text" class="tr-logo" value="${escapeAttr(item.logo || '')}" />
+            </div>
+          </div>
+          <div>
+            <label>📝 รายละเอียด / หมายเหตุของหมวด</label>
+            <textarea class="tr-desc" placeholder="อธิบายจุดเด่น ข้อควรระวัง หรือบริบทของหมวดนี้...">${escapeAttr(item.description || '')}</textarea>
+          </div>
+          <div>
+            <label style="color:#fca5a5;font-weight:700;">⚔️ แพ้ทางหมวดไหน (เปิด Toggle = หมวดนี้แพ้ทางหมวดนั้น, เสี่ยง +8% เมื่อชนกัน)</label>
+            <div class="matchup-grid">
+              ${otherTracks.map(o => {
+                const isOn = (item.counters || []).includes(o.trackKey);
+                return `<div class="matchup-item ${isOn ? 'is-counter' : ''}">
+                  <span>${o.logo} ${escapeAttr(o.trackLabelAdmin)}</span>
+                  ${renderToggle('tr-counter-toggle', isOn, isOn ? 'แพ้ทาง' : 'ปกติ', `data-tk="${o.trackKey}"`)}
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+          <div>
+            <label style="color:#86efac;font-weight:700;">🤝 เกื้อหนุนหมวดไหน (เปิด Toggle = หนุนกันในระบบเกม/อีเวนต์)</label>
+            <div class="matchup-grid">
+              ${otherTracks.map(o => {
+                const isOn = (item.synergies || []).includes(o.trackKey);
+                return `<div class="matchup-item ${isOn ? 'is-synergy' : ''}">
+                  <span>${o.logo} ${escapeAttr(o.trackLabelAdmin)}</span>
+                  ${renderToggle('tr-syn-toggle', isOn, isOn ? 'เกื้อหนุน' : 'ปกติ', `data-tk="${o.trackKey}"`)}
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+          <div class="drawer-bar">
+            <span>📊 บัฟสเตตัสประจำหมวด (Connection รายวัน — สไลด์)</span>
+            ${renderToggle('toggle-drawer', drawerOpen, drawerOpen ? 'แสดง' : 'ซ่อน')}
+          </div>
+          <div class="stat-drawer ${drawerOpen ? '' : 'collapsed'}">
+            <div style="font-size:11px;font-weight:700;color:#fde68a;">❤️ คนวงใน (สเตตัสต่อวัน)</div>
+            <div class="grid2">
+              ${renderSlider('tr-lv-end', '❤️ อดทน', -10, 10, 1, item.buffs[0][0])}
+              ${renderSlider('tr-lv-int', '🧠 ฉลาด', -10, 10, 1, item.buffs[0][1])}
+              ${renderSlider('tr-lv-luck', '🎲 ดวง', -10, 10, 1, item.buffs[0][2])}
+              ${renderSlider('tr-lv-charm', '✨ เสน่ห์', -10, 10, 1, item.buffs[0][3])}
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#7dd3fc;">💕 เส้นสาย (สเตตัสต่อครั้ง)</div>
+            <div class="grid2">
+              ${renderSlider('tr-fl-end', '❤️ อดทน', -10, 10, 1, item.buffs[1][0])}
+              ${renderSlider('tr-fl-int', '🧠 ฉลาด', -10, 10, 1, item.buffs[1][1])}
+              ${renderSlider('tr-fl-luck', '🎲 ดวง', -10, 10, 1, item.buffs[1][2])}
+              ${renderSlider('tr-fl-charm', '✨ เสน่ห์', -10, 10, 1, item.buffs[1][3])}
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.tr-label').addEventListener('input', (e) => {
+          item.trackLabelAdmin = e.target.value;
+          persistAdminState(); renderCategoryColumn(); renderListColumn(); updatePreview(item, 'tracks');
+        });
+        card.querySelector('.tr-logo').addEventListener('input', (e) => {
+          item.logo = e.target.value;
+          persistAdminState(); renderCategoryColumn(); renderListColumn(); updatePreview(item, 'tracks');
+        });
+        card.querySelector('.tr-desc').addEventListener('input', (e) => {
+          item.description = e.target.value; persistAdminState();
+        });
+        card.querySelectorAll('.tr-counter-toggle').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            const tk = chk.dataset.tk;
+            if (e.target.checked) {
+              if (!item.counters.includes(tk)) item.counters.push(tk);
+            } else {
+              item.counters = item.counters.filter(x => x !== tk);
+            }
+            persistAdminState(); renderAll();
+          });
+        });
+        card.querySelectorAll('.tr-syn-toggle').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            const tk = chk.dataset.tk;
+            if (e.target.checked) {
+              if (!item.synergies.includes(tk)) item.synergies.push(tk);
+            } else {
+              item.synergies = item.synergies.filter(x => x !== tk);
+            }
+            persistAdminState(); renderAll();
+          });
+        });
+        card.querySelector('.toggle-drawer').addEventListener('change', (e) => {
+          state.drawerState[`tracks:${item.trackKey}`] = e.target.checked;
+          card.querySelector('.stat-drawer').classList.toggle('collapsed', !e.target.checked);
+          e.target.closest('.switch-wrap').querySelector('span:last-child').textContent = e.target.checked ? 'แสดง' : 'ซ่อน';
+        });
+        card.querySelector('.btn-rand-track').addEventListener('click', () => {
+          const pool = otherTracks.map(o => o.trackKey).sort(() => Math.random() - 0.5);
+          item.counters = pool.slice(0, randInt(1, 2));
+          item.synergies = pool.slice(2, 2 + randInt(1, 2));
+          item.buffs = [
+            [randInt(-3, 5), randInt(-3, 5), randInt(-2, 5), randInt(-2, 5)],
+            [randInt(-2, 3), randInt(-1, 3), randInt(-1, 3), randInt(-1, 3)]
+          ];
+          persistAdminState(); renderAll();
+        });
+        bindSlider(card, 'tr-lv-end', (v) => { item.buffs[0][0] = v; persistAdminState(); });
+        bindSlider(card, 'tr-lv-int', (v) => { item.buffs[0][1] = v; persistAdminState(); });
+        bindSlider(card, 'tr-lv-luck', (v) => { item.buffs[0][2] = v; persistAdminState(); });
+        bindSlider(card, 'tr-lv-charm', (v) => { item.buffs[0][3] = v; persistAdminState(); });
+        bindSlider(card, 'tr-fl-end', (v) => { item.buffs[1][0] = v; persistAdminState(); });
+        bindSlider(card, 'tr-fl-int', (v) => { item.buffs[1][1] = v; persistAdminState(); });
+        bindSlider(card, 'tr-fl-luck', (v) => { item.buffs[1][2] = v; persistAdminState(); });
+        bindSlider(card, 'tr-fl-charm', (v) => { item.buffs[1][3] = v; persistAdminState(); });
+      }
+
+      container.appendChild(card);
+    }
+
+    function renderAll() {
+      renderCategoryColumn();
+      renderListColumn();
+      renderEditorColumn();
+      if (state.selected?.item && state.selected.type !== 'eventDirector') {
+        updatePreview(state.selected.item, state.selected.type);
+      }
+    }
+
+    setInterval(() => {
+      if (state.activeTab !== 'eventDirector' || typeof EventDirector === 'undefined') return;
+      const wInfo = EventDirector.getWindowInfo(state.eventDirector);
+      const t1 = EventDirector.formatCountdown(wInfo.remainingMs);
+      const t2 = EventDirector.formatCountdown(wInfo.rotRemainingMs);
+      document.querySelectorAll('[data-dir-countdown]').forEach(el => { el.textContent = t1; });
+      document.querySelectorAll('[data-dir-rot-countdown]').forEach(el => { el.textContent = t2; });
+    }, 1000);
+
+    document.querySelectorAll('.tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeTab = btn.dataset.tab;
+        if (state.activeTab === 'tracks' && !state.activeCategory.tracks && state.tracks.length) {
+          state.activeCategory.tracks = state.tracks[0].trackKey;
+        }
+        state.selected = null;
+        renderAll();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', () => {
+      renderListColumn();
+      renderEditorColumn();
+    });
+    document.getElementById('levelFilter').addEventListener('change', () => {
+      renderListColumn();
+      renderEditorColumn();
+    });
+
+    document.getElementById('addItemBtn').addEventListener('click', () => {
+      const tab = state.activeTab;
+      const cat = state.activeCategory[tab] || '';
+      if (tab === 'careers') {
+        const newItem = {
+          id: 'custom_' + Date.now(),
+          category: cat || state.tracks[0]?.trackKey || 'gov_state',
+          rankTier: 1, minVenueTier: 1, minPlayerLevel: 1,
+          speechNames: ['อาชีพใหม่'], speech: 'ใส่บทพูดตรงนี้',
+          cash: 1000, riskDelta: 2, statEffect: { stat: 'charm', delta: 2 },
+          magnetWeight: 1.15, enabled: true, avatarImage: ''
+        };
+        state.careers.unshift(newItem);
+        state.selected = { item: newItem, type: 'careers' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'events') {
+        const evCat = cat || 'bad';
+        const newEv = {
+          id: 'ev_' + Date.now(),
+          type: evCat === 'unexpected' ? 'unexpected' : 'special',
+          polarity: evCat === 'good' ? 'good' : 'bad',
+          enabled: true,
+          title: 'Event ใหม่', desc: 'รายละเอียดเหตุการณ์', minDay: 1, minLevel: 1,
+          synergyTracks: [], counterTracks: [], choices: [
+            { label: 'ทางเลือกที่ 1', cashDelta: 0, riskDelta: 0, stats: { endurance: 0, intelligence: 0, luck: 0, charm: 0 } }
+          ], bgImage: '', avatarImage: ''
+        };
+        state.events.unshift(newEv);
+        state.selected = { item: newEv, type: 'events' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'items') {
+        const chosenCat = cat || state.tracks[0]?.trackKey || 'corp';
+        const newIt = {
+          id: 'item_custom_' + Date.now(),
+          name: 'ไอเทมใหม่',
+          category: chosenCat,
+          connectionTracks: [chosenCat],
+          price: 3000, upgradeLevel: 0, maxUpgrade: 5,
+          powerBonus: 3, wealthBonus: 500, riskDelta: 0,
+          stats: { endurance: 0, intelligence: 0, luck: 0, charm: 0 },
+          img: '', enabled: true
+        };
+        state.items.unshift(newIt);
+        state.selected = { item: newIt, type: 'items' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'businessUpgrades') {
+        const chosenCat = cat || state.tracks[0]?.trackKey || 'corp';
+        const newBu = {
+          id: 'biz_custom_' + Date.now(),
+          name: 'ของแต่งกิจการใหม่',
+          price: 5000, incomeBonus: 1000, upgradeLevel: 0, maxUpgrade: 5,
+          powerBonus: 4, wealthBonus: 1000, riskDelta: 0,
+          synergyTracks: [chosenCat],
+          img: '', enabled: true
+        };
+        state.businessUpgrades.unshift(newBu);
+        state.selected = { item: newBu, type: 'businessUpgrades' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'characterPacks') {
+        const g = cat || 'male';
+        const maxSet = (state.characterPacks || []).filter(x => x.gender === g).reduce((m, x) => Math.max(m, Number(x.setNo || 1)), 1);
+        const nextSet = maxSet + 1;
+        const newPk = {
+          id: 'pack_' + g + '_' + nextSet + '_' + Date.now(),
+          setNo: nextSet,
+          gender: g,
+          name: `ชุดที่ ${nextSet} · แฟชั่นใหม่ (${g === 'male' ? 'ชาย' : 'หญิง'})`,
+          isBuiltin: false,
+          enabled: true,
+          syncToShop: true,
+          slimImg: '', normalImg: '', curveImg: '', headsImg: '',
+          hairNames: Array.from({ length: 10 }, (_, i) => `ทรงที่ ${i + 1}`),
+          outfits: Array.from({ length: 6 }, (_, i) => ({
+            slot: i, name: `ชุดแฟชั่น ${i + 1}`, price: 8000 + i * 3500, beauty: 4 + i * 2, energy: 0, iq: 0, luck: 0
+          }))
+        };
+        state.characterPacks.push(newPk);
+        state.selected = { item: newPk, type: 'characterPacks' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'identities') {
+        const bt = cat || 'female';
+        const newId = {
+          id: 'id_custom_' + Date.now(),
+          label: bt === 'male' ? '🌟 ตัวละครชายใหม่' : '🌟 ตัวละครหญิงใหม่',
+          bodyType: bt,
+          statType: bt,
+          icon: bt === 'male' ? 'assets/npcs/14.webp' : 'assets/npcs/f_media_trend_2.png',
+          energyDelta: 3, iqDelta: 3, luckDelta: 2, beautyDelta: 3,
+          incomeBonusPct: 5, riskDelta: 0, cashDelta: 0,
+          enabled: true
+        };
+        state.identities.push(newId);
+        state.selected = { item: newId, type: 'identities' };
+        persistAdminState(); renderAll();
+      }
+    });
+
+    document.getElementById('randomItemBtn').addEventListener('click', () => {
+      const tab = state.activeTab;
+      const cat = state.activeCategory[tab] || '';
+      if (tab === 'careers') {
+        const item = { id: 'rand_' + Date.now(), category: cat || '', enabled: true, avatarImage: '' };
+        randomizeCareerFields(item, Boolean(cat));
+        state.careers.unshift(item);
+        state.selected = { item, type: 'careers' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'events') {
+        const ev = { id: 'ev_rand_' + Date.now(), enabled: true, counterTracks: [], bgImage: '', avatarImage: '' };
+        randomizeEventFields(ev, cat);
+        state.events.unshift(ev);
+        state.selected = { item: ev, type: 'events' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'items') {
+        const it = { id: 'item_rand_' + Date.now(), category: cat || '', enabled: true, img: '' };
+        randomizeItemFields(it, Boolean(cat));
+        state.items.unshift(it);
+        state.selected = { item: it, type: 'items' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'businessUpgrades') {
+        const bu = { id: 'biz_rand_' + Date.now(), synergyTracks: cat ? [cat] : [], enabled: true, img: '' };
+        randomizeBizUpgradeFields(bu, Boolean(cat));
+        state.businessUpgrades.unshift(bu);
+        state.selected = { item: bu, type: 'businessUpgrades' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'characterPacks') {
+        const g = cat || pickOne(['male', 'female']);
+        const maxSet = (state.characterPacks || []).filter(x => x.gender === g).reduce((m, x) => Math.max(m, Number(x.setNo || 1)), 1);
+        const nextSet = maxSet + 1;
+        const styleNames = ['สูทหรู VIP', 'ปาร์ตี้ไนท์', 'ชุดกาล่าพรีเมียม', 'สตรีทเท่', 'ผู้บริหารคลาสสิก', 'สปอร์ตลักชัวรี'];
+        const newPk = {
+          id: 'pack_' + g + '_' + nextSet + '_' + Date.now(),
+          setNo: nextSet,
+          gender: g,
+          name: `ชุดที่ ${nextSet} · คอลเลกชันใหม่ (${g === 'male' ? 'ชาย' : 'หญิง'})`,
+          isBuiltin: false,
+          enabled: true,
+          syncToShop: true,
+          slimImg: '', normalImg: '', curveImg: '', headsImg: '',
+          hairNames: Array.from({ length: 10 }, (_, i) => `ทรงที่ ${i + 1}`),
+          outfits: styleNames.map((nm, i) => ({
+            slot: i, name: nm, price: randInt(50, 320) * 100, beauty: randInt(3, 15), energy: randInt(0, 8), iq: randInt(0, 8), luck: randInt(0, 8)
+          }))
+        };
+        state.characterPacks.push(newPk);
+        state.selected = { item: newPk, type: 'characterPacks' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'eventDirector') {
+        state.eventDirector.manualNonce = (state.eventDirector.manualNonce || 0) + 1;
+        persistAdminState(); renderAll();
+      } else if (tab === 'identities') {
+        const bt = cat || pickOne(['female', 'male']);
+        const newId = {
+          id: 'id_rand_' + Date.now(),
+          label: bt === 'male' ? '🌟 คาแรกเตอร์ชาย #' + randInt(1, 99) : '🌟 คาแรกเตอร์หญิง #' + randInt(1, 99),
+          bodyType: bt,
+          statType: bt,
+          icon: bt === 'male' ? 'assets/npcs/14.webp' : 'assets/npcs/f_media_trend_2.png',
+          energyDelta: randInt(0, 10), iqDelta: randInt(0, 10), luckDelta: randInt(0, 10), beautyDelta: randInt(0, 10),
+          incomeBonusPct: randInt(0, 15), riskDelta: randInt(-5, 5), cashDelta: randInt(0, 4) * 500,
+          enabled: true
+        };
+        state.identities.push(newId);
+        state.selected = { item: newId, type: 'identities' };
+        persistAdminState(); renderAll();
+      } else if (tab === 'tracks' && state.selected?.type === 'tracks') {
+        const tr = state.selected.item;
+        const otherKeys = state.tracks.filter(x => x.trackKey !== tr.trackKey).map(x => x.trackKey).sort(() => Math.random() - 0.5);
+        tr.counters = otherKeys.slice(0, randInt(1, 2));
+        tr.synergies = otherKeys.slice(2, 2 + randInt(1, 2));
+        persistAdminState(); renderAll();
+      }
+    });
+
+    document.getElementById('addIntegrityBtn').addEventListener('click', async () => {
+      const q = '?v=' + Date.now();
+      try {
+        const [iRes, bRes] = await Promise.all([
+          fetch('data/items.json' + q, { cache: 'no-store' }),
+          fetch('data/business_upgrades.json' + q, { cache: 'no-store' })
+        ]);
+        if (iRes.ok) {
+          const baseItems = await iRes.json();
+          const map = new Map((state.items || []).map(x => [x.id, x]));
+          baseItems.forEach(it => { if (!map.has(it.id)) map.set(it.id, it); });
+          state.items = Array.from(map.values());
+        }
+        if (bRes.ok) {
+          const baseUp = await bRes.json();
+          const map = new Map((state.businessUpgrades || []).map(x => [x.id, x]));
+          baseUp.forEach(bu => { if (!map.has(bu.id)) map.set(bu.id, bu); });
+          state.businessUpgrades = Array.from(map.values());
+        }
+      } catch {}
+      const report = window.KalalandIntegrity
+        ? window.KalalandIntegrity.validateAndRepair({
+            tracks: state.tracks,
+            careers: state.careers,
+            events: state.events,
+            items: state.items,
+            businessUpgrades: state.businessUpgrades
+          })
+        : { ok: true, repairedCount: 0, errors: [], warnings: [], summary: {} };
+      persistAdminState();
+      renderAll();
+      alert(`Add Integrity เสร็จสิ้น!\nซ่อมอัตโนมัติ: ${report.repairedCount} รายการ\nไอเทม: ${state.items.length} ชิ้น | ของแต่งกิจการ: ${state.businessUpgrades.length} ชิ้น\nข้อผิดพลาด: ${report.errors.length} | คำเตือน: ${report.warnings.length}`);
+    });
+
+    document.getElementById('saveLocalBtn').addEventListener('click', () => {
+      persistAdminState();
+      alert('บันทึกข้อมูล รูปภาพ และค่าหมวดหมู่เข้าสู่เกม (localStorage) เรียบร้อยแล้ว!');
+    });
+
+    document.getElementById('resetCacheBtn').addEventListener('click', () => {
+      localStorage.removeItem(DATA_KEY);
+      localStorage.removeItem(BG_KEY);
+      localStorage.removeItem('dmCfg');
+      applyAdminBg('');
+      applyPlayerAvatar('');
+      state.selected = null;
+      loadData(true);
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const imported = JSON.parse(r.result);
+          if (Array.isArray(imported.tracks)) state.tracks = imported.tracks.map(ensureTrackDefaults);
+          if (Array.isArray(imported.careers)) state.careers = imported.careers;
+          if (Array.isArray(imported.events)) state.events = imported.events;
+          if (Array.isArray(imported.items)) state.items = imported.items;
+          if (Array.isArray(imported.businessUpgrades)) state.businessUpgrades = imported.businessUpgrades;
+          if (Array.isArray(imported.characterPacks)) state.characterPacks = imported.characterPacks;
+          if (Array.isArray(imported.identities)) state.identities = imported.identities;
+          if (imported.eventDirector && typeof imported.eventDirector === 'object') {
+            state.eventDirector = EventDirector.normalizeConfig(imported.eventDirector);
+          }
+          if (typeof imported.adminBg === 'string') {
+            applyAdminBg(imported.adminBg);
+            try { localStorage.setItem(BG_KEY, imported.adminBg); } catch {}
+          }
+          if (typeof imported.playerAvatar === 'string') {
+            applyPlayerAvatar(imported.playerAvatar);
+          }
+          persistAdminState();
+          renderAll();
+          alert('นำเข้า JSON พร้อมรูปภาพเรียบร้อยแล้ว');
+        } catch {
+          alert('ไฟล์ JSON ไม่ถูกต้อง');
+        }
+      };
+      r.readAsText(f);
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        adminBg: state.adminBg || '',
+        playerAvatar: state.playerAvatar || '',
+        tracks: state.tracks,
+        careers: state.careers,
+        events: state.events,
+        items: state.items,
+        businessUpgrades: state.businessUpgrades,
+        characterPacks: state.characterPacks,
+        identities: state.identities,
+        eventDirector: state.eventDirector
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kalaland-data-export.json';
+      a.click();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

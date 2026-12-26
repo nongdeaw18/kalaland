@@ -1,0 +1,3736 @@
+[
+  {
+    "id": "gov_state_lv1_01",
+    "category": "gov_state",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ลูกจ้างชั่วคราว"
+    ],
+    "speech": "เอกสารกองเต็มโต๊ะเลย ช่วยจัดหน่อยเดี๋ยวมีค่าขนมให้",
+    "cash": 800,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_01.png"
+  },
+  {
+    "id": "gov_state_lv1_02",
+    "category": "gov_state",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เจ้าหน้าที่จัดเก็บรายได้"
+    ],
+    "speech": "ช่วยตามยอดค้างหน่อย เดี๋ยวแบ่งเปอร์เซ็นต์ให้เบาๆ",
+    "cash": 1100,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/02.webp"
+  },
+  {
+    "id": "gov_state_lv1_03",
+    "category": "gov_state",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "พนักงานราชการ"
+    ],
+    "speech": "งานราชการมันช้า ถ้าช่วยเร่งให้ได้ก็คุยกันง่าย",
+    "cash": 1300,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/03.webp"
+  },
+  {
+    "id": "gov_state_lv2_04",
+    "category": "gov_state",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ข้าราชการระดับปฏิบัติงาน"
+    ],
+    "speech": "เซ็นผ่านได้นะ แต่เอกสารต้องครบและมีน้ำใจนิดนึง",
+    "cash": 2200,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/04.webp"
+  },
+  {
+    "id": "gov_state_lv2_05",
+    "category": "gov_state",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ปลัดอำเภอ"
+    ],
+    "speech": "พื้นที่นี้มีงานด่วน ช่วยประสานงานให้ที",
+    "cash": 3200,
+    "riskDelta": 4,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_04.png"
+  },
+  {
+    "id": "gov_state_lv3_06",
+    "category": "gov_state",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "หัวหน้าฝ่าย"
+    ],
+    "speech": "งบเหลือปลายปี อยากหาคนช่วยเคลียร์ให้ลงตัว",
+    "cash": 5500,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_05.png"
+  },
+  {
+    "id": "gov_state_lv3_07",
+    "category": "gov_state",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ผู้อำนวยการกอง"
+    ],
+    "speech": "โครงการนี้ผ่านได้ถ้าคนของเรารับรอง",
+    "cash": 7800,
+    "riskDelta": 6,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_16.png"
+  },
+  {
+    "id": "gov_state_lv4_08",
+    "category": "gov_state",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "รองผู้ว่าราชการจังหวัด"
+    ],
+    "speech": "งานใหญ่ระดับจังหวัด ต้องการคนไว้ใจได้มาเดินเรื่อง",
+    "cash": 14000,
+    "riskDelta": 8,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/08.webp"
+  },
+  {
+    "id": "gov_state_lv4_09",
+    "category": "gov_state",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "อธิบดีกรม"
+    ],
+    "speech": "มีแฟ้มสำคัญต้องดูแลเป็นพิเศษ อย่าให้หลุดมือ",
+    "cash": 18000,
+    "riskDelta": 9,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/09.webp"
+  },
+  {
+    "id": "gov_state_lv5_10",
+    "category": "gov_state",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "ปลัดกระทรวง"
+    ],
+    "speech": "ระดับนี้คุยกันไม่กี่คำ งานต้องเนี๊ยบและเงียบ",
+    "cash": 28000,
+    "riskDelta": 12,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/10.webp"
+  },
+  {
+    "id": "gov_state_lv5_11",
+    "category": "gov_state",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "รัฐมนตรี"
+    ],
+    "speech": "เก้าอี้ร้อนนะช่วงนี้ ช่วยจัดการภาพลักษณ์ให้ที",
+    "cash": 35000,
+    "riskDelta": 15,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/11.webp"
+  },
+  {
+    "id": "corp_lv1_01",
+    "category": "corp",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เจ้าหน้าที่ธุรการ"
+    ],
+    "speech": "ช่วยคีย์งานด่วนให้หน่อย เดี๋ยวเลี้ยงกาแฟกับค่าจ้าง",
+    "cash": 900,
+    "riskDelta": 0,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/12.webp"
+  },
+  {
+    "id": "corp_lv1_02",
+    "category": "corp",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "พนักงานบัญชี"
+    ],
+    "speech": "บิลกองเป็นตั้ง ช่วยแยกยอดให้ทันปิดงบที",
+    "cash": 1200,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "corp_lv1_03",
+    "category": "corp",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "พนักงานขาย"
+    ],
+    "speech": "มีลูกค้าหลุดมือ ช่วยปิดดีลนี้หน่อยเดี๋ยวแบ่งคอม",
+    "cash": 1500,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/14.webp"
+  },
+  {
+    "id": "corp_lv2_04",
+    "category": "corp",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "หัวหน้าแผนก"
+    ],
+    "speech": "เป้าไตรมาสนี้หนักมาก มาช่วยทีมหน่อย",
+    "cash": 2600,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/15.webp"
+  },
+  {
+    "id": "corp_lv2_05",
+    "category": "corp",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ผู้จัดการฝ่ายขาย"
+    ],
+    "speech": "งบการตลาดพร้อมแล้ว ขอลูกเล่นใหม่ๆ ด่วน",
+    "cash": 3800,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/16.webp"
+  },
+  {
+    "id": "corp_lv3_06",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ผู้จัดการสาขา"
+    ],
+    "speech": "สาขานี้ยอดตก ช่วยหาคนมาดันยอดที",
+    "cash": 6000,
+    "riskDelta": 4,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/17.webp"
+  },
+  {
+    "id": "corp_lv3_07",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ผู้จัดการทั่วไป (GM)"
+    ],
+    "speech": "บอร์ดจับตาอยู่ ถ้างานนี้รอดมีโบนัสก้อนใหญ่",
+    "cash": 9500,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/18.webp"
+  },
+  {
+    "id": "corp_lv4_08",
+    "category": "corp",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ผู้อำนวยการฝ่าย"
+    ],
+    "speech": "ดีลนี้มูลค่าหลายล้าน อย่าให้คู่แข่งตัดหน้า",
+    "cash": 15000,
+    "riskDelta": 7,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/19.webp"
+  },
+  {
+    "id": "corp_lv4_09",
+    "category": "corp",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "กรรมการผู้จัดการ (MD)"
+    ],
+    "speech": "กำลังจะขยายสาขาใหญ่ ต้องการมือขวาคล่องตัว",
+    "cash": 22000,
+    "riskDelta": 8,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/20.webp"
+  },
+  {
+    "id": "corp_lv5_10",
+    "category": "corp",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "ประธานเจ้าหน้าที่บริหาร (CEO)"
+    ],
+    "speech": "ภาพลักษณ์บริษัทสำคัญสุด จัดการให้เนียน",
+    "cash": 32000,
+    "riskDelta": 10,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/21.webp"
+  },
+  {
+    "id": "craft_contractor_lv1_01",
+    "category": "craft_contractor",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ช่างซ่อมบำรุงทั่วไป"
+    ],
+    "speech": "ไฟดับท่อแตกเรียกได้ งานเล็กๆ รับหมด",
+    "cash": 850,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/22.webp"
+  },
+  {
+    "id": "craft_contractor_lv1_02",
+    "category": "craft_contractor",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ช่างแอร์"
+    ],
+    "speech": "หน้าร้อนคิวแน่นมาก มาช่วยล้างแอร์หน่อย",
+    "cash": 1100,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/06.webp"
+  },
+  {
+    "id": "craft_contractor_lv1_03",
+    "category": "craft_contractor",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ช่างเชื่อม"
+    ],
+    "speech": "งานโครงเหล็กหน้าร้าน เชื่อมดีมีทิปเพิ่ม",
+    "cash": 1400,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 3
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/24.webp"
+  },
+  {
+    "id": "craft_contractor_lv2_04",
+    "category": "craft_contractor",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "หัวหน้าช่างซ่อมบำรุง"
+    ],
+    "speech": "เครื่องจักรไลน์นี้รวน ช่วยคุมงานซ่อมที",
+    "cash": 2800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/25.webp"
+  },
+  {
+    "id": "craft_contractor_lv2_05",
+    "category": "craft_contractor",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "โฟร์แมนควบคุมงาน"
+    ],
+    "speech": "ไซต์งานต้องเสร็จทันสิ้นเดือน อย่าให้คนงานอู้",
+    "cash": 4200,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/26.webp"
+  },
+  {
+    "id": "craft_contractor_lv3_06",
+    "category": "craft_contractor",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "วิศวกรสนาม"
+    ],
+    "speech": "แบบไม่ตรงหน้างาน ช่วยปรับสเปกให้ผ่านตรวจที",
+    "cash": 6800,
+    "riskDelta": 4,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/27.webp"
+  },
+  {
+    "id": "craft_contractor_lv3_07",
+    "category": "craft_contractor",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ผู้จัดการโครงการก่อสร้าง"
+    ],
+    "speech": "งบบานปลายแล้ว ช่วยคุมต้นทุนให้อยู่หมัด",
+    "cash": 9800,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/28.webp"
+  },
+  {
+    "id": "craft_contractor_lv4_08",
+    "category": "craft_contractor",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ผู้รับเหมาช่วงงานระบบ"
+    ],
+    "speech": "งานระบบตึกใหญ่ กำไรดีแต่ต้องส่งมอบไว",
+    "cash": 16000,
+    "riskDelta": 7,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/29.webp"
+  },
+  {
+    "id": "craft_contractor_lv4_09",
+    "category": "craft_contractor",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ผู้รับเหมาก่อสร้างหลัก"
+    ],
+    "speech": "ประมูลงานใหญ่ผ่านแล้ว ขอกำลังเสริมด่วน",
+    "cash": 23000,
+    "riskDelta": 9,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/30.webp"
+  },
+  {
+    "id": "craft_contractor_lv5_10",
+    "category": "craft_contractor",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เจ้าของกลุ่มบริษัทรับเหมา"
+    ],
+    "speech": "โครงการระดับประเทศ ต้องเคลียร์ทุกด่านให้จบ",
+    "cash": 34000,
+    "riskDelta": 12,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/31.webp"
+  },
+  {
+    "id": "media_trend_lv1_01",
+    "category": "media_trend",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ผู้ช่วยกองถ่าย"
+    ],
+    "speech": "แบกไฟทั้งวันเลย ช่วยจับบูมอีกนิดเดี๋ยวให้ค่าแรง",
+    "cash": 850,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/32.webp"
+  },
+  {
+    "id": "media_trend_lv1_02",
+    "category": "media_trend",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "แอดมินเพจ"
+    ],
+    "speech": "โพสต์นี้กำลังจะปัง ช่วยปั่นคอมเมนต์หน่อย",
+    "cash": 1150,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/38.webp"
+  },
+  {
+    "id": "media_trend_lv1_03",
+    "category": "media_trend",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ช่างภาพ / ช่างตัดต่อ"
+    ],
+    "speech": "คลิปต้องออกคืนนี้ ตัดด่วนมีค่าเร่งงาน",
+    "cash": 1500,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/34.webp"
+  },
+  {
+    "id": "media_trend_lv2_04",
+    "category": "media_trend",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ผู้สื่อข่าวภาคสนาม"
+    ],
+    "speech": "มีข่าวร้อนลงพื้นที่ ไปเก็บภาพด้วยกันหน่อย",
+    "cash": 2700,
+    "riskDelta": 4,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/35.webp"
+  },
+  {
+    "id": "media_trend_lv2_05",
+    "category": "media_trend",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "โปรดิวเซอร์รายการ"
+    ],
+    "speech": "แขกรับเชิญเบี้ยวนัด หาคนมาแทนด่วน",
+    "cash": 4000,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/36.webp"
+  },
+  {
+    "id": "media_trend_lv3_06",
+    "category": "media_trend",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "บรรณาธิการข่าว"
+    ],
+    "speech": "ประเด็นนี้เล่นได้อีกยาว ขอข้อมูลวงในหน่อย",
+    "cash": 6500,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/37.webp"
+  },
+  {
+    "id": "media_trend_lv3_07",
+    "category": "media_trend",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ครีเอทีฟไดเรกเตอร์"
+    ],
+    "speech": "ลูกค้าอยากได้กระแสไวรัลในข้ามคืน",
+    "cash": 9200,
+    "riskDelta": 4,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/38.webp"
+  },
+  {
+    "id": "media_trend_lv4_08",
+    "category": "media_trend",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ผู้ประกาศข่าว / พิธีกร"
+    ],
+    "speech": "เรตติ้งกำลังขึ้น อย่าให้มีดราม่าหลุดนะ",
+    "cash": 15500,
+    "riskDelta": 7,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/39.webp"
+  },
+  {
+    "id": "media_trend_lv4_09",
+    "category": "media_trend",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "บรรณาธิการบริหาร"
+    ],
+    "speech": "ข่าวนี้สะเทือนวงการ ต้องชั่งใจก่อนปล่อย",
+    "cash": 21000,
+    "riskDelta": 8,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/40.webp"
+  },
+  {
+    "id": "media_trend_lv5_10",
+    "category": "media_trend",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เจ้าของค่ายสื่อใหญ่"
+    ],
+    "speech": "คุมกระแสทั้งประเทศไว้ในมือ ดีลนี้ไม่เบา",
+    "cash": 33000,
+    "riskDelta": 11,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/41.webp"
+  },
+  {
+    "id": "faith_lv1_01",
+    "category": "faith",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เด็กวัด",
+      "ลูกศิษย์วัด"
+    ],
+    "speech": "ช่วยยกของงานบุญหน่อย เดี๋ยวหลวงพ่อให้พร",
+    "cash": 600,
+    "riskDelta": 0,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/42.webp"
+  },
+  {
+    "id": "faith_lv1_02",
+    "category": "faith",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "คนจัดบายศรี",
+      "คนรับจัดพานไหว้"
+    ],
+    "speech": "คิวแก้บนยาวเหยียด ช่วยมัดพานให้ทันที",
+    "cash": 950,
+    "riskDelta": 0,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/43.webp"
+  },
+  {
+    "id": "faith_lv1_03",
+    "category": "faith",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "หมอดูไพ่ข้างทาง",
+      "แม่หมอตลาดนัด"
+    ],
+    "speech": "เปิดไพ่ให้แม่นๆ หน่อย ช่วงนี้ดวงคนกำลังแกว่ง",
+    "cash": 1200,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/53.webp"
+  },
+  {
+    "id": "faith_lv2_04",
+    "category": "faith",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ซินแสดูบ้าน",
+      "คนดูฮวงจุ้ย"
+    ],
+    "speech": "ประตูบ้านตรงทางสามแพร่ง ต้องแก้ด่วน",
+    "cash": 2800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/45.webp"
+  },
+  {
+    "id": "faith_lv2_05",
+    "category": "faith",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "อาจารย์ลงนะ",
+      "หมอลงทอง"
+    ],
+    "speech": "ศิษย์มารอเต็มสำนัก ช่วยจัดคิวให้ที",
+    "cash": 3900,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/58.webp"
+  },
+  {
+    "id": "faith_lv3_06",
+    "category": "faith",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "คนสักยันต์",
+      "อาจารย์สัก"
+    ],
+    "speech": "ลงของแรงไปหน่อย คนเริ่มแห่มาไม่ขาด",
+    "cash": 6200,
+    "riskDelta": 4,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/58.webp"
+  },
+  {
+    "id": "faith_lv3_07",
+    "category": "faith",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "คนปล่อยของขลัง",
+      "คนปั้นพระท้องถิ่น"
+    ],
+    "speech": "รุ่นนี้กำลังดังในกลุ่ม ช่วยดันราคาที",
+    "cash": 8800,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/48.webp"
+  },
+  {
+    "id": "faith_lv4_08",
+    "category": "faith",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เจ้าสำนักดัง",
+      "อาจารย์ใหญ่"
+    ],
+    "speech": "งานพิธีใหญ่ปีละครั้ง งบศรัทธาไม่น้อยเลย",
+    "cash": 16000,
+    "riskDelta": 7,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/58.webp"
+  },
+  {
+    "id": "faith_lv4_09",
+    "category": "faith",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ซินแสประจำตึก",
+      "คนดูฮวงจุ้ยให้เจ้าสัว"
+    ],
+    "speech": "เจ้าสัวเรียกตัวด่วน ทิศโต๊ะทำงานต้องเป๊ะ",
+    "cash": 22000,
+    "riskDelta": 6,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/50.webp"
+  },
+  {
+    "id": "faith_lv5_10",
+    "category": "faith",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เกจิมูเตลู",
+      "ปรมาจารย์ระดับประเทศ"
+    ],
+    "speech": "ศรัทธาล้นเมือง อย่าให้ใครจับผิดได้",
+    "cash": 31000,
+    "riskDelta": 10,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/51.webp"
+  },
+  {
+    "id": "grey_under_lv1_01",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เด็กเดินโพย",
+      "คนจดหวย"
+    ],
+    "speech": "งวดนี้อั้นเยอะ รีบส่งโพยให้ทันก่อนหวยออก",
+    "cash": 1200,
+    "riskDelta": 4,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/53.webp"
+  },
+  {
+    "id": "grey_under_lv1_02",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เจ้าแม่เงินกู้",
+      "เจ้าหนี้ปากซอย"
+    ],
+    "speech": "ดอกรายวันยังเก็บไม่ครบ ช่วยไปตามที",
+    "cash": 1500,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/54.webp"
+  },
+  {
+    "id": "grey_under_lv1_03",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ขี้ยา"
+    ],
+    "speech": "ของหมดแล้ว พอจะมีทางหาให้ได้ไหมพี่",
+    "cash": 900,
+    "riskDelta": 6,
+    "statEffect": {
+      "stat": "luck",
+      "delta": -2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/55.webp"
+  },
+  {
+    "id": "grey_under_lv1_04",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "นายดาบสีเทา"
+    ],
+    "speech": "ซองน้ำชามาถึงยัง เดี๋ยวช่วยดูทางให้",
+    "cash": 1800,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/56.webp"
+  },
+  {
+    "id": "grey_under_lv1_05",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ทรงช่าง"
+    ],
+    "speech": "รถแต่งพร้อมแล้ว คืนนี้ออกวิ่งหาเงินหน่อย",
+    "cash": 1100,
+    "riskDelta": 4,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/58.webp"
+  },
+  {
+    "id": "grey_under_lv1_06",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เด็กแว้น"
+    ],
+    "speech": "ด่านตั้งอยู่หน้าปากซอย ช่วยดูต้นทางให้ที",
+    "cash": 850,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/01.webp"
+  },
+  {
+    "id": "grey_under_lv1_07",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "นักเลง"
+    ],
+    "speech": "แถวนี้ถิ่นข้า มีเรื่องอะไรเรียกใช้ได้",
+    "cash": 1300,
+    "riskDelta": 6,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/60.webp"
+  },
+  {
+    "id": "grey_under_lv1_08",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "แก๊งหมวกกันน็อก"
+    ],
+    "speech": "บ้านนี้เบี้ยวนัดมา 3 วันแล้ว ไปทวงเป็นเพื่อนหน่อย",
+    "cash": 1600,
+    "riskDelta": 7,
+    "statEffect": {
+      "stat": "charm",
+      "delta": -2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/61.webp"
+  },
+  {
+    "id": "grey_under_lv1_09",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ทรงเอ"
+    ],
+    "speech": "ชุดพร้อมรถพร้อม คืนนี้ออกไปวิ่งงานแถวตลาดหน่อย",
+    "cash": 1150,
+    "riskDelta": 5,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/01.webp"
+  },
+  {
+    "id": "grey_under_lv2_09",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "นายกเทศบาลสีเทา"
+    ],
+    "speech": "งบซ่อมถนนอนุมัติแล้ว แบ่งกันเงียบๆ นะ",
+    "cash": 4200,
+    "riskDelta": 8,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/21.webp"
+  },
+  {
+    "id": "grey_under_lv2_10",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "แอดมินเว็บพนัน"
+    ],
+    "speech": "ยอดฝากพุ่งทั้งคืน ช่วยดูแลแชตลูกค้าด่วน",
+    "cash": 3500,
+    "riskDelta": 8,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/38.webp"
+  },
+  {
+    "id": "grey_under_lv2_11",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "แก๊งรีดไถ",
+      "คนทวงหนี้โหด"
+    ],
+    "speech": "เคลียร์ยอดนี้จบรับไปเลยไม่ต้องพูดมาก",
+    "cash": 3800,
+    "riskDelta": 9,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": -3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/65.webp"
+  },
+  {
+    "id": "grey_under_lv2_12",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "หัวจ่ายบ้านนอก"
+    ],
+    "speech": "ของล็อตใหม่ลงท้ายหมู่บ้าน อย่าให้ใครเห็น",
+    "cash": 4500,
+    "riskDelta": 10,
+    "statEffect": {
+      "stat": "luck",
+      "delta": -3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/66.webp"
+  },
+  {
+    "id": "grey_under_lv2_13",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "มาเฟียบ้านนอก"
+    ],
+    "speech": "พื้นที่นี้ใครไม่จ่ายค่าผ่านทางก็อยู่ยาก",
+    "cash": 4800,
+    "riskDelta": 9,
+    "statEffect": {
+      "stat": "charm",
+      "delta": -2
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/67.webp"
+  },
+  {
+    "id": "grey_under_lv2_14",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ผู้ใหญ่บ้านสีเทา"
+    ],
+    "speech": "งานเลือกตั้งใกล้เข้ามา ช่วยเดินคะแนนที",
+    "cash": 3900,
+    "riskDelta": 7,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/17.webp"
+  },
+  {
+    "id": "grey_under_lv2_15",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "นายก อบต. ทุนเทา"
+    ],
+    "speech": "โครงการขุดลอกคลองพร้อมแล้ว หาคนมารับช่วงที",
+    "cash": 5200,
+    "riskDelta": 8,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/20.webp"
+  },
+  {
+    "id": "grey_under_lv2_16",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "กระบะเก็บหนี้รายวัน"
+    ],
+    "speech": "วิ่งเก็บทั้งตำบล เหนื่อยหน่อยแต่ได้เงินสด",
+    "cash": 3600,
+    "riskDelta": 8,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/70.webp"
+  },
+  {
+    "id": "grey_under_lv2_17",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "นักเลงคุมตลาด"
+    ],
+    "speech": "แผงลอยใหม่ยังไม่ลงชื่อ ไปคุยให้รู้เรื่อง",
+    "cash": 3400,
+    "riskDelta": 7,
+    "statEffect": {
+      "stat": "charm",
+      "delta": -2
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/71.webp"
+  },
+  {
+    "id": "grey_under_lv3_18",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เจ้าของโต๊ะบอล",
+      "เถ้าแก่บ่อนวิ่ง"
+    ],
+    "speech": "คืนนี้คู่ใหญ่เข้าหนัก ช่วยดูแลหลังร้านที",
+    "cash": 8500,
+    "riskDelta": 11,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/72.webp"
+  },
+  {
+    "id": "grey_under_lv3_19",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "หัวหน้าแก๊งคอลฯ"
+    ],
+    "speech": "สคริปต์ใหม่หลอกเนียนมาก ต้องการคนเพิ่ม",
+    "cash": 9800,
+    "riskDelta": 13,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": -4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/73.webp"
+  },
+  {
+    "id": "grey_under_lv3_20",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "สแกมเมอร์หางาน"
+    ],
+    "speech": "โพสต์รับสมัครงานเงินดี คนทักมาเพียบเลย",
+    "cash": 8200,
+    "riskDelta": 12,
+    "statEffect": {
+      "stat": "charm",
+      "delta": -3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/74.webp"
+  },
+  {
+    "id": "grey_under_lv3_21",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "หัวจ่ายยาเสพติดระดับจังหวัด"
+    ],
+    "speech": "เส้นทางนี้เงียบดี ช่วยเช็กด่านให้ที",
+    "cash": 11000,
+    "riskDelta": 15,
+    "statEffect": {
+      "stat": "luck",
+      "delta": -4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/75.webp"
+  },
+  {
+    "id": "grey_under_lv3_22",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "สืบสีเทา"
+    ],
+    "speech": "หมายค้นยังไม่ลง รีบย้ายของออกก่อนคืนนี้",
+    "cash": 9200,
+    "riskDelta": 10,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/76.webp"
+  },
+  {
+    "id": "grey_under_lv3_23",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นายก อบจ. ทุนเทา"
+    ],
+    "speech": "งบทั้งจังหวัดอยู่ในมือ งานนี้ต้องแบ่งลงตัว",
+    "cash": 12000,
+    "riskDelta": 12,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/77.webp"
+  },
+  {
+    "id": "grey_under_lv3_24",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 4,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เจ้าพ่อแรงงานต่างด้าว"
+    ],
+    "speech": "คนงานล็อตใหม่เข้าคืนนี้ จัดที่พักให้ที",
+    "cash": 10500,
+    "riskDelta": 13,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": -3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/78.webp"
+  },
+  {
+    "id": "grey_under_lv4_25",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "นายทุนเว็บพนัน"
+    ],
+    "speech": "เซิร์ฟเวอร์ต้องย้ายหนีด่วน เตรียมงบไว้ให้แล้ว",
+    "cash": 19000,
+    "riskDelta": 16,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/79.webp"
+  },
+  {
+    "id": "grey_under_lv4_26",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "หัวหน้าแก๊งค้ามนุษย์"
+    ],
+    "speech": "ข้ามด่านคืนนี้ต้องผ่านให้ได้ ค่าผ่านทางไม่อั้น",
+    "cash": 22000,
+    "riskDelta": 18,
+    "statEffect": {
+      "stat": "luck",
+      "delta": -5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/80.webp"
+  },
+  {
+    "id": "grey_under_lv4_27",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "นายหัวแชร์ลูกโซ่"
+    ],
+    "speech": "จัดงานเปิดตัวหรูๆ ดึงคนมาลงเงินรอบใหม่",
+    "cash": 20000,
+    "riskDelta": 16,
+    "statEffect": {
+      "stat": "charm",
+      "delta": -4
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/81.webp"
+  },
+  {
+    "id": "grey_under_lv4_28",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เอเย่นต์ยาระดับภาค"
+    ],
+    "speech": "ของใหญ่เข้าแล้ว อย่าให้หลุดถึงหูสืบ",
+    "cash": 24000,
+    "riskDelta": 19,
+    "statEffect": {
+      "stat": "luck",
+      "delta": -5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/host.webp"
+  },
+  {
+    "id": "grey_under_lv4_29",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "นักบัญชีบัญชีม้า"
+    ],
+    "speech": "โยกเงินให้กระจายหลายชั้น เดี๋ยวตรวจเจอ",
+    "cash": 18500,
+    "riskDelta": 15,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/wife.webp"
+  },
+  {
+    "id": "grey_under_lv4_30",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "สอบสวนกลางสีเทา"
+    ],
+    "speech": "แฟ้มคดีหายไปได้ แต่อย่าให้เป็นข่าวใหญ่",
+    "cash": 21000,
+    "riskDelta": 14,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/01.webp"
+  },
+  {
+    "id": "grey_under_lv4_31",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ส.ส. ท้องถิ่น ทุนเทา"
+    ],
+    "speech": "พื้นที่นี้ข้าคุมหมด ช่วยเก็บงานให้เงียบ",
+    "cash": 23000,
+    "riskDelta": 15,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/02.webp"
+  },
+  {
+    "id": "grey_under_lv4_32",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 5,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "แก๊งค้ามนุษย์"
+    ],
+    "speech": "ออเดอร์มาด่วน จัดการให้จบก่อนฟ้าสาง",
+    "cash": 21500,
+    "riskDelta": 18,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": -5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/03.webp"
+  },
+  {
+    "id": "grey_under_lv5_33",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เจ้าพ่อค้ายา"
+    ],
+    "speech": "ระดับนี้พลาดครั้งเดียวคือจบเห่ เตรียมทางหนีไว้",
+    "cash": 38000,
+    "riskDelta": 22,
+    "statEffect": {
+      "stat": "luck",
+      "delta": -6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/04.webp"
+  },
+  {
+    "id": "grey_under_lv5_34",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เจ้าพ่อสแกมเมอร์"
+    ],
+    "speech": "เงินพันล้านหมุนไม่ทันแล้ว หาทางฟอกด่วน",
+    "cash": 42000,
+    "riskDelta": 24,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": -5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/05.webp"
+  },
+  {
+    "id": "grey_under_lv5_35",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "มาเฟียโลกมืด"
+    ],
+    "speech": "ใครขวางทางก็จัดการซะ ไม่ต้องเหลือหลักฐาน",
+    "cash": 40000,
+    "riskDelta": 23,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": -6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/06.webp"
+  },
+  {
+    "id": "grey_under_lv5_36",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "ส.ส. ระดับชาติ ทุนเทา"
+    ],
+    "speech": "กฎหมายยังเขียนแก้ได้ ถ้าทุนถึงพอ",
+    "cash": 45000,
+    "riskDelta": 20,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/07.webp"
+  },
+  {
+    "id": "grey_under_lv5_37",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 6,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "นายพลสีเทา"
+    ],
+    "speech": "ไฟเขียวให้หมดแล้ว แต่อย่าให้เรื่องแดงถึงสื่อ",
+    "cash": 44000,
+    "riskDelta": 21,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 6
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/08.webp"
+  },
+  {
+    "id": "dm_1_grey_under",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เด็กแว้นทรงเอ"
+    ],
+    "speech": "คืนนี้มีนัดรวมแก๊งซิ่งนอกเมือง สนใจซ้อนท้ายไปด้วยกันไหม",
+    "cash": 1100,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/01.webp"
+  },
+  {
+    "id": "dm_2_corp",
+    "category": "corp",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เด็กเสิร์ฟ"
+    ],
+    "speech": "โต๊ะ VIP เรียกเด็กชงเหล้าเพิ่ม ทิปหนักมาก รีบมาเลย",
+    "cash": 800,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/02.webp"
+  },
+  {
+    "id": "dm_3_corp",
+    "category": "corp",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "เด็กล้างรถ"
+    ],
+    "speech": "วันนี้รถหรูเข้าคาร์แคร์เพียบ ช่วยรับแขกห้องรับรองหน่อย",
+    "cash": 1000,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/03.webp"
+  },
+  {
+    "id": "dm_4_corp",
+    "category": "corp",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ไรเดอร์"
+    ],
+    "speech": "มีออเดอร์ส่งของด่วนตอนดึก ค่าวิ่งพิเศษคูณสองเลยนะ",
+    "cash": 1000,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/04.webp"
+  },
+  {
+    "id": "dm_5_craft_contractor",
+    "category": "craft_contractor",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ช่างซ่อมรถ"
+    ],
+    "speech": "งานซ่อมด่วนหน้างานขาดคนประสาน ช่วยเคลียร์ให้หน่อย",
+    "cash": 1200,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/05.webp"
+  },
+  {
+    "id": "dm_7_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "พ่อค้าแม่ค้าตลาดนัด"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (พ่อค้าแม่ค้าตลาดนัด) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1500,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/07.webp"
+  },
+  {
+    "id": "dm_8_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เจ้าของร้านขายของชำ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าของร้านขายของชำ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1500,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/08.webp"
+  },
+  {
+    "id": "dm_9_craft_contractor",
+    "category": "craft_contractor",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เจ้าของอู่รถแต่ง"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าของอู่รถแต่ง) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1700,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/09.webp"
+  },
+  {
+    "id": "dm_10_grey_under",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เทรนเนอร์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เทรนเนอร์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1700,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/10.webp"
+  },
+  {
+    "id": "dm_11_grey_under",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "นักกล้าม"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักกล้าม) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1900,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/11.webp"
+  },
+  {
+    "id": "dm_12_craft_contractor",
+    "category": "craft_contractor",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "ผู้รับเหมาท้องถิ่น"
+    ],
+    "speech": "โปรเจกต์ใหญ่กำลังจะเซ็นสัญญา ช่วยดูแลแขกผู้ใหญ่ที",
+    "cash": 1900,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/12.webp"
+  },
+  {
+    "id": "dm_13_craft_contractor",
+    "category": "craft_contractor",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เสี่ยรับเหมาก่อสร้าง"
+    ],
+    "speech": "โปรเจกต์ใหญ่กำลังจะเซ็นสัญญา ช่วยดูแลแขกผู้ใหญ่ที",
+    "cash": 2200,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "dm_14_grey_under",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "อาสา"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (อาสา) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 900,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/14.webp"
+  },
+  {
+    "id": "dm_15_grey_under",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "วินมอเตอร์ไซค์เจ้าถิ่น"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (วินมอเตอร์ไซค์เจ้าถิ่น) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 900,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/15.webp"
+  },
+  {
+    "id": "dm_16_grey_under",
+    "category": "grey_under",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ผู้ช่วยผู้ใหญ่บ้าน"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ผู้ช่วยผู้ใหญ่บ้าน) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 900,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/16.webp"
+  },
+  {
+    "id": "dm_17_grey_under",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ผู้ใหญ่บ้าน"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ผู้ใหญ่บ้าน) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1100,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/17.webp"
+  },
+  {
+    "id": "dm_18_grey_under",
+    "category": "grey_under",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "กำนัน"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (กำนัน) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1100,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/18.webp"
+  },
+  {
+    "id": "dm_19_gov_state",
+    "category": "gov_state",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "สมาชิกสภา อบต."
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (สมาชิกสภา อบต.) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1100,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/19.webp"
+  },
+  {
+    "id": "dm_20_gov_state",
+    "category": "gov_state",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นายก อบต."
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นายก อบต.) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1400,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/20.webp"
+  },
+  {
+    "id": "dm_21_gov_state",
+    "category": "gov_state",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เทศบาล"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เทศบาล) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1400,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/21.webp"
+  },
+  {
+    "id": "dm_22_grey_under",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "คนเดินโพย"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (คนเดินโพย) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1900,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/22.webp"
+  },
+  {
+    "id": "dm_23_grey_under",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "หน้าม้า"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (หน้าม้า) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1900,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/23.webp"
+  },
+  {
+    "id": "dm_24_grey_under",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "มือปืนรับจ้าง"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (มือปืนรับจ้าง) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2000,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/24.webp"
+  },
+  {
+    "id": "dm_25_grey_under",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "บอดี้การ์ด"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (บอดี้การ์ด) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1800,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/25.webp"
+  },
+  {
+    "id": "dm_26_gov_state",
+    "category": "gov_state",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ตำรวจสีเทา"
+    ],
+    "speech": "พื้นที่นี้พี่ดูแลอยู่ มีงานประสานด่วน เดี๋ยวจัดค่าตอบแทนให้งามๆ",
+    "cash": 2200,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/26.webp"
+  },
+  {
+    "id": "dm_27_grey_under",
+    "category": "grey_under",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เจ้าของบ่อน"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าของบ่อน) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2200,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/27.webp"
+  },
+  {
+    "id": "dm_28_grey_under",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "โต๊ะบอลท้องถิ่น"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (โต๊ะบอลท้องถิ่น) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2300,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/28.webp"
+  },
+  {
+    "id": "dm_29_grey_under",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "ผู้กว้างขวาง"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ผู้กว้างขวาง) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2300,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/29.webp"
+  },
+  {
+    "id": "dm_30_grey_under",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เจ้าพ่อประจำจังหวัด"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าพ่อประจำจังหวัด) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2700,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/30.webp"
+  },
+  {
+    "id": "dm_31_media_trend",
+    "category": "media_trend",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "พีอาร์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (พีอาร์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 900,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/31.webp"
+  },
+  {
+    "id": "dm_32_media_trend",
+    "category": "media_trend",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "เด็กชงเหล้า"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เด็กชงเหล้า) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 900,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/32.webp"
+  },
+  {
+    "id": "dm_33_media_trend",
+    "category": "media_trend",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "นักดนตรี"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักดนตรี) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 900,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/33.webp"
+  },
+  {
+    "id": "dm_34_media_trend",
+    "category": "media_trend",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "ดีเจกลางคืน"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ดีเจกลางคืน) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1100,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/34.webp"
+  },
+  {
+    "id": "dm_35_media_trend",
+    "category": "media_trend",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "อินฟลูเอนเซอร์หน้าใหม่"
+    ],
+    "speech": "คืนนี้มีปาร์ตี้เปิดตัวแคมเปญ คนดังมาเพียบ มาสร้างคอนเนคชั่นกัน",
+    "cash": 1100,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/35.webp"
+  },
+  {
+    "id": "dm_36_media_trend",
+    "category": "media_trend",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "เน็ตไอดอล"
+    ],
+    "speech": "คืนนี้มีปาร์ตี้เปิดตัวแคมเปญ คนดังมาเพียบ มาสร้างคอนเนคชั่นกัน",
+    "cash": 1100,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/36.webp"
+  },
+  {
+    "id": "dm_37_media_trend",
+    "category": "media_trend",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ดาวTikTok"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ดาวTikTok) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1400,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/37.webp"
+  },
+  {
+    "id": "dm_38_media_trend",
+    "category": "media_trend",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "แอดมิน"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (แอดมิน) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1400,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/38.webp"
+  },
+  {
+    "id": "dm_39_media_trend",
+    "category": "media_trend",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ตัวแทนขายตรง"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ตัวแทนขายตรง) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1400,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/39.webp"
+  },
+  {
+    "id": "dm_40_media_trend",
+    "category": "media_trend",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ผู้จัดการร้าน"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ผู้จัดการร้าน) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1600,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/40.webp"
+  },
+  {
+    "id": "dm_69_media_trend",
+    "category": "media_trend",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เด็กเดินยา"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เด็กเดินยา) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2000,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/69.webp"
+  },
+  {
+    "id": "dm_41_media_trend",
+    "category": "media_trend",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "แคชเชียร์คาราโอเกะ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (แคชเชียร์คาราโอเกะ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1600,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/41.webp"
+  },
+  {
+    "id": "dm_42_media_trend",
+    "category": "media_trend",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เจ้าของผับ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าของผับ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1800,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/42.webp"
+  },
+  {
+    "id": "dm_43_corp",
+    "category": "corp",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เจ้าของร้านเหล้า"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าของร้านเหล้า) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1800,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/43.webp"
+  },
+  {
+    "id": "dm_44_media_trend",
+    "category": "media_trend",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เจ้าของเลานจ์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าของเลานจ์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1800,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/44.webp"
+  },
+  {
+    "id": "dm_45_corp",
+    "category": "corp",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เจ้าของร้านอาบอบนวด"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าของร้านอาบอบนวด) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2300,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/45.webp"
+  },
+  {
+    "id": "dm_46_media_trend",
+    "category": "media_trend",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เอเย่นต์หัวจ่าย"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เอเย่นต์หัวจ่าย) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2500,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/46.webp"
+  },
+  {
+    "id": "dm_47_media_trend",
+    "category": "media_trend",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "หุ้นส่วนรายใหญ่"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (หุ้นส่วนรายใหญ่) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2100,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/47.webp"
+  },
+  {
+    "id": "dm_48_media_trend",
+    "category": "media_trend",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เจ้าของเว็บพนัน"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าของเว็บพนัน) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2700,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/48.webp"
+  },
+  {
+    "id": "dm_49_corp",
+    "category": "corp",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "นักเรียนภาษาผู้ใหญ่"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักเรียนภาษาผู้ใหญ่) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/49.webp"
+  },
+  {
+    "id": "dm_50_corp",
+    "category": "corp",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "นักศึกษา"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักศึกษา) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/50.webp"
+  },
+  {
+    "id": "dm_51_corp",
+    "category": "corp",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "ติวเตอร์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ติวเตอร์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/51.webp"
+  },
+  {
+    "id": "dm_53_faith",
+    "category": "faith",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "หมอดู"
+    ],
+    "speech": "ดวงช่วงนี้กำลังเปิด มีงานใหญ่จากศรัทธารออยู่",
+    "cash": 1100,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/53.webp"
+  },
+  {
+    "id": "dm_54_faith",
+    "category": "faith",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "หมอผี"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (หมอผี) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 4200,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/54.webp"
+  },
+  {
+    "id": "dm_55_corp",
+    "category": "corp",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "พนักงานออฟฟิศ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (พนักงานออฟฟิศ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/55.webp"
+  },
+  {
+    "id": "dm_56_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นักวิเคราะห์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักวิเคราะห์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1100,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/56.webp"
+  },
+  {
+    "id": "dm_58_faith",
+    "category": "faith",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "อาจารย์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (อาจารย์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1100,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/58.webp"
+  },
+  {
+    "id": "dm_59_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นักวิจัย"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักวิจัย) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1100,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/59.webp"
+  },
+  {
+    "id": "dm_60_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นักเขียนวิชาการ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักเขียนวิชาการ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1300,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/60.webp"
+  },
+  {
+    "id": "dm_61_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ทนายความ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ทนายความ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1300,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/61.webp"
+  },
+  {
+    "id": "dm_62_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ที่ปรึกษากฎหมาย"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ที่ปรึกษากฎหมาย) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1300,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/62.webp"
+  },
+  {
+    "id": "dm_63_corp",
+    "category": "corp",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "เภสัชกร"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เภสัชกร) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1600,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/63.webp"
+  },
+  {
+    "id": "dm_64_corp",
+    "category": "corp",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "นักเทคนิคการแพทย์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักเทคนิคการแพทย์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1600,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/64.webp"
+  },
+  {
+    "id": "dm_65_faith",
+    "category": "faith",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "อาจารย์มหาวิทยาลัย"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (อาจารย์มหาวิทยาลัย) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1600,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/65.webp"
+  },
+  {
+    "id": "dm_66_corp",
+    "category": "corp",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "คณบดี"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (คณบดี) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/66.webp"
+  },
+  {
+    "id": "dm_67_corp",
+    "category": "corp",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "ศาสตราจารย์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ศาสตราจารย์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/67.webp"
+  },
+  {
+    "id": "dm_68_corp",
+    "category": "corp",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "ผู้ทรงคุณวุฒิระดับประเทศ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ผู้ทรงคุณวุฒิระดับประเทศ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2000,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/68.webp"
+  },
+  {
+    "id": "dm_70_faith",
+    "category": "faith",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "นักอ่านไพ่"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักอ่านไพ่) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 800,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/70.webp"
+  },
+  {
+    "id": "dm_71_faith",
+    "category": "faith",
+    "rankTier": 1,
+    "minVenueTier": 1,
+    "minPlayerLevel": 1,
+    "speechNames": [
+      "หมอดูลายมือ"
+    ],
+    "speech": "ดวงช่วงนี้กำลังเปิด มีงานใหญ่จากศรัทธารออยู่",
+    "cash": 800,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 2
+    },
+    "magnetWeight": 1.15,
+    "enabled": true,
+    "avatarImage": "assets/npcs/71.webp"
+  },
+  {
+    "id": "dm_72_faith",
+    "category": "faith",
+    "rankTier": 2,
+    "minVenueTier": 2,
+    "minPlayerLevel": 3,
+    "speechNames": [
+      "นักพยากรณ์ตัวเลข"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักพยากรณ์ตัวเลข) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1200,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 3
+    },
+    "magnetWeight": 1.3,
+    "enabled": true,
+    "avatarImage": "assets/npcs/72.webp"
+  },
+  {
+    "id": "dm_73_faith",
+    "category": "faith",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นักอ่านดวงดาว"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักอ่านดวงดาว) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 1700,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/73.webp"
+  },
+  {
+    "id": "dm_74_faith",
+    "category": "faith",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "พ่อค้าเครื่องราง"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (พ่อค้าเครื่องราง) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2000,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/74.webp"
+  },
+  {
+    "id": "dm_75_faith",
+    "category": "faith",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นักออกแบบยันต์สมมุติ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักออกแบบยันต์สมมุติ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2600,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/75.webp"
+  },
+  {
+    "id": "dm_76_faith",
+    "category": "faith",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ผู้ประกอบพิธีเสริมดวง"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ผู้ประกอบพิธีเสริมดวง) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 3000,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/76.webp"
+  },
+  {
+    "id": "dm_77_faith",
+    "category": "faith",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "นักสะสมวัตถุลึกลับ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (นักสะสมวัตถุลึกลับ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 5400,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 5
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/77.webp"
+  },
+  {
+    "id": "dm_78_faith",
+    "category": "faith",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เจ้าสำนักพยากรณ์"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (เจ้าสำนักพยากรณ์) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 7500,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "luck",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/78.webp"
+  },
+  {
+    "id": "dm_79_faith",
+    "category": "faith",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "ปรมาจารย์ศาสตร์ลับ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (ปรมาจารย์ศาสตร์ลับ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 12000,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/79.webp"
+  },
+  {
+    "id": "dm_80_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "หมอ"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (หมอ) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 3800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "endurance",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/80.webp"
+  },
+  {
+    "id": "dm_81_corp",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "พยาบาล"
+    ],
+    "speech": "มีงานด่วนสำหรับคนไว้ใจได้ (พยาบาล) ค่าตอบแทนดี สนใจรับไหม",
+    "cash": 2700,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "intelligence",
+      "delta": 4
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/81.webp"
+  },
+  {
+    "id": "dm_risky_1",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เอ · ทรงเอ"
+    ],
+    "speech": "ไปงานดึกไหม?",
+    "cash": 7000,
+    "riskDelta": 26,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_09.png"
+  },
+  {
+    "id": "dm_risky_2",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "บิ๊ก · เด็กแว้น"
+    ],
+    "speech": "ไปซิ่งกันไหม?",
+    "cash": 6200,
+    "riskDelta": 24,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_08.png"
+  },
+  {
+    "id": "dm_risky_3",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เสือ · นักเลง"
+    ],
+    "speech": "ไปคุมงานไหม?",
+    "cash": 8500,
+    "riskDelta": 32,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_11.png"
+  },
+  {
+    "id": "dm_risky_4",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นักการเมืองระดับสูง"
+    ],
+    "speech": "งานเลี้ยงส่วนตัว",
+    "cash": 9500,
+    "riskDelta": 28,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_15.png"
+  },
+  {
+    "id": "dm_risky_5",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เจ๊มด · เจ้ามือ"
+    ],
+    "speech": "รับแขกในบ่อน",
+    "cash": 7800,
+    "riskDelta": 29,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_10.png"
+  },
+  {
+    "id": "dm_risky_6",
+    "category": "grey_under",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "แม็ก · นักซิ่ง"
+    ],
+    "speech": "ทริปดึกนอกเมือง",
+    "cash": 6800,
+    "riskDelta": 25,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_07.png"
+  },
+  {
+    "id": "dm_golden_1",
+    "category": "media_trend",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ริน · โปรดิวเซอร์"
+    ],
+    "speech": "ถ่ายโฆษณา",
+    "cash": 5600,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_13.png"
+  },
+  {
+    "id": "dm_golden_2",
+    "category": "media_trend",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "ภพ · เจ้าของแบรนด์"
+    ],
+    "speech": "เปิดตัวสินค้า",
+    "cash": 6000,
+    "riskDelta": 1,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_01.png"
+  },
+  {
+    "id": "dm_golden_3",
+    "category": "media_trend",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "วิน · ผู้จัดงาน"
+    ],
+    "speech": "พิธีกรงาน VIP",
+    "cash": 5200,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_03.png"
+  },
+  {
+    "id": "dm_golden_4",
+    "category": "media_trend",
+    "rankTier": 4,
+    "minVenueTier": 4,
+    "minPlayerLevel": 9,
+    "speechNames": [
+      "แพร · ครีเอทีฟ"
+    ],
+    "speech": "ถ่ายแบบนิตยสาร",
+    "cash": 5800,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 4
+    },
+    "magnetWeight": 1.6,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_06.png"
+  },
+  {
+    "id": "dm_ref_1",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ฟ้า · เอเจนซี"
+    ],
+    "speech": "ถ่ายแคมเปญ",
+    "cash": 4800,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_14.png"
+  },
+  {
+    "id": "dm_ref_2",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "เก้า · ผู้จัดการ"
+    ],
+    "speech": "พรีเซนเตอร์",
+    "cash": 5400,
+    "riskDelta": 3,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_06.png"
+  },
+  {
+    "id": "dm_ref_3",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "ลิน · อีเวนต์"
+    ],
+    "speech": "พิธีกรงานใหม่",
+    "cash": 4600,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_02.png"
+  },
+  {
+    "id": "dm_ref_4",
+    "category": "corp",
+    "rankTier": 3,
+    "minVenueTier": 3,
+    "minPlayerLevel": 6,
+    "speechNames": [
+      "นัท · ออร์แกไนซ์"
+    ],
+    "speech": "ต้อนรับแขก VIP",
+    "cash": 5100,
+    "riskDelta": 2,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 3
+    },
+    "magnetWeight": 1.45,
+    "enabled": true,
+    "avatarImage": "assets/npcs/face_05.png"
+  },
+  {
+    "id": "dm_sugar_1",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เสี่ยอสังหาฯ · เพนต์เฮาส์"
+    ],
+    "speech": "คืนนี้ไปดูห้องใหม่กันไหม เดี๋ยวเสี่ยโอนค่าดูแลให้",
+    "cash": 18000,
+    "riskDelta": 10,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/sugar_daddy_1.jpg"
+  },
+  {
+    "id": "dm_sugar_2",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เสี่ยเจ้าของคลับ · ดินเนอร์ VIP"
+    ],
+    "speech": "แต่งตัวสวยๆ ไปนั่งข้างเสี่ยคืนนี้ มีทิปหนักให้แน่นอน",
+    "cash": 22000,
+    "riskDelta": 12,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/sugar_daddy_2.jpg"
+  },
+  {
+    "id": "dm_sugar_3",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เสี่ยนำเข้าสินค้า · เปย์ไม่อั้น"
+    ],
+    "speech": "อยากได้อะไรเดี๋ยวเสี่ยรูดให้ ขอแค่แวะมาเจอกันตามนัด",
+    "cash": 15000,
+    "riskDelta": 8,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/sugar_daddy_3.jpg"
+  },
+  {
+    "id": "dm_sugar_4",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เสี่ยสีเทา · เรือยอชต์ส่วนตัว"
+    ],
+    "speech": "คืนนี้ลงเรือยอชต์กับเสี่ยไหม เงินสดวางรออยู่บนโต๊ะแล้ว",
+    "cash": 28000,
+    "riskDelta": 16,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/sugar_daddy_1.jpg"
+  },
+  {
+    "id": "dm_sugar_5",
+    "category": "grey_under",
+    "rankTier": 5,
+    "minVenueTier": 5,
+    "minPlayerLevel": 12,
+    "speechNames": [
+      "เสี่ยผู้มีอิทธิพล · ส่งเสียเต็มตัว"
+    ],
+    "speech": "ไม่ต้องเหนื่อยแล้ว มาอยู่ในการดูแลของเสี่ย เดี๋ยวดูแลให้ทั้งหมด",
+    "cash": 35000,
+    "riskDelta": 20,
+    "statEffect": {
+      "stat": "charm",
+      "delta": 5
+    },
+    "magnetWeight": 1.75,
+    "enabled": true,
+    "avatarImage": "assets/npcs/sugar_daddy_2.jpg"
+  }
+]

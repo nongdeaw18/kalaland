@@ -1,0 +1,56 @@
+[
+  {
+    "trackKey": "gov_state",
+    "trackLabelAdmin": "เจ้าหน้าที่รัฐ",
+    "logo": "🛡️",
+    "logoImg": "assets/track_gov_state.png",
+    "showTrackLabelInBubble": false,
+    "counters": ["media_trend"],
+    "synergies": ["corp", "craft_contractor"]
+  },
+  {
+    "trackKey": "corp",
+    "trackLabelAdmin": "บริษัท",
+    "logo": "🏢",
+    "logoImg": "assets/track_corp.png",
+    "showTrackLabelInBubble": false,
+    "counters": ["media_trend", "grey_under"],
+    "synergies": ["gov_state", "craft_contractor"]
+  },
+  {
+    "trackKey": "craft_contractor",
+    "trackLabelAdmin": "ช่างและผู้รับเหมา",
+    "logo": "🔧",
+    "logoImg": "assets/track_craft_contractor.png",
+    "showTrackLabelInBubble": false,
+    "counters": ["gov_state", "corp"],
+    "synergies": ["faith", "grey_under"]
+  },
+  {
+    "trackKey": "media_trend",
+    "trackLabelAdmin": "สื่อและกระแสสังคม",
+    "logo": "📷",
+    "logoImg": "assets/track_media_trend.png",
+    "showTrackLabelInBubble": false,
+    "counters": ["grey_under"],
+    "synergies": ["corp", "gov_state"]
+  },
+  {
+    "trackKey": "faith",
+    "trackLabelAdmin": "ความเชื่อ",
+    "logo": "🃏",
+    "logoImg": "assets/track_faith.png",
+    "showTrackLabelInBubble": false,
+    "counters": ["media_trend", "gov_state"],
+    "synergies": ["craft_contractor", "grey_under"]
+  },
+  {
+    "trackKey": "grey_under",
+    "trackLabelAdmin": "ทุนเทาและโลกมืด",
+    "logo": "😈",
+    "logoImg": "assets/track_grey_under.png",
+    "showTrackLabelInBubble": false,
+    "counters": ["gov_state"],
+    "synergies": ["media_trend", "craft_contractor"]
+  }
+]

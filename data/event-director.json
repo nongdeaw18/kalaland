@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "template": "medium",
+  "mode": "layered_hybrid",
+  "intervalMinutes": 5,
+  "modeRotateMinutes": 60,
+  "rotatePool": [
+    "time_salt",
+    "deck_bag",
+    "weighted_pity",
+    "adaptive_director",
+    "wave_rhythm"
+  ],
+  "applyTo": {
+    "good": true,
+    "bad": true,
+    "unexpected": true,
+    "backgrounds": true
+  },
+  "weights": {
+    "good": 34,
+    "bad": 42,
+    "unexpected": 24
+  },
+  "pityBadStreak": 2,
+  "pityUnexpectedGap": 4,
+  "noRepeatWindow": 8,
+  "adaptiveStrength": 60,
+  "deferMidEvent": true,
+  "manualNonce": 0
+}

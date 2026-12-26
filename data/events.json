@@ -1,0 +1,5865 @@
+[
+  {
+    "id": "ev_hard_burnout",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ภาวะหมดไฟเรื้อรัง",
+    "desc": "รับงานติดกันหนักเกินไปจนร่างกายเริ่มส่งสัญญาณเตือน",
+    "minDay": 5,
+    "minLevel": 1,
+    "synergyTracks": [
+      "faith"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "หยุดพักฟื้นและเข้าสปาเต็มวัน",
+        "cashDelta": -5000,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 15,
+          "charm": 3
+        }
+      },
+      {
+        "label": "ซื้ออาหารเสริมฝืนลุยต่อ",
+        "cashDelta": -2500,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": 4
+        }
+      },
+      {
+        "label": "ฝืนทนไม่พักเลย",
+        "cashDelta": 0,
+        "riskDelta": 10,
+        "stats": {
+          "endurance": -12,
+          "charm": -4
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_faith_1.png"
+  },
+  {
+    "id": "ev_hard_protection_fee",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เจ้าถิ่นเรียกเก็บค่าดูแลพื้นที่เพิ่ม",
+    "desc": "คนคุมพื้นที่แวะมาทักทายหน้าร้านพร้อมยื่นข้อเสนอที่ปฏิเสธได้ยาก",
+    "minDay": 4,
+    "minLevel": 1,
+    "synergyTracks": [
+      "grey_under"
+    ],
+    "counterTracks": [
+      "gov_state"
+    ],
+    "choices": [
+      {
+        "label": "ยอมจ่ายตัดรำคาญ",
+        "cashDelta": -6500,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ต่อรองขอจ่ายครึ่งเดียว",
+        "cashDelta": -3500,
+        "riskDelta": 9,
+        "stats": {
+          "charm": 1
+        }
+      },
+      {
+        "label": "แข็งขืนไม่ยอมจ่าย",
+        "cashDelta": 0,
+        "riskDelta": 18,
+        "stats": {
+          "endurance": -10
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/46.webp"
+  },
+  {
+    "id": "ev_hard_market_crash",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เศรษฐกิจซบเซาลูกค้าหายยกแผง",
+    "desc": "กำลังซื้อหดตัวกะทันหัน ค่าใช้จ่ายคงที่ยังเดินต่อทุกวัน",
+    "minDay": 6,
+    "minLevel": 2,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [
+      "craft_contractor"
+    ],
+    "choices": [
+      {
+        "label": "ลดราคาดึงลูกค้าเก่ากลับมา",
+        "cashDelta": -4500,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -5
+        }
+      },
+      {
+        "label": "อัดโปรโมชั่นสู้ขาดทุนระยะสั้น",
+        "cashDelta": -7500,
+        "riskDelta": 2,
+        "stats": {
+          "charm": 3
+        }
+      },
+      {
+        "label": "ตัดงบทุกอย่างประคองตัว",
+        "cashDelta": -1500,
+        "riskDelta": 8,
+        "stats": {
+          "luck": -3
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "ev_hard_rival_sabotage",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "คู่แข่งปล่อยข่าวฉาวถล่ม",
+    "desc": "เพจดังรับงานโจมตีชื่อเสียง ลูกค้าหลายรายเริ่มลังเลที่จะจ้างต่อ",
+    "minDay": 5,
+    "minLevel": 1,
+    "synergyTracks": [
+      "media_trend"
+    ],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "ทุ่มงบซื้อพื้นที่แก้ข่าว",
+        "cashDelta": -8000,
+        "riskDelta": -5,
+        "stats": {
+          "charm": 2
+        }
+      },
+      {
+        "label": "ไลฟ์สดชี้แจงด้วยตัวเอง",
+        "cashDelta": -1500,
+        "riskDelta": 6,
+        "stats": {
+          "endurance": -8,
+          "charm": -2
+        }
+      },
+      {
+        "label": "ปิดคอมเมนต์รอเรื่องเงียบ",
+        "cashDelta": 0,
+        "riskDelta": 12,
+        "stats": {
+          "charm": -6
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/04.webp"
+  },
+  {
+    "id": "ev_hard_tax_raid",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ตรวจเส้นทางการเงินย้อนหลัง",
+    "desc": "บัญชีหมุนเวียนผิดปกติ ถูกเรียกชี้แจงที่มาของรายได้ย้อนหลังด่วน",
+    "minDay": 4,
+    "minLevel": 1,
+    "synergyTracks": [
+      "gov_state",
+      "corp"
+    ],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "จ่ายค่าปรับและเคลียร์เอกสาร",
+        "cashDelta": -9500,
+        "riskDelta": -6,
+        "stats": {
+          "intelligence": 2
+        }
+      },
+      {
+        "label": "จ้างที่ปรึกษาช่วยยื่นอุทธรณ์",
+        "cashDelta": -5500,
+        "riskDelta": 4,
+        "stats": {
+          "luck": -2
+        }
+      },
+      {
+        "label": "ปล่อยผ่านไม่ไปชี้แจง",
+        "cashDelta": -2000,
+        "riskDelta": 16,
+        "stats": {
+          "endurance": -6
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_gov_state_1.png"
+  },
+  {
+    "id": "ev_good_01",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ลูกค้าประจำต่อสัญญายาว",
+    "desc": "งานเข้าแบบไม่ต้องวิ่งหา แถมได้เงินก้อนล่วงหน้า",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับทันที",
+        "cashDelta": 4500,
+        "riskDelta": -2,
+        "stats": {
+          "charm": 2
+        }
+      },
+      {
+        "label": "ต่อรองขอเพิ่ม",
+        "cashDelta": 7000,
+        "riskDelta": 2,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/06.webp"
+  },
+  {
+    "id": "ev_bad_01",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ดราม่าโซเชียลถล่ม",
+    "desc": "คลิปเก่าหลุดว่อนเน็ต ยอดทักหายวูบ",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "media_trend"
+    ],
+    "choices": [
+      {
+        "label": "จ้างพีอาร์เคลียร์",
+        "cashDelta": -3500,
+        "riskDelta": -5,
+        "stats": {
+          "charm": 1
+        }
+      },
+      {
+        "label": "เงียบไว้ก่อน",
+        "cashDelta": 0,
+        "riskDelta": 8,
+        "stats": {
+          "charm": -3
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_media_trend_1.png"
+  },
+  {
+    "id": "ev_unexp_01",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "DSI และตำรวจลงตรวจพื้นที่",
+    "desc": "หมายค้นมาถึงหน้าร้าน เส้นทางการเงินกำลังถูกไล่เช็ก",
+    "minDay": 5,
+    "minLevel": 2,
+    "synergyTracks": [
+      "gov_state"
+    ],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "จ้างทนายดังสู้คดี",
+        "cashDelta": -12000,
+        "riskDelta": -10,
+        "stats": {
+          "intelligence": 2
+        }
+      },
+      {
+        "label": "วิ่งเต้นเคลียร์เงียบ",
+        "cashDelta": -8000,
+        "riskDelta": 6,
+        "stats": {
+          "luck": -2
+        }
+      },
+      {
+        "label": "รับสภาพโดนอายัดชั่วคราว",
+        "cashDelta": -20000,
+        "riskDelta": -15,
+        "stats": {
+          "endurance": -4
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/08.webp"
+  },
+  {
+    "id": "scam_invest",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "หลอกลงทุน",
+    "desc": "กำไร 200% เลยนะ! — เพื่อนเก่าชวนลงทุนในกลุ่มลับ แต่เร่งให้โอนทันที",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ตรวจสอบ",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 8,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปฏิเสธ",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "หลงเชื่อ",
+        "cashDelta": -5000,
+        "riskDelta": 15,
+        "stats": {
+          "endurance": -8,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "tax_audit",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "สรรพากรสุ่มตรวจ",
+    "desc": "ขอดูบัญชีร้านหน่อยครับ — ระบบเริ่มนับภาษีตั้งแต่วันแรกที่ซื้อธุรกิจแรก เอกสารครบไหม?",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ยื่นเอกสารตรงไปตรงมา",
+        "cashDelta": -2500,
+        "riskDelta": -10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จ้างที่ปรึกษาช่วยเคลียร์",
+        "cashDelta": -4000,
+        "riskDelta": -15,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 5,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "บ่ายเบี่ยง",
+        "cashDelta": 0,
+        "riskDelta": 18,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": -3,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/10.webp"
+  },
+  {
+    "id": "viral_clip",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "คลิปไวรัลหน้ากะลาแลนด์",
+    "desc": "ร้านนี้เด็ดมาก คนแห่ตาม! — รีวิวร้านกลายเป็นไวรัลในโซเชียล ช่วงนี้ลูกค้าแน่นเป็นพิเศษ",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "อัดโปรฯ รับกระแส",
+        "cashDelta": 6500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": -6,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 6
+        }
+      },
+      {
+        "label": "คงราคาเดิมเน้นคุณภาพ",
+        "cashDelta": 3500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 4,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปิดร้านพัก",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 10,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "rainy_day",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "วันฝนตกงานเงียบ",
+    "desc": "ฝนตกหนักทั้งวัน ลูกค้าหายหมด — บรรยากาศซบเซา ลองใช้เวลาปรับกลยุทธ์หรือลุยงานเสริม",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "เปิดขายออนไลน์",
+        "cashDelta": 1800,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 3,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ฝึกสกิลเพิ่ม",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 6,
+          "luck": 0,
+          "charm": 3
+        }
+      },
+      {
+        "label": "พักผ่อนเก็บแรง",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 12,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/12.webp"
+  },
+  {
+    "id": "vip_partner",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "นายทุนชวนร่วมหุ้น",
+    "desc": "สนใจขยายสาขากับผมไหม? — ข้อเสนอร่วมทุนเปิดสาขาใหม่ในกะลาแลนด์ ผลตอบแทนสูงแต่ต้องแบ่งกำไร",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "รับข้อเสนอ",
+        "cashDelta": 12000,
+        "riskDelta": 10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เจรจาเงื่อนไขใหม่",
+        "cashDelta": 8000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 5,
+          "luck": 0,
+          "charm": 4
+        }
+      },
+      {
+        "label": "ขอปฏิเสธไว้ก่อน",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "insider_leak",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ข่าวลับจากคนวงใน",
+    "desc": "อาทิตย์หน้าเทศบาลจะปิดถนนหน้าร้าน — ได้รับข้อมูลก่อนใครว่าจะมีการปรับพื้นที่หน้าร้าน เตรียมตัวอย่างไรดี?",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ย้ายบูธชั่วคราว",
+        "cashDelta": -1500,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 5,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จัดโปรเดลิเวอรี่",
+        "cashDelta": 4200,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 3
+        }
+      },
+      {
+        "label": "ไม่ทำอะไร รอดูสถานการณ์",
+        "cashDelta": -3000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": -2,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/14.webp"
+  },
+  {
+    "id": "local_festival",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "งานเทศกาลประจำเมืองกะลาแลนด์",
+    "desc": "สนใจเช่าบูธโซนหน้าเวทีไหม? — นักท่องเที่ยวแห่เข้ามาทั้งคืน โอกาสทำกำไรก้อนใหญ่มาถึงแล้ว",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "เหมาบูธ VIP",
+        "cashDelta": 9500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": -10,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 5
+        }
+      },
+      {
+        "label": "แบ่งหุ้นกับเส้น",
+        "cashDelta": 5200,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ข้ามไปก่อน",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 8,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "biz_risk_check",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ความเสี่ยงทางธุรกิจพุ่งสูง",
+    "desc": "มีคนวงในและเส้นเริ่มขัดแย้งกันเอง — การบริหารหลายพร้อมกันทำให้ความเสี่ยงทางธุรกิจเพิ่มขึ้น",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp"
+    ],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ไกล่เกลี่ยด้วยเหตุผล",
+        "cashDelta": 0,
+        "riskDelta": -12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 6,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จ่ายค่าปิดปาก",
+        "cashDelta": -3500,
+        "riskDelta": -18,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปล่อยผ่านไป",
+        "cashDelta": 0,
+        "riskDelta": 15,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/16.webp"
+  },
+  {
+    "id": "gift",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "💗 คืนพิเศษ",
+    "desc": "เอาไปใช้ก่อนนะ · เสี่ยบอยยื่นซองให้กลางมื้อค่ำ จะจัดการเงินยังไง?",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ซื้อของขวัญคืน",
+        "cashDelta": 18000,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 5,
+          "charm": 12
+        }
+      },
+      {
+        "label": "แบ่งทำบุญ",
+        "cashDelta": 15000,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 10,
+          "intelligence": 0,
+          "luck": 15,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เก็บทั้งซอง",
+        "cashDelta": 25000,
+        "riskDelta": 8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "scam",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "🚨 หลอกลงทุน",
+    "desc": "กำไร 200% เลยนะ! · เพื่อนเก่าชวนลงทุนในกลุ่มลับ แต่เร่งให้โอนทันที",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ตรวจสอบ",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 8,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปฏิเสธ",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "หลงเชื่อ",
+        "cashDelta": -5000,
+        "riskDelta": 15,
+        "stats": {
+          "endurance": -8,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/18.webp"
+  },
+  {
+    "id": "storm",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "⚡ มรสุมชีวิต",
+    "desc": "ภาพหลุดในกลุ่ม! · มีคนเอารูปคุณไปโพสต์จนคนเข้าใจผิด",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอให้ลบ",
+        "cashDelta": -1200,
+        "riskDelta": -15,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ชี้แจง",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": -8,
+          "intelligence": 3,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ทะเลาะต่อ",
+        "cashDelta": 0,
+        "riskDelta": 20,
+        "stats": {
+          "endurance": -10,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -8
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_grey_under_1.png"
+  },
+  {
+    "id": "cross",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "✨ ข้าม",
+    "desc": "เพื่อนแนะนำงานใหม่ · ทีมครีเอเตอร์อยากให้คุณจัดงานร่วมกับคลินิก",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "เรียนรู้เพิ่ม",
+        "cashDelta": 500,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 8,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ถ่ายแบบ",
+        "cashDelta": 3000,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": -5,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 4
+        }
+      },
+      {
+        "label": "ขึ้นเวที",
+        "cashDelta": 6500,
+        "riskDelta": 12,
+        "stats": {
+          "endurance": -10,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/20.webp"
+  },
+  {
+    "id": "collision",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "💥 โลกกลมเกินไป",
+    "desc": "ทำไมมาด้วยกัน? · คนรักสองคนมาเจอกันในร้าน คุณจะทำอย่างไร?",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "พูดความจริง",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 2,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เลือกคบแค่คนเดียว",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอตัวออกไป",
+        "cashDelta": 0,
+        "riskDelta": 15,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_grey_under_1.png"
+  },
+  {
+    "id": "mule",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "⚠️ ขอยืมบัญชี",
+    "desc": "ขอใช้ชื่อคุณหน่อย · คนแปลกหน้าขอใช้บัญชีของคุณ",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "บล็อก",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แจ้งเตือน",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 5,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยอมให้ใช้",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/22.webp"
+  },
+  {
+    "id": "ponzi",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "⚠️ วงแชร์",
+    "desc": "ช่วยเป็นเจ้ามือที · มีคนชวนรับผิดชอบวงแชร์ที่กำลังจะล้ม",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ปฏิเสธ",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เตือนเพื่อน",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 6,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รับเป็นท้าวแชร์",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_grey_under_1.png"
+  },
+  {
+    "id": "audit",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "สรรพากรตรวจรายได้",
+    "desc": "ขอตรวจเอกสารรายรับค่ะ · ยอดเงินเข้ากับรายงานไม่ตรงกัน คุณจะชี้แจงอย่างไร?",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ให้สำนักงานบัญชียื่นเอกสาร",
+        "cashDelta": -8000,
+        "riskDelta": -10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ตรวจยอดและยื่นเอง",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": -8,
+          "intelligence": 3,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอเวลาเพิ่ม",
+        "cashDelta": 0,
+        "riskDelta": 12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/24.webp"
+  },
+  {
+    "id": "danger",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "🌙 งานกลางคืน",
+    "desc": "อยู่ต่อได้ไหม? · มีคนเสนอค่าจ้างสูงให้ไปทำงานในที่อันตราย",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "กลับบ้าน",
+        "cashDelta": -300,
+        "riskDelta": -10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จบตามรอบ",
+        "cashDelta": 4200,
+        "riskDelta": 8,
+        "stats": {
+          "endurance": -6,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ไปคนเดียว",
+        "cashDelta": 16000,
+        "riskDelta": 22,
+        "stats": {
+          "endurance": -15,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -12
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_grey_under_1.png"
+  },
+  {
+    "id": "exposure",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "⚠ ข้อเสนอเสี่ยงสูง",
+    "desc": "ขอแบบไม่ป้องกันได้ไหม? · ลูกค้าเสนอเงินเพิ่ม คุณยืนยันให้ใช้ถุงยางได้ หรือปฏิเสธได้ทันที",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ยืนยันใช้ถุงยาง",
+        "cashDelta": 2400,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": -5,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปฏิเสธ",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รับโดยไม่ป้องกัน",
+        "cashDelta": 4200,
+        "riskDelta": 40,
+        "stats": {
+          "endurance": -12,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/26.webp"
+  },
+  {
+    "id": "pressure",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "🚨 แรงกดดันจากคนรัก",
+    "desc": "ช่วยฉันหน่อยได้ไหม? · คุณรู้สึกไม่ปลอดภัยและมีสิทธิ์ปฏิเสธ",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอความช่วยเหลือและเลิกคบ",
+        "cashDelta": 0,
+        "riskDelta": -15,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปฏิเสธและตั้งขอบเขต",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยอมตามแรงกดดัน",
+        "cashDelta": 0,
+        "riskDelta": 30,
+        "stats": {
+          "endurance": -12,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_grey_under_1.png"
+  },
+  {
+    "id": "faith",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "🔮 คำทำนายราคาแพง",
+    "desc": "ทำพิธีวันนี้เท่านั้น · มีคนเร่งให้ซื้อเครื่องรางในราคาสูง",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ปฏิเสธ",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ตรวจสอบข้อมูล",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 3,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ซื้อเครื่องราง",
+        "cashDelta": -3500,
+        "riskDelta": 5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/40.webp"
+  },
+  {
+    "id": "milestone",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "🌟 โอกาสจากคนรัก",
+    "desc": "อยากช่วยให้คุณไปต่อ · ความสัมพันธ์ที่พัฒนาจนเต็มขั้นเปิดโอกาสใหม่",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับทุนพัฒนาทักษะ",
+        "cashDelta": 3000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 10,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เริ่มโครงการด้วยกัน",
+        "cashDelta": 6500,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": -5,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "พักและวางแผน",
+        "cashDelta": 0,
+        "riskDelta": -10,
+        "stats": {
+          "endurance": 10,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "life1",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "รองเท้าใครหาย",
+    "desc": "คู่นี้ของคุณหรือเปล่า · หน้าร้านเหลือรองเท้าแตะคู่เดียว แคชเชียร์จำคนที่หยิบคู่ของคุณได้ไม่ชัด",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอดูกล้อง",
+        "cashDelta": 0,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ซื้อคู่สำรอง",
+        "cashDelta": -350,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "โพสต์กล่าวหาทันที",
+        "cashDelta": 0,
+        "riskDelta": 12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/41.webp"
+  },
+  {
+    "id": "life2",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "พี่โอนแล้วนะ",
+    "desc": "สัญญาณไม่ดีน่ะ · ยอดสลิปตรงกับค่าจ้างแต่วันที่เป็นเมื่อวาน อีกฝ่ายกำลังจะขี่รถออกไป",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ตรวจยอดกับร้าน",
+        "cashDelta": 900,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยอมรอถึงพรุ่งนี้",
+        "cashDelta": 0,
+        "riskDelta": 3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ลงรูปประจาน",
+        "cashDelta": 0,
+        "riskDelta": 13,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/04.webp"
+  },
+  {
+    "id": "life3",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "กระเป๋าเบาผิดปกติ",
+    "desc": "เมื่อคืนใครนั่งโต๊ะนี้บ้าง · เงินหาย 1,800 บาท ผู้จัดการพบซองใต้โต๊ะแต่มีคนอ้างสิทธิ์สองคน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "เทียบกับใบเสร็จ",
+        "cashDelta": 0,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รับยอดขาด",
+        "cashDelta": -1800,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "หยิบเงินคนอื่นชดเชย",
+        "cashDelta": 1800,
+        "riskDelta": 20,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/40.webp"
+  },
+  {
+    "id": "life4",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ขอยืมโทรศัพท์แป๊บเดียว",
+    "desc": "แบตหมด ขอโทรหาเพื่อนที · คนแปลกหน้าขอยืมมือถือ เพื่อนเขากำลังติดเครื่องรถรอ",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ให้ร้านช่วยโทร",
+        "cashDelta": -20,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปฏิเสธสุภาพ",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ส่งเครื่องให้ยืม",
+        "cashDelta": -2500,
+        "riskDelta": 9,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/01.webp"
+  },
+  {
+    "id": "life5",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "โต๊ะนี้พี่เลี้ยง",
+    "desc": "เขากลับไปตั้งนานแล้ว · คนรับปากเลี้ยงหายไป ทิ้งบิลทั้งโต๊ะไว้กับคุณ ร้านยังเก็บใบสั่งแยกที่นั่งไว้",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ตรวจบิลแยก",
+        "cashDelta": -450,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ออกให้ทุกคน",
+        "cashDelta": -2600,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "โยนบิลให้เด็กเสิร์ฟ",
+        "cashDelta": 0,
+        "riskDelta": 16,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/43.webp"
+  },
+  {
+    "id": "life6",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เพื่อนรักหักเหลี่ยม",
+    "desc": "เขาเสนอราคาถูกกว่า · เพื่อนร่วมร้านรับงานลูกค้าประจำของคุณ เขาบอกว่าลูกค้าติดต่อมาก่อน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "คุยแบ่งตาราง",
+        "cashDelta": 700,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "หาลูกค้าใหม่",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปล่อยข่าวเท็จ",
+        "cashDelta": 1200,
+        "riskDelta": 16,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/02.webp"
+  },
+  {
+    "id": "life7",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ทองแท้หรือแค่ชุบ",
+    "desc": "พี่ซื้อเป็นของแท้จริง ๆ · ร้านตีราคาสร้อยที่เสี่ยให้แค่ 200 บาท เขายื่นใบซื้อที่ไม่มีชื่อร้านให้ดู",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "เก็บใบซื้อไว้ตรวจ",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "คืนให้เจ้าของ",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขายต่ออ้างทองแท้",
+        "cashDelta": 4800,
+        "riskDelta": 25,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "life8",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ฝากกระเป๋าไว้ก่อน",
+    "desc": "เดี๋ยวผมย้อนมาเอา · วินเจ้าถิ่นฝากกระเป๋าปิดผนึกไว้ คนอีกกลุ่มเดินมาถามหาแต่บอกสีผิด",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ส่งจุดรับของหาย",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ไม่รับฝาก",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รับเงินแลกถือของ",
+        "cashDelta": 3000,
+        "riskDelta": 22,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/15.webp"
+  },
+  {
+    "id": "life9",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ใครโทรมาตอนตีสอง",
+    "desc": "ทำไมเขาเรียกเธอว่าที่รัก · มือถือดังตอนแฟนหยิบที่ชาร์จให้ ชื่อคนโทรตรงกับอีกคนในช่องความสัมพันธ์",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "คุยตรง ๆ และเลือกคนแรก",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอเวลาตัดสินใจ",
+        "cashDelta": 0,
+        "riskDelta": 6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "โกหกว่าเป็นลูกค้า",
+        "cashDelta": 0,
+        "riskDelta": 17,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/38.webp"
+  },
+  {
+    "id": "life10",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เมียพี่เป็นคนใจดี",
+    "desc": "พี่นึกว่าเธอรู้แล้ว · ชายที่บอกว่าโสดนัดคุณมาดินเนอร์ ภรรยาเขาเดินมาพร้อมรูปครบรอบที่เพิ่งถ่ายเมื่อวาน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ชี้แจงพร้อมแชต",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ออกจากร้าน",
+        "cashDelta": -300,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รับเงินช่วยปิดเรื่อง",
+        "cashDelta": 4500,
+        "riskDelta": 20,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "life11",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "โลกสองใบกับรถคันเดียว",
+    "desc": "กุญแจสำรองอยู่กับใคร · คนสองคนมารับคุณพร้อมกัน ต่างจำพวงกุญแจที่คุณบอกว่าทำให้คนเดียวได้",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ยอมรับและเลือกคนแรก",
+        "cashDelta": 0,
+        "riskDelta": -10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอกลับเอง",
+        "cashDelta": -400,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ให้ทั้งคู่โทษกัน",
+        "cashDelta": 0,
+        "riskDelta": 24,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/40.webp"
+  },
+  {
+    "id": "life12",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "รูปคู่ที่ไม่ได้ตั้งใจลง",
+    "desc": "ข้างหลังนั่นคุณใช่ไหม · กระจกในคลิปสะท้อนคนที่คุณมากินข้าวด้วย คลิปกำลังถูกแชร์ออกไป",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอเบลอใบหน้า",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เก็บคลิปต้นฉบับ",
+        "cashDelta": 0,
+        "riskDelta": 3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แต่งเรื่องกลบข่าว",
+        "cashDelta": 1800,
+        "riskDelta": 14,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/35.webp"
+  },
+  {
+    "id": "life13",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "แฟนพี่เป็นลูกน้องผม",
+    "desc": "เมื่อเช้าเพิ่งประชุมกัน · คนสองคนในชีวิตคุณรู้จักกันจากที่ทำงาน และเพิ่งพบว่าคุณนัดทั้งคู่คืนนี้",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอโทษและเลือกคนแรก",
+        "cashDelta": 0,
+        "riskDelta": -9,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เลื่อนนัดทั้งคู่",
+        "cashDelta": -800,
+        "riskDelta": 5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ใส่ร้ายอีกคน",
+        "cashDelta": 0,
+        "riskDelta": 20,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/42.webp"
+  },
+  {
+    "id": "life14",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เงินที่ให้ไปขอคืน",
+    "desc": "พี่ยังเก็บทุกสลิปไว้ · หลังบอกเลิก เขาอ้างว่าของขวัญเป็นเงินกู้ แต่แชตเก่ายังมีคำอวยพรวันเกิด",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "รวบรวมข้อความ",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "คืนบางส่วน",
+        "cashDelta": -2400,
+        "riskDelta": -9,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปลอมข้อความใหม่",
+        "cashDelta": 0,
+        "riskDelta": 25,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "life15",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เจ้าสาวบุกถึงร้าน",
+    "desc": "งานแต่งอีกแค่สามวัน · คู่หมั้นลูกค้านำการ์ดแต่งงานมาถามกลางร้าน มีคนยกมือถือถ่ายหลังเคาน์เตอร์",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ชี้แจงเป็นการส่วนตัว",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอผู้จัดการช่วย",
+        "cashDelta": -600,
+        "riskDelta": -9,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ไลฟ์เปิดข้อมูลส่วนตัว",
+        "cashDelta": 3000,
+        "riskDelta": 26,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "life16",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เปิดห้องผิดชีวิตเปลี่ยน",
+    "desc": "เขาทะเลาะกันอยู่ · คนรักสองคนเผชิญหน้ากันหน้าลิฟต์ คนหนึ่งเริ่มขว้างของ",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอ รปภ. พาออก",
+        "cashDelta": 0,
+        "riskDelta": -12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ย้ายไปพักที่อื่น",
+        "cashDelta": -1400,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยั่วยุให้ปะทะกัน",
+        "cashDelta": 0,
+        "riskDelta": 35,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_grey_under_1.png"
+  },
+  {
+    "id": "life17",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "กระเป๋าหรูครึ่งราคา",
+    "desc": "ปิดยอดในห้านาที · ร้านพรีออเดอร์เลื่อนส่งสามครั้ง แต่ยังเปิดรับจองรุ่นใหม่โดยให้คุณช่วยโปรโมต",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอหลักฐานการส่ง",
+        "cashDelta": 0,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยกเลิกจอง",
+        "cashDelta": -500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รีวิวทั้งที่ไม่ได้ของ",
+        "cashDelta": 2400,
+        "riskDelta": 15,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/39.webp"
+  },
+  {
+    "id": "life18",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เปียแชร์งวดสุดท้าย",
+    "desc": "คนดูแลวงหายไปแล้ว · ก่อนถึงคิวรับเงิน กลุ่มแชตถูกปิด สมาชิกขอให้คุณตั้งวงใหม่ชดเชย",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ช่วยรวบรวมหลักฐาน",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "หยุดและรับยอดขาด",
+        "cashDelta": -1500,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ค้ำวงใหม่",
+        "cashDelta": 4000,
+        "riskDelta": 20,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/22.webp"
+  },
+  {
+    "id": "life19",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "หุ้นลับวงใน",
+    "desc": "เขาว่าราคาจะพุ่งคืนนี้ · ลูกค้าเปิดรูปคู่ผู้บริหาร ชวนลงเงินก่อนตลาดเปิด แต่ยังไม่มีประกาศจากบริษัท",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ตรวจข้อมูลต้นทาง",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปฏิเสธข้อเสนอ",
+        "cashDelta": 0,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ลองลงเงิน",
+        "cashDelta": -3000,
+        "riskDelta": 10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/47.webp"
+  },
+  {
+    "id": "life20",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "กำไรที่ถอนไม่ได้",
+    "desc": "ต้องจ่ายเพิ่มก่อนถอน · ยอดในแอปขึ้นห้าเท่า ทุกครั้งที่ถอนจะมีค่าธรรมเนียมใหม่และชื่อผู้รับเงินเปลี่ยนไป",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "เก็บข้อมูลแจ้งเรื่อง",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "หยุดจ่าย",
+        "cashDelta": 0,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จ่ายอีกครั้ง",
+        "cashDelta": -6000,
+        "riskDelta": 14,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/47.webp"
+  },
+  {
+    "id": "life21",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "รักออนไลน์หัวใจคริปโต",
+    "desc": "เก็บเงินสร้างบ้านกัน · คนคุยที่ไม่เคยนัดพบส่งลิงก์ลงทุนมา เขาบอกว่าการโอนคือเครื่องพิสูจน์ความรัก",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ปรึกษาคนที่ไว้ใจ",
+        "cashDelta": 0,
+        "riskDelta": -7,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "หยุดติดต่อ",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ลงทุนด้วยกัน",
+        "cashDelta": -4000,
+        "riskDelta": 12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/56.webp"
+  },
+  {
+    "id": "life22",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ร้านทองที่ไว้ใจ",
+    "desc": "พรุ่งนี้ร้านปิดปรับปรุง · ป้ายหน้าร้านหายไปข้ามคืน มีคนเสนอรับซื้อใบฝากในราคาต่ำกว่าครึ่ง",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "รวมใบฝากไปตรวจ",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยอมขายสิทธิ์",
+        "cashDelta": -1200,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จ่ายคนอ้างว่าช่วยได้",
+        "cashDelta": -3500,
+        "riskDelta": 12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/74.webp"
+  },
+  {
+    "id": "life23",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ผู้จัดการเงินล้าน",
+    "desc": "ชื่อคุณอยู่ในเอกสารนี้ · จดหมายระบุว่าคุณเป็นกรรมการบริษัทที่ไม่เคยไป คนชวนบอกให้เซ็นเอกสารย้อนหลัง",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอสำเนาไปตรวจ",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปรึกษาทนาย",
+        "cashDelta": -1800,
+        "riskDelta": -14,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เปิดบัญชีให้ใช้",
+        "cashDelta": 12000,
+        "riskDelta": 35,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/47.webp"
+  },
+  {
+    "id": "life24",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "จากลูกแชร์กลายเป็นจำเลย",
+    "desc": "ทุกคนบอกว่าคุณรับเงิน · สมาชิกมาพร้อมสลิป มีคนปล่อยแชตเฉพาะช่วงที่คุณชวนเพื่อนเข้าวง",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "เปิดรายการจริง",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ช่วยชดเชยบางส่วน",
+        "cashDelta": -4500,
+        "riskDelta": -12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "หลอกเปิดวงซ้ำ",
+        "cashDelta": 9000,
+        "riskDelta": 40,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/22.webp"
+  },
+  {
+    "id": "life25",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "เจ้าถิ่นมาเยือน",
+    "desc": "ค่าดูแลโต๊ะนี้ใครจ่าย · ชายคนหนึ่งเรียกเงินทุกสัปดาห์ เจ้าของร้านยืนยันว่าไม่เคยตกลงกัน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอร้านช่วยบันทึกเหตุ",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ย้ายออกชั่วคราว",
+        "cashDelta": -500,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยอมจ่าย",
+        "cashDelta": -1200,
+        "riskDelta": 10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/29.webp"
+  },
+  {
+    "id": "life26",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "งานเลี้ยงนอกกำหนด",
+    "desc": "คืนนี้ห้ามบอกใครนะ · ที่อยู่ในบัตรเชิญเปลี่ยนเป็นห้องไฟม่วง ผู้จัดเสนอเงินเพิ่มถ้าไปคนเดียว • ตัวเลือกสุดท้ายเสี่ยงกุหลาบดำ 15% (โรคสมมุติ)",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ปฏิเสธงาน",
+        "cashDelta": 0,
+        "riskDelta": -7,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ทำเฉพาะหน้าร้าน",
+        "cashDelta": 1200,
+        "riskDelta": 3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ไปตามคำชวน",
+        "cashDelta": 8500,
+        "riskDelta": 22,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/20.webp"
+  },
+  {
+    "id": "life27",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "กล้องที่ซ่อนอยู่",
+    "desc": "ผมไม่รู้ว่าของใคร · มีไฟกะพริบจากช่องระบายอากาศ ผู้จัดงานเร่งให้คุณกลับเข้าห้อง",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ออกมาแจ้งคนดูแล",
+        "cashDelta": 0,
+        "riskDelta": -9,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เดินทางกลับ",
+        "cashDelta": -350,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "อยู่ต่อเพื่อค่าจ้าง",
+        "cashDelta": 6000,
+        "riskDelta": 18,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/44.webp"
+  },
+  {
+    "id": "life28",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "สัญญาที่อ่านไม่จบ",
+    "desc": "เซ็นก่อนแล้วค่อยอ่าน · เอเย่นต์เสนอค่าตัวสูง แต่หน้าสุดท้ายระบุสิทธิ์ใช้ภาพไม่มีกำหนด",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอแก้สัญญา",
+        "cashDelta": 1800,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ถอนตัว",
+        "cashDelta": 0,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เซ็นทันที",
+        "cashDelta": 9200,
+        "riskDelta": 20,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/46.webp"
+  },
+  {
+    "id": "life29",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ข้อเสนอเกินข้อตกลง",
+    "desc": "เปลี่ยนเงื่อนไขได้ไหม · ลูกค้าเปลี่ยนขอบเขตงานในห้องม่วง ทางออกยังเปิดและคนขับรอด้านล่าง • ตัวเลือกสุดท้ายเสี่ยงกุหลาบดำ 15% (โรคสมมุติ)",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ยุติงานและออกมา",
+        "cashDelta": 0,
+        "riskDelta": -9,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยืนยันขอบเขตเดิม",
+        "cashDelta": 1500,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "อยู่ต่อโดยไม่มีคนประสาน",
+        "cashDelta": 7600,
+        "riskDelta": 25,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/44.webp"
+  },
+  {
+    "id": "life30",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "คืนที่โทรศัพท์ถูกยึด",
+    "desc": "ต้องฝากมือถือทุกคน · ผู้จัดขอเก็บเครื่องก่อนล็อกห้อง คนขับส่งข้อความมาถามว่าจะให้รอไหม",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "กลับกับคนขับ",
+        "cashDelta": -400,
+        "riskDelta": -14,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอความช่วยเหลือ",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ฝืนอยู่ในวงทะเลาะ",
+        "cashDelta": 8000,
+        "riskDelta": 40,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/25.webp"
+  },
+  {
+    "id": "life31",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "แฟนฝากของ",
+    "desc": "ช่วยครั้งเดียวได้ไหม · คนรักยอมรับว่าของในกล่องผิดกฎหมายและขู่จะตัดความสัมพันธ์ถ้าคุณไม่ช่วย",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "เลิกคบและออกมา",
+        "cashDelta": 0,
+        "riskDelta": -12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ปฏิเสธและหาคนช่วย",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ยอมร่วมขบวนการ",
+        "cashDelta": 12000,
+        "riskDelta": 38,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/46.webp"
+  },
+  {
+    "id": "life32",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "คนที่ไม่ควรเห็น",
+    "desc": "เมื่อกี้คุณเห็นอะไร · มีคนถูกทำร้ายหลังห้องจัดเลี้ยง คนเฝ้าประตูหันมาเห็นคุณพอดี",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ออกไปเรียกคนช่วย",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "กลับกับพนักงาน",
+        "cashDelta": -500,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ข่มขู่คู่กรณี",
+        "cashDelta": 0,
+        "riskDelta": 35,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/30.webp"
+  },
+  {
+    "id": "life33",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ตัวจริงไม่ตรงปก",
+    "desc": "นี่รูปจากปีไหน · ภาพโปรโมตเป็นชุดเก่าที่ร้านลงไว้ ลูกค้าโพสต์ว่าคุณหลอกเขา",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "แก้ภาพหน้าร้าน",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เสนอเปลี่ยนชุด",
+        "cashDelta": -350,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "สร้างรีวิวปลอมโต้",
+        "cashDelta": 1000,
+        "riskDelta": 14,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/36.webp"
+  },
+  {
+    "id": "life34",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "คลิปสิบวินาทีชีวิตเปลี่ยน",
+    "desc": "คนส่งคลิปนี้มาครับ · คลิปเริ่มตอนคุณปัดมือถือออกจากหน้า ส่วนที่เกิดก่อนหน้านั้นหายไป",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ขอไฟล์เต็ม",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รอพยานติดต่อ",
+        "cashDelta": 0,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แต่งเรื่องแก้ตัว",
+        "cashDelta": 1200,
+        "riskDelta": 18,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/37.webp"
+  },
+  {
+    "id": "life35",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "นั่นไม่ใช่หน้าฉัน",
+    "desc": "คุณถูกขู่ด้วยไหม · เพื่อนพบคลิปปลอมใช้หน้าคุณ บัญชีปริศนาเรียกเงินแลกกับการลบ",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "รายงานต้นทาง",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ให้เพื่อนช่วยแจ้งเตือน",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จ่ายตามคำขู่",
+        "cashDelta": -5000,
+        "riskDelta": 15,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/38.webp"
+  },
+  {
+    "id": "life36",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "วันนี้มีเรื่องมาเคลียร์",
+    "desc": "ลองดูเวลาในคลิปครับ · กลางรายการสด พิธีกรเปิดภาพสองมุมที่เวลาไม่ตรงกัน คู่กรณีขอให้ตอบเดี๋ยวนี้",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ชี้แจงตามหลักฐาน",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ให้ทนายตรวจข้อมูล",
+        "cashDelta": -1800,
+        "riskDelta": -12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "กล่าวหาพยานเท็จ",
+        "cashDelta": 2200,
+        "riskDelta": 28,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/33.webp"
+  },
+  {
+    "id": "life37",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "กระเป๋าเงินของมหาเศรษฐี",
+    "desc": "เห็นซองสีน้ำเงินไหม · ใต้เก้าอี้มีเงิน 50,000 บาทกับบัตรนัดประชุม ชายที่มาตามหาบอกเลขบนบัตรได้ถูกต้อง",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "คืนเจ้าของพร้อมพยาน",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ฝากจุดรับของหาย",
+        "cashDelta": 0,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เก็บเงินไว้เอง",
+        "cashDelta": 50000,
+        "riskDelta": 32,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "life38",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ลูกค้าคนสุดท้ายของคืน",
+    "desc": "เคยลองดูแลร้านไหม · ลูกค้าประจำเห็นคุณตรงเวลาหลายวัน เขาเสนอให้ลองคุมกะพร้อมค่าแรงรายวัน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับตำแหน่งหัวหน้ากะ",
+        "cashDelta": 800,
+        "riskDelta": 3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอฝึกงานก่อน",
+        "cashDelta": 300,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เป็นพนักงานเสริม",
+        "cashDelta": 1100,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/40.webp"
+  },
+  {
+    "id": "life39",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ภาษาเปลี่ยนชีวิต",
+    "desc": "ช่วยแปลอีเมลนี้ได้ไหม · อาจารย์ต่างชาติที่เคยเจอในชั้นเรียนชวนทดสอบงานล่ามในงานประชุม",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ลองเป็นล่าม",
+        "cashDelta": 3200,
+        "riskDelta": 3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แปลเอกสารที่บ้าน",
+        "cashDelta": 1800,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แนะนำเพื่อนที่พร้อมกว่า",
+        "cashDelta": 0,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/58.webp"
+  },
+  {
+    "id": "life40",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "วันที่คนดูเปลี่ยนใจ",
+    "desc": "คนดูอยากฟังคุณ · คลิปเต็มยืนยันลำดับเหตุการณ์ แบรนด์ติดต่อขอให้เล่าเรื่องและเสนอค่าตอบแทน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "แชร์บทเรียนที่ได้",
+        "cashDelta": 4200,
+        "riskDelta": -9,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอพักจากสื่อ",
+        "cashDelta": 0,
+        "riskDelta": -14,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขายข้อมูลพยาน",
+        "cashDelta": 9500,
+        "riskDelta": 24,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/37.webp"
+  },
+  {
+    "id": "life41",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "โอกาสกลับไปเรียน",
+    "desc": "มีที่ว่างรอบค่ำ · ติวเตอร์จำได้ว่าคุณเคยช่วยจัดโต๊ะ เขาเก็บที่เรียนลดราคาไว้ให้หนึ่งที่",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ลงเรียนรอบค่ำ",
+        "cashDelta": -250,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ช่วยงานแลกเรียน",
+        "cashDelta": 0,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "กลับไปคิด",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/51.webp"
+  },
+  {
+    "id": "life42",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ทุนเปลี่ยนชีวิต",
+    "desc": "ผลงานคุณเข้ารอบแล้ว · หลังเรียนต่อเนื่องเจ็ดวัน คุณต้องเลือกระหว่างทุนเต็มเวลากับทุนทำงานไปด้วย",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับทุนเรียนต่อ",
+        "cashDelta": 5000,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รับทุนผู้ช่วยโครงการ",
+        "cashDelta": 2600,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "สละทุนให้เพื่อน",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/66.webp"
+  },
+  {
+    "id": "life43",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ภาษาเปิดโลก",
+    "desc": "ลองรับแขกต่างชาติไหม · สมุดสะสมชั่วโมงภาษาครบสิบครั้ง โรงแรมขอคนช่วยรับคณะเดินทาง",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ลองต้อนรับแขก",
+        "cashDelta": 2200,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แปลเอกสาร",
+        "cashDelta": 1400,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ฝึกเพิ่มอีกวัน",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/58.webp"
+  },
+  {
+    "id": "life44",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "งานแรกในชีวิต",
+    "desc": "ขอดูงานที่เคยทำหน่อย · บริษัทเล็ก ๆ ชอบแฟ้มงานคุณ แต่เวลาเริ่มงานเช้ามาก",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับงานสำนักงาน",
+        "cashDelta": 900,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ต่อรองครึ่งวัน",
+        "cashDelta": 600,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ฝึกคอมพิวเตอร์ก่อน",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/55.webp"
+  },
+  {
+    "id": "life45",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "เจ้านายเห็นแวว",
+    "desc": "กะหน้าคุณดูแลได้ไหม · ผู้จัดการเห็นคุณแก้ปัญหาแทนทีม เสนอหน้าที่ใหม่ช่วงร้านขาดคน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับเลื่อนตำแหน่ง",
+        "cashDelta": 2500,
+        "riskDelta": 5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ฝึกทีมแทน",
+        "cashDelta": 900,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ทำตำแหน่งเดิม",
+        "cashDelta": 500,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/40.webp"
+  },
+  {
+    "id": "life46",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "เงินเดือนก้อนแรก",
+    "desc": "ยอดโอนเข้าแล้วนะ · ฝ่ายบัญชีชวนคุณแบ่งเงินก้อนแรกไว้สำหรับอนาคต",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ตั้งกองทุนเรียน",
+        "cashDelta": 1500,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ออมเงินดาวน์บ้าน",
+        "cashDelta": 3000,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แบ่งช่วยที่บ้าน",
+        "cashDelta": 1000,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/56.webp"
+  },
+  {
+    "id": "life47",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "แม่ค้าออนไลน์มือใหม่",
+    "desc": "เปิดร้านของตัวเองสิ · หลังเรียนการตลาด คุณได้พื้นที่ทดลองขายสินค้าในงานชุมชน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "เปิดร้านเล็ก",
+        "cashDelta": -1200,
+        "riskDelta": 3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขายแบบฝากร้าน",
+        "cashDelta": 400,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ฝึกทำบัญชี",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/39.webp"
+  },
+  {
+    "id": "life48",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ยอดขายทะลุเป้า",
+    "desc": "ยอดสั่งเกินของในคลัง · สินค้าขายดีจนของหมด แต่ลูกค้าหลายรายโอนเงินมาแล้ว",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "แจ้งคิวตามจริง",
+        "cashDelta": 3500,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "คืนเงินส่วนเกิน",
+        "cashDelta": 1000,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "อ้างว่าส่งแล้ว",
+        "cashDelta": 6000,
+        "riskDelta": 20,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/08.webp"
+  },
+  {
+    "id": "life49",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "คนที่เราเคยช่วย",
+    "desc": "จำผมได้ไหมครับ · คนที่คุณเคยช่วยไว้กลับมาพร้อมนามบัตรและคำชวนไปร่วมโครงการ",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับงานที่แนะนำ",
+        "cashDelta": 2100,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอคำแนะนำ",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ชวนช่วยชุมชน",
+        "cashDelta": 0,
+        "riskDelta": -9,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "life50",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ผู้ใหญ่ใจดี",
+    "desc": "อยากรู้ต้นทุนร้านไหม · ผู้ประกอบการให้คุณดูบัญชีจริงระหว่างปิดร้าน พร้อมเสนอพื้นที่ทดลองขาย",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "เรียนรู้ต้นทุน",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ลองขายวันหยุด",
+        "cashDelta": 1500,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ช่วยตรวจสต็อก",
+        "cashDelta": 900,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/47.webp"
+  },
+  {
+    "id": "life51",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "วันหนึ่งฉันอยากช่วยคน",
+    "desc": "พรุ่งนี้มีงานอาสา · เภสัชกรชวนไปจัดของบริจาคและแนะนำหลักสูตรสุขภาพ",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "สมัครเรียนต่อ",
+        "cashDelta": -500,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ช่วยงานอาสา",
+        "cashDelta": 0,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ช่วยระดมของ",
+        "cashDelta": 0,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/63.webp"
+  },
+  {
+    "id": "life52",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "บ้านหลังแรก",
+    "desc": "เงินออมถึงเกณฑ์แล้ว · มีบ้านเล็กใกล้ที่ทำงานให้เลือกกับห้องเช่าใจกลางเมือง",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ซื้อบ้านเล็ก",
+        "cashDelta": -30000,
+        "riskDelta": -15,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เช่าใกล้งาน",
+        "cashDelta": -2400,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เก็บเงินต่อ",
+        "cashDelta": 0,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/47.webp"
+  },
+  {
+    "id": "life53",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "รักแท้ไม่หวังผล",
+    "desc": "วางแผนปีหน้ากันไหม · คนรักที่อยู่ด้วยกันมานานชวนคุณเลือกอนาคตด้วยกัน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "วางแผนชีวิตคู่",
+        "cashDelta": 0,
+        "riskDelta": -12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอเวลาไปเรียน",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ช่วยกันทำกิจการ",
+        "cashDelta": -1000,
+        "riskDelta": 3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_03.png"
+  },
+  {
+    "id": "life54",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ตั๋วเครื่องบินแห่งความฝัน",
+    "desc": "ต่างประเทศตอบมาแล้ว · หลังสอบภาษา คุณได้ข้อเสนองานต่างประเทศพร้อมทางเลือกทำงานจากบ้าน",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับงานต่างประเทศ",
+        "cashDelta": 5500,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ทำงานทางไกล",
+        "cashDelta": 2800,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ฝึกภาษาต่อ",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/65.webp"
+  },
+  {
+    "id": "life55",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "จากคนธรรมดาสู่คนดัง",
+    "desc": "มีคนขอสัมภาษณ์คุณ · ผลงานที่ลงต่อเนื่องถูกแชร์ ทีมผลิตรายการให้เลือกหัวข้อแรก",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "เล่าประสบการณ์จริง",
+        "cashDelta": 3000,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ทำรายการให้ความรู้",
+        "cashDelta": 1500,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "รับรีวิวเท็จ",
+        "cashDelta": 7000,
+        "riskDelta": 20,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/35.webp"
+  },
+  {
+    "id": "life56",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "แบรนด์แรกของฉัน",
+    "desc": "จะใช้ชื่ออะไรดี · ร้านที่คุณสร้างมีกำไรพอออกสินค้าของตัวเอง แต่ต้องกันเงินไว้รับคืนสินค้า",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ทดลองล็อตเล็ก",
+        "cashDelta": -2500,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขายผ่านร้านเดิม",
+        "cashDelta": 2600,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "พักเพื่อวางแผน",
+        "cashDelta": 0,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/44.webp"
+  },
+  {
+    "id": "life57",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "รางวัลคนสู้ชีวิต",
+    "desc": "มีคนเสนอชื่อคุณ · กรรมการอ่านเรื่องที่คุณเคยช่วยคนอื่นในวันที่ตัวเองลำบาก",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับทุนพัฒนาตัวเอง",
+        "cashDelta": 4500,
+        "riskDelta": -10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แบ่งทุนให้ชุมชน",
+        "cashDelta": 1800,
+        "riskDelta": -12,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ไปเล่าเรื่องที่โรงเรียน",
+        "cashDelta": 900,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/68.webp"
+  },
+  {
+    "id": "life58",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ปริญญาใบแรก",
+    "desc": "คุณเรียนครบแล้ว · อาจารย์ส่งรายชื่อบริษัทที่รับบัณฑิตใหม่พร้อมคำเชิญเรียนต่อ",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "สมัครงานเฉพาะทาง",
+        "cashDelta": 3200,
+        "riskDelta": -4,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เป็นผู้ช่วยวิจัย",
+        "cashDelta": 2200,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เรียนต่ออีกหลักสูตร",
+        "cashDelta": 0,
+        "riskDelta": -7,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/66.webp"
+  },
+  {
+    "id": "life59",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "นักลงทุนมองเห็นอนาคต",
+    "desc": "ขอดูยอดขายจริง · นักลงทุนสนใจธุรกิจของคุณและขอข้อมูลต้นทุนอย่างละเอียด",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "เปิดตัวเลขจริง",
+        "cashDelta": 8000,
+        "riskDelta": -3,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "เติบโตด้วยตัวเอง",
+        "cashDelta": 2200,
+        "riskDelta": -8,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "แต่งยอดขาย",
+        "cashDelta": 14000,
+        "riskDelta": 28,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/47.webp"
+  },
+  {
+    "id": "life60",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "วันที่ไม่ต้องรอ DM อีกต่อไป",
+    "desc": "เริ่มบทใหม่วันนี้ไหม · รายได้มั่นคงพอให้เลือกเส้นทางชีวิต คุณจะจบเรื่องวันนี้หรืออยู่ต่อจนถึงวันที่ร้อย",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "จบเรื่องก่อนกำหนด",
+        "cashDelta": 0,
+        "riskDelta": -10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ทำงานต่อจนครบ 100 วัน",
+        "cashDelta": 3500,
+        "riskDelta": -6,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ตั้งทุนช่วยคนเริ่มต้น",
+        "cashDelta": -1000,
+        "riskDelta": -10,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/55.webp"
+  },
+  {
+    "id": "wife_hunt",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "🚨 เมียแขกบุกร้าน!",
+    "desc": "นั่นแฟนฉันไม่ใช่เหรอ?! · ภรรยาของแขกในร้านเดินตรงเข้ามาจ้องจะเอาเรื่อง ต้องใช้บอดี้การ์ด ผู้มีอิทธิพลระดับสูง หรือทนายช่วยเคลียร์!",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "ให้บอดี้การ์ด / ผู้มีอิทธิพลเคลียร์",
+        "cashDelta": 0,
+        "riskDelta": -5,
+        "stats": {
+          "endurance": -4,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จ้างทนายช่วยเจรจา",
+        "cashDelta": -8000,
+        "riskDelta": 6,
+        "stats": {
+          "endurance": -5,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "โดนประจานกลางร้าน",
+        "cashDelta": -3500,
+        "riskDelta": 22,
+        "stats": {
+          "endurance": -12,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -10
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_11.png"
+  },
+  {
+    "id": "bar_fight",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "🥊 ทะเลาะวิวาทในร้าน",
+    "desc": "โต๊ะข้างๆ ปาแก้วใส่กันแล้ว! · แขกในร้านเมาแล้วมีเรื่องชกต่อยกันวุ่นวาย ลูกหลงทำให้คุณเสียลุคและเหนื่อยล้า",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "รีบหลบเข้าหลังร้าน",
+        "cashDelta": 0,
+        "riskDelta": 8,
+        "stats": {
+          "endurance": -8,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -6
+        }
+      },
+      {
+        "label": "จ่ายค่าเสียหายเคลียร์โต๊ะ",
+        "cashDelta": -2500,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": -5,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -4
+        }
+      },
+      {
+        "label": "เข้าไปห้ามเอง",
+        "cashDelta": 0,
+        "riskDelta": 16,
+        "stats": {
+          "endurance": -14,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -12
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_grey_under_1.png"
+  },
+  {
+    "id": "gossip",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "🗣️ เพื่อนร่วมงานนินทา",
+    "desc": "ได้ยินเต็มสองหูเลยนะ... · เพื่อนร่วมงานในร้านจับกลุ่มซุบซิบนินทาเรื่องของคุณจนเสียสมาธิและเสียความมั่นใจ",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [
+      "grey_under"
+    ],
+    "choices": [
+      {
+        "label": "เชิดใส่และทำงานต่อ",
+        "cashDelta": 0,
+        "riskDelta": 4,
+        "stats": {
+          "endurance": -6,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -6
+        }
+      },
+      {
+        "label": "เลี้ยงน้ำสงบศึก",
+        "cashDelta": -1500,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": -4,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -3
+        }
+      },
+      {
+        "label": "เถียงกลับกลางวง",
+        "cashDelta": 0,
+        "riskDelta": 14,
+        "stats": {
+          "endurance": -12,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": -10
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_13.png"
+  },
+  {
+    "id": "pos_subsidy",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "รัฐอัดฉีดกำลังซื้อ / เงินอุดหนุนหน้าร้าน",
+    "desc": "มาตรการกระตุ้นเศรษฐกิจช่วยเพิ่มกำลังซื้อหน้าร้าน กิจการของคุณมียอดขายพุ่งสูงขึ้น",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับประโยชน์จากสถานการณ์",
+        "cashDelta": 4500,
+        "riskDelta": -3,
+        "stats": {
+          "charm": 1
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "pos_fasttrack",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "อนุมัติโครงการเร่งด่วน / ลดดอกเบี้ย",
+    "desc": "ต้นทุนการขยายกิจการและภาระเงินทุนลดลง เปิดทางให้ขยายฐานลูกค้าได้ไวขึ้น",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับประโยชน์จากสถานการณ์",
+        "cashDelta": 3200,
+        "riskDelta": -5,
+        "stats": {
+          "charm": 1
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_15.png"
+  },
+  {
+    "id": "pos_techboom",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "บูมเทคโนโลยี AI / Data Center / EV / พลังงานสะอาด",
+    "desc": "กระแสลงทุนเทคโนโลยีใหม่ช่วยเพิ่มประสิทธิภาพการดำเนินงานและมูลค่าของกิจการ",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับประโยชน์จากสถานการณ์",
+        "cashDelta": 5500,
+        "riskDelta": -2,
+        "stats": {
+          "charm": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "pos_localfever",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "กระแสสินค้าท้องถิ่นฟีเวอร์",
+    "desc": "ลูกค้าแห่สนับสนุนแบรนด์ท้องถิ่น ยกระดับชื่อเสียงแบรนด์และกำลังซื้อของลูกค้า",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับประโยชน์จากสถานการณ์",
+        "cashDelta": 3800,
+        "riskDelta": -4,
+        "stats": {
+          "charm": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/01.webp"
+  },
+  {
+    "id": "pos_regionaldeal",
+    "type": "special",
+    "polarity": "good",
+    "enabled": true,
+    "title": "ดีลร่วมทุนระดับภูมิภาค",
+    "desc": "ได้พันธมิตรช่วยลดต้นทุนวัตถุดิบและเปิดช่องทางจัดจำหน่ายใหม่",
+    "minDay": 3,
+    "minLevel": 1,
+    "synergyTracks": [
+      "corp",
+      "media_trend"
+    ],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "รับประโยชน์จากสถานการณ์",
+        "cashDelta": 6000,
+        "riskDelta": -3,
+        "stats": {
+          "charm": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_1.png"
+  },
+  {
+    "id": "gen_drought",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ภัยแล้งทำให้เส้นทางเดินเรือชะงัก",
+    "desc": "ระดับน้ำลดลงจนการขนส่งทางเรือล่าช้า สินค้าค้างสต็อกและต้นทุนขนส่งพุ่ง",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3500 ฿)",
+        "cashDelta": -3500,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1000 ฿)",
+        "cashDelta": -1000,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/03.webp"
+  },
+  {
+    "id": "gen_flood",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "น้ำท่วมปิดสนามบินและคลังสินค้า",
+    "desc": "น้ำท่วมฉับพลันทำให้จุดกระจายสินค้าใช้งานไม่ได้ ต้องย้ายคลังสำรองด่วน",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4200 ฿)",
+        "cashDelta": -4200,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1400 ฿)",
+        "cashDelta": -1400,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_navjam",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "สัญญาณนำทางเรือและเครื่องบินถูกรบกวน",
+    "desc": "ระบบนำร่องขัดข้องเป็นวงกว้าง ตารางส่งสินค้าเลื่อนทั้งหมด",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3200 ฿)",
+        "cashDelta": -3200,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-900 ฿)",
+        "cashDelta": -900,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/05.webp"
+  },
+  {
+    "id": "gen_supplier_bankrupt",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ซัพพลายเออร์ชิ้นส่วนหลักล้มละลาย",
+    "desc": "คู่ค้าหลักปิดตัวกะทันหัน ต้องเร่งหาผู้ผลิตสำรองมารองรับออเดอร์",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4800 ฿)",
+        "cashDelta": -4800,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1600 ฿)",
+        "cashDelta": -1600,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_port_repair",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "สะพานและท่าเรือปิดซ่อมฉุกเฉิน",
+    "desc": "เส้นทางขนถ่ายสินค้าหลักถูกปิดซ่อม ต้องอ้อมเส้นทางไกลขึ้น",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3000 ฿)",
+        "cashDelta": -3000,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-800 ฿)",
+        "cashDelta": -800,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/07.webp"
+  },
+  {
+    "id": "gen_ransomware",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "มัลแวร์เรียกค่าไถ่โจมตีระบบค้าปลีก",
+    "desc": "ระบบหน้าร้านและคลังข้อมูลถูกเข้ารหัส ต้องรีบกู้ระบบเพื่อไม่ให้ลูกค้าหนี",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4500 ฿)",
+        "cashDelta": -4500,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1200 ฿)",
+        "cashDelta": -1200,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_databreach",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ข้อมูลรั่วไหลจากผู้ให้บริการซอฟต์แวร์คู่ค้า",
+    "desc": "ข้อมูลลูกค้าบางส่วนหลุดจากระบบคู่ค้า ต้องเร่งอุดรอยรั่วและชี้แจง",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3800 ฿)",
+        "cashDelta": -3800,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1100 ฿)",
+        "cashDelta": -1100,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/09.webp"
+  },
+  {
+    "id": "gen_port_cyber",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ระบบขนส่งและท่าเรือถูกโจมตีทางไซเบอร์",
+    "desc": "ระบบจัดการตู้สินค้าหยุดทำงานชั่วคราว ทำให้ออเดอร์สะดุด",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4000 ฿)",
+        "cashDelta": -4000,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1200 ฿)",
+        "cashDelta": -1200,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_ai_fraud",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "โจรกรรมทางไซเบอร์ด้วย AI หลอกโอนเงิน",
+    "desc": "มิจฉาชีพปลอมเสียงผู้บริหารสั่งโอนเงินบัญชีร้าน ต้องรีบตรวจสอบและอายัด",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-5000 ฿)",
+        "cashDelta": -5000,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1500 ฿)",
+        "cashDelta": -1500,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/11.webp"
+  },
+  {
+    "id": "gen_worm",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "หนอนคอมพิวเตอร์แทรกซึมระบบซอฟต์แวร์",
+    "desc": "ระบบบัญชีและสต็อกรวนหนัก ต้องล้างเครื่องและวางระบบป้องกันใหม่",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3600 ฿)",
+        "cashDelta": -3600,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1000 ฿)",
+        "cashDelta": -1000,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_tariff",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "สงครามภาษีนำเข้า-ส่งออก",
+    "desc": "กำแพงภาษีใหม่ทำให้ต้นทุนสินค้านำเข้าพุ่งขึ้นทันที",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4200 ฿)",
+        "cashDelta": -4200,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1400 ฿)",
+        "cashDelta": -1400,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/13.webp"
+  },
+  {
+    "id": "gen_chip_export",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "มาตรการจำกัดการส่งออกแร่และชิป",
+    "desc": "อุปกรณ์อิเล็กทรอนิกส์และระบบอัตโนมัติขาดตลาด ราคาปรับตัวสูง",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4600 ฿)",
+        "cashDelta": -4600,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1500 ฿)",
+        "cashDelta": -1500,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_rate_hike",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ดอกเบี้ยสูงจุดชนวนวิกฤตหนี้",
+    "desc": "ต้นทุนเงินทุนและภาระหมุนเวียนตึงตัว ลูกค้าลดการใช้จ่าย",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3900 ฿)",
+        "cashDelta": -3900,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1200 ฿)",
+        "cashDelta": -1200,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/15.webp"
+  },
+  {
+    "id": "gen_tech_inflation",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "กระแสลงทุนเทคโนโลยีเร่งเงินเฟ้อระยะสั้น",
+    "desc": "ค่าเช่าพื้นที่ ค่าไฟ และค่าบริการระบบพุ่งสูงกว่าที่คาด",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3400 ฿)",
+        "cashDelta": -3400,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1100 ฿)",
+        "cashDelta": -1100,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_agri_price",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ราคาวัตถุดิบการเกษตรพุ่งสูง",
+    "desc": "วัตถุดิบตั้งต้นขาดแคลน ราคาตลาดผันผวนจนกำไรหด",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3100 ฿)",
+        "cashDelta": -3100,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-900 ฿)",
+        "cashDelta": -900,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/17.webp"
+  },
+  {
+    "id": "gen_strike",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "พนักงานนัดหยุดงานประท้วง",
+    "desc": "ทีมงานรวมตัวเรียกร้องค่าจ้างและสวัสดิการเพิ่ม ทำให้หน้าร้านเดินต่อไม่ได้",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4400 ฿)",
+        "cashDelta": -4400,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1500 ฿)",
+        "cashDelta": -1500,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_talent_short",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ภาวะขาดแคลนแรงงานทักษะสูง",
+    "desc": "หาคนทำงานเฉพาะทางไม่ได้ ต้องเพิ่มค่าตอบแทนและเร่งฝึกคนใหม่",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3700 ฿)",
+        "cashDelta": -3700,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1100 ฿)",
+        "cashDelta": -1100,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/19.webp"
+  },
+  {
+    "id": "gen_mine_storm",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "พายุกระทบเหมืองและโรงงานต้นน้ำ",
+    "desc": "แหล่งผลิตต้นน้ำเสียหายหนัก พานการผลิตต้องชะลอตัว",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4100 ฿)",
+        "cashDelta": -4100,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1300 ฿)",
+        "cashDelta": -1300,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "gen_esg",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "กฎเกณฑ์คาร์บอนและ ESG เข้มงวดขึ้น",
+    "desc": "ต้องปรับปรุงมาตรฐานสิ่งแวดล้อมและระบบบัญชีคาร์บอนเพิ่ม",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-3500 ฿)",
+        "cashDelta": -3500,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1000 ฿)",
+        "cashDelta": -1000,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/21.webp"
+  },
+  {
+    "id": "gen_geo_energy",
+    "type": "unexpected",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ความขัดแย้งในภูมิภาคปั่นป่วนพลังงานและขนส่ง",
+    "desc": "ราคาพลังงานและค่าขนส่งผันผวนหนัก กระทบกำไรรายวัน",
+    "minDay": 4,
+    "minLevel": 2,
+    "synergyTracks": [],
+    "counterTracks": [
+      "corp"
+    ],
+    "choices": [
+      {
+        "label": "แก้ปัญหาแบบเร่งด่วน (-4700 ฿)",
+        "cashDelta": -4700,
+        "riskDelta": -2,
+        "stats": {
+          "endurance": -2
+        }
+      },
+      {
+        "label": "ใช้ไหวพริบประหยัดงบ (-1600 ฿)",
+        "cashDelta": -1600,
+        "riskDelta": 1,
+        "stats": {
+          "intelligence": 2
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/f_corp_2.png"
+  },
+  {
+    "id": "child_ipad",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ลูกขอซื้อไอแพด",
+    "desc": "ลูก · แม่คะ เพื่อนที่ห้องมีไอแพดใช้เรียนกันหมดแล้ว ขอซื้อสักเครื่องได้ไหม? — ลูกอยากได้ไอแพดไว้ใช้เรียนและทำการบ้านกับเพื่อนๆ",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ซื้อเครื่องใหม่ให้ลูก",
+        "cashDelta": -15000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 2,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ซื้อมือสองสภาพดี",
+        "cashDelta": -6500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "อธิบายให้รอก่อน",
+        "cashDelta": 0,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_12.png"
+  },
+  {
+    "id": "child_tutor",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ลูกขอเรียนพิเศษ",
+    "desc": "ลูก · แม่ครับ ใกล้สอบแล้ว เพื่อนๆ ลงคอร์สติวกันหมด ขอค่าเรียนพิเศษหน่อยนะ — ใกล้ช่วงสอบสำคัญ ลูกอยากลงคอร์สติวเข้มเหมือนเพื่อนร่วมชั้น",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ลงคอร์สติวเต็มรูปแบบ",
+        "cashDelta": -8000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 1,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ซื้อหนังสือมาติวให้เอง",
+        "cashDelta": -1500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": -10,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ให้อ่านทบทวนเองที่บ้าน",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_02.png"
+  },
+  {
+    "id": "child_snack",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ลูกขอเงินซื้อค่าขนม",
+    "desc": "ลูก · แม่ขา ค่าขนมอาทิตย์นี้ไม่พอเลย ขอเพิ่มอีกหน่อยนะ — ลูกมาอ้อนขอค่าขนมและค่าเครื่องดื่มเพิ่มระหว่างไปโรงเรียน",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ให้ค่าขนมเพิ่มตามขอ",
+        "cashDelta": -1500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ให้พอดีมื้อกลางวัน",
+        "cashDelta": -500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "สอนให้รู้จักประหยัด",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_08.png"
+  },
+  {
+    "id": "child_clothes",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ลูกขอซื้อเสื้อผ้าใหม่",
+    "desc": "ลูก · ชุดเดิมคับหมดแล้วแม่ เพื่อนแซวว่าใส่แต่ชุดเก่า ขอซื้อชุดใหม่หน่อย — ลูกโตไวขึ้นจนเสื้อผ้าเดิมเริ่มคับ ต้องหาซื้อชุดใหม่ให้ใส่ไปข้างนอก",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "พาไปซื้อชุดใหม่ในห้าง",
+        "cashDelta": -4500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 1
+        }
+      },
+      {
+        "label": "ซื้อเสื้อผ้าคุ้มค่าตลาดนัด",
+        "cashDelta": -1500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ใส่ชุดเดิมไปก่อน",
+        "cashDelta": 0,
+        "riskDelta": 1,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_13.png"
+  },
+  {
+    "id": "child_date",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "ลูกเริ่มมีแฟนเลยขอเงินไปเดท",
+    "desc": "ลูก · แม่... ช่วงนี้หนูมีคนคุยแล้ว ขอเงินไปเดทดูหนังกินข้าวหน่อยนะ — ลูกเริ่มโตและมีคนคุยคนแรก เลยมาขอเงินไปดูหนังและทานข้าว",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ให้เงินไปเดทเต็มที่",
+        "cashDelta": -3000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 1,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ให้พอดีค่าตั๋วหนัง",
+        "cashDelta": -1200,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "สอนเรื่องความรักและให้งด",
+        "cashDelta": 0,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_06.png"
+  },
+  {
+    "id": "fam_dad_sick",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "พ่อป่วยต้องใช้ค่ารักษา",
+    "desc": "ที่บ้าน · พ่อไม่สบายหนักมาก ต้องรีบพาไปหาหมอที่โรงพยาบาลด่วน! — ทางบ้านโทรมาแจ้งว่าพ่ออาการทรุดลง ต้องรีบตรวจและจ่ายค่ายาด่วน",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "จ่ายค่ารักษาเต็มจำนวน",
+        "cashDelta": -12000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 2,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ช่วยจ่ายค่ารักษาบางส่วน",
+        "cashDelta": -4500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ส่งยาและเงินติดตัวเล็กน้อย",
+        "cashDelta": -1500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": -8,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_04.png"
+  },
+  {
+    "id": "fam_mom_sick",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "แม่ป่วยต้องดูแลต่อเนื่อง",
+    "desc": "ที่บ้าน · แม่เวียนหัวความดันขึ้น ต้องตรวจละเอียดและรับยาต่อเนื่อง — แม่มีอาการหน้ามืดและความดันสูง ทางบ้านขอให้ช่วยค่าตรวจและค่ายา",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "พาเข้าคลินิกและจ่ายเต็ม",
+        "cashDelta": -10000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 2,
+          "charm": 0
+        }
+      },
+      {
+        "label": "จ่ายค่ายาตามอาการ",
+        "cashDelta": -3500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ดูแลเบื้องต้นที่บ้าน",
+        "cashDelta": -1000,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": -8,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_07.png"
+  },
+  {
+    "id": "fam_sibling_study",
+    "type": "special",
+    "polarity": "bad",
+    "enabled": true,
+    "title": "น้องต้องใช้เงินเรียนหนังสือ",
+    "desc": "ที่บ้าน · น้องใกล้เปิดเทอมแล้ว ยังขาดค่าเทอมและค่าหนังสือเรียนเลย — ทางบ้านทักมาขอให้ช่วยค่าเทอมและอุปกรณ์การเรียนของน้อง",
+    "minDay": 2,
+    "minLevel": 1,
+    "synergyTracks": [],
+    "counterTracks": [],
+    "choices": [
+      {
+        "label": "ช่วยค่าเรียนเต็มจำนวน",
+        "cashDelta": -7500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 1,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ช่วยสมทบครึ่งหนึ่ง",
+        "cashDelta": -3500,
+        "riskDelta": 0,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      },
+      {
+        "label": "ขอเลื่อนไปเดือนหน้า",
+        "cashDelta": 0,
+        "riskDelta": 2,
+        "stats": {
+          "endurance": 0,
+          "intelligence": 0,
+          "luck": 0,
+          "charm": 0
+        }
+      }
+    ],
+    "bgImage": "",
+    "avatarImage": "assets/npcs/face_03.png"
+  }
+]

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+  /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="mobile-web-app-capable" content="yes" /><meta name="theme-color" content="#0e2036" /><title>กะลาแลนด์</title>
+  <!-- GitHub Pages: วางไฟล์และโฟลเดอร์เหล่านี้ที่ root
+index.html + style.css
+data/seed-data.json
+js/firebase-config.js, engine.js, dashboard.js, crisis.js, ui.js
+assets/gifs/characters/idle_office.gif, alert_office.gif, crisis_office.gif, idle_sexy.gif, hurt.gif
+assets/backgrounds/bg_day.png, bg_night.png, bg_jail.png (ฉากหลัง + แสง + ตัวละคร)
+assets/audio/sfx/tap.mp3, coin.mp3, alert.mp3, lottery.mp3, siren.mp3
+assets/audio/bgm/bgm_day.mp3, bgm_crisis.mp3
+-->
+  <link rel="stylesheet" href="style.css?v=33" />
+  <link rel="stylesheet" href="glam.css?v=39" />
+  <body>
+    <section id="welcome" class="loading">
+<h1 class="brand" aria-label="กะลาแลนด์"><b>กะลาแลนด์</b></h1>
+<div id="board"></div>
+<div class="skel-card" aria-hidden="true"><div class="skel-line lg"></div><div class="skel-line"></div><div class="skel-line sm"></div><div class="skel-btn"></div></div>
+<form id="login">
+<canvas hidden id="cover" width="480" height="480"></canvas>
+<input id="user" maxlength="22" placeholder="ชื่อผู้เล่น (เว้นว่างเพื่อเล่นแบบ Guest)" aria-label="ชื่อผู้เล่น" autocomplete="off">
+<input id="pass" hidden minlength="6" maxlength="128" type="password" placeholder="รหัสผ่าน" aria-label="รหัสผ่าน" autocomplete="off">
+<button type="submit" aria-label="เข้าเล่น">▶ เข้าเล่นเกม</button></form>
+<div class="hint" hidden></div>
+<button type="button" id="admin" data-admin-url="admin.html" title="แดชบอร์ดแอดมิน (คอมพิวเตอร์)" aria-label="แดชบอร์ดแอดมิน">⚙</button>
+    </section>
+    <main hidden>
+<button id="cloudState" hidden onclick="syncNow()"></button>
+      <div class="top">
+        <div><div class="dateTools">วันที่<button id="soundToggle" onclick="audioToggle()" aria-label="เสียง">🔊</button><button type="button" id="exitInGame" onclick="leaveGame()" title="ออกจากเกม" aria-label="ออกจากเกม">🚪</button><button id="demoMenu" hidden data-admin-url="admin.html#demo" aria-label="โหมดทดลองในแดชบอร์ด">☰</button></div> <b id="day"></b><small id="clock"></small></div>
+        <div>
+          💰 เงินสด <b id="cash"></b>
+          <div id="wealth"></div>
+          <div id="risk"></div>
+        </div>
+        <button id="fight" onclick="duels.open()">⚔ PvP</button>
+
+      </div>
+      <div id="stats"></div>
+      <div id="workBar"></div>
+      <section id="scene">
+        <div id="room"></div>
+        <div id="light"></div>
+
+        <div id="actor">
+          <canvas width="480" height="480" id="face"></canvas
+          ><img hidden id="gif" /><img
+            id="walking"
+            src="assets/gifs/characters/walk_office.gif"
+            alt=""
+          />
+        </div>
+        <div id="dmList"></div><div id="dmAnswer" hidden></div><div id="seatInfo" hidden></div>
+        <div id="receipt" role="status" hidden></div>
+        <button id="resume" hidden onclick="resumeEvent()">✦ เปิดอีเวนต์ต่อ</button><section id="eventPop" hidden aria-labelledby="tag">
+          <button id="later" onclick="laterEvent()">พักไว้ ×</button>
+          <div id="bubble"></div>
+          <div class="episode"><strong id="tag"></strong><div id="story"></div>
+          <div id="cards"></div></div>
+        </section>
+      </section>
+      <section id="pageView" hidden></section><nav id="dock"></nav>
+    </main>
+    <dialog id="modal"><div id="panel"></div></dialog>
+    <script src="js/portraits.js"></script>
+    <script src="js/firebase-config.js?v=2"></script><script src="js/cloud.js"></script>
+    <script src="js/crisis.js"></script>
+    <script src="js/event-director.js?v=1"></script>
+    <script src="js/engine.js?v=6"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/clients.js?v=11"></script><script src="js/business-events.js?v=3"></script><script src="js/life-events.js?v=3"></script><script src="js/business.js?v=6"></script>
+    <link rel="stylesheet" href="arena.css"><section id="ring" hidden></section><script src="js/duel.js"></script><script src="js/pvp.js"></script>
+    <script src="data/integrity.js"></script><script src="js/venues.js?v=4"></script><script src="js/avatar.js?v=12"></script><script src="js/relationships.js?v=12"></script><script src="js/consequences.js"></script><script src="js/life.js?v=3"></script><script src="js/custom.js?v=5"></script><script src="js/ui.js?v=26"></script>
+  <script src="js/glam.js?v=21"></script></body>
+</html>
