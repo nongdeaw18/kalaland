@@ -690,21 +690,64 @@ function menu(i) {
   paint($("profileArt"),7);
 }
 const loanGangs = [
-  { name: "🕶️ เสี่ยเงินด่วนดอกลอย", img: "assets/npcs/sugar_daddy_1.jpg" },
-  { name: "🚬 ป๋าซิการ์ขาใหญ่", img: "assets/npcs/sugar_daddy_2.jpg" },
-  { name: "💍 เสี่ยคลับวีไอพีเงินกู้", img: "assets/npcs/sugar_daddy_3.jpg" },
-  { name: "🏍️ แก๊งหมวกกันน็อกเก็บรายวัน", img: "assets/npcs/sugar_daddy_2.jpg" },
+  { name: "🏍️ แก๊งหมวกกันน็อก", img: "assets/npcs/loan_helmet.jpg" },
+  { name: "🛻 กระบะเก็บหนี้", img: "assets/npcs/loan_pickup.jpg" },
+  { name: "🕶️ มาเฟียประจำถิ่น", img: "assets/npcs/loan_mafia.jpg" },
+  { name: "💋 ทรงซ้อลายล้น", img: "assets/npcs/loan_songsor.jpg" },
 ];
-const LOAN_FALLBACK_IMGS = ["assets/npcs/sugar_daddy_1.jpg", "assets/npcs/sugar_daddy_2.jpg", "assets/npcs/sugar_daddy_3.jpg"];
+const LOAN_FALLBACK_IMGS = [
+  "assets/npcs/loan_helmet.jpg",
+  "assets/npcs/loan_pickup.jpg",
+  "assets/npcs/loan_mafia.jpg",
+  "assets/npcs/loan_songsor.jpg",
+];
+function resolveLoanGangImg(name, idx = 0) {
+  const s = String(name || "");
+  if (/ทรงซ้อลายล้น/.test(s)) return "assets/npcs/loan_songsor.jpg";
+  if (/หมวกกันน็อก/.test(s)) return "assets/npcs/loan_helmet.jpg";
+  if (/กระบะเก็บหนี้/.test(s)) return "assets/npcs/loan_pickup.jpg";
+  if (/มาเฟียประจำถิ่น/.test(s)) return "assets/npcs/loan_mafia.jpg";
+  return LOAN_FALLBACK_IMGS[idx % LOAN_FALLBACK_IMGS.length];
+}
+function getLoanGangLines(name, daysLeft, dueDay) {
+  const s = String(name || "");
+  if (/ทรงซ้อลายล้น/.test(s)) {
+    return {
+      offer: "เงินในกระเป๋าเริ่มไม่พอใช้แล้วใช่ไหมจ๊ะ? มาเอาเงินสดด่วนกับซ้อไปหมุนก่อนสิ",
+      collect: "อย่าคิดเบี้ยวซ้อนะจ๊ะ ซ้อจำหน้าแม่น! เหลือเวลาคืนอีก " + daysLeft + " วัน (ครบกำหนดวันที่ " + dueDay + ")",
+    };
+  }
+  if (/หมวกกันน็อก/.test(s)) {
+    return {
+      offer: "ช็อตอยู่เหรอตัว? บิดมอไซค์มาส่งเงินสดให้ถึงที่เลยนะ เอาไปหมุนก่อนสิ",
+      collect: "อย่าหายเงียบนะ เดี๋ยวพี่ขี่ไปเบิ้ลเครื่องรอหน้าห้อง! เหลือเวลาคืนอีก " + daysLeft + " วัน (ครบกำหนดวันที่ " + dueDay + ")",
+    };
+  }
+  if (/กระบะเก็บหนี้/.test(s)) {
+    return {
+      offer: "พี่สายกตัญญูแต่เรื่องเงินไม่เข้าใครออกใครนะน้อง! ขาดเงินก็มาเอาไปหมุนก่อน เดี๋ยวขับกระบะไปส่ง",
+      collect: "เอากระบะจอดรอหน้าซอยแล้วนะน้อง! อย่าให้พี่ต้องเบ่งกล้ามทวง เหลือเวลาคืนอีก " + daysLeft + " วัน (ครบกำหนดวันที่ " + dueDay + ")",
+    };
+  }
+  if (/มาเฟียประจำถิ่น/.test(s)) {
+    return {
+      offer: "เงินขาดมือเหรอ? ระดับเสี่ยอย่างฉันมีให้หมุนไม่อั้น เอาไปก่อนแล้วค่อยคุยเรื่องดอก",
+      collect: "เงินเสี่ยไม่ได้ให้ยืมฟรีๆ นะหนู อย่าคิดลองดีกับคนพื้นที่ เหลือเวลาคืนอีก " + daysLeft + " วัน (ครบกำหนดวันที่ " + dueDay + ")",
+    };
+  }
+  return {
+    offer: "เงินในกระเป๋าเริ่มไม่พอจ่ายค่าใช้จ่ายวันพรุ่งนี้แล้วใช่ไหม? เอาเงินสดด่วนไปหมุนก่อนสิ",
+    collect: "อย่าคิดเบี้ยวนะ เหลือเวลาคืนอีก " + daysLeft + " วัน (ครบกำหนดวันที่ " + dueDay + ")",
+  };
+}
 function activeLoanGangs(){
   const lc = typeof defaultLoanConfig === "function" ? defaultLoanConfig(cfg) : null;
   if (lc?.gangs?.length) {
     return lc.gangs.map((g, i) => {
       const nm = g.name || loanGangs[i % loanGangs.length].name;
-      const defImg = /ทรงซ้อลายล้น/.test(nm) ? "assets/npcs/loan_songsor.jpg" : LOAN_FALLBACK_IMGS[i % LOAN_FALLBACK_IMGS.length];
       return {
         name: nm,
-        img: g.img || defImg,
+        img: g.img || resolveLoanGangImg(nm, i),
       };
     });
   }
@@ -716,7 +759,7 @@ function currentLenderObj(){
   if (p.loan?.lender) {
     const found = list.find((g) => g.name === p.loan.lender);
     if (found) return found;
-    return { name: p.loan.lender, img: /ทรงซ้อลายล้น/.test(p.loan.lender) ? "assets/npcs/loan_songsor.jpg" : LOAN_FALLBACK_IMGS[1] };
+    return { name: p.loan.lender, img: resolveLoanGangImg(p.loan.lender, 1) };
   }
   if (!p.loanOfferName || !names.includes(p.loanOfferName)) {
     p.loanOfferName = typeof drawFromBag === "function" ? drawFromBag("lenders", names) : names[rand(names.length)];
@@ -738,17 +781,19 @@ function loanBubble(){
   box.dataset.kind = "loan";
   if (p.loan) {
     const daysLeft = Math.max(0, p.loan.dueDay - p.day);
+    const lines = getLoanGangLines(lender, daysLeft, p.loan.dueDay);
     html("dmAnswer",
       circleHtml +
-      '<div class="dm-title"><b>' + esc(lender) + ' · ทวงหนี้ ' + num(p.loan.debt) + ' K$</b><br>"อย่าคิดเบี้ยวนะ เหลือเวลาคืนอีก ' + daysLeft + ' วัน (ครบกำหนดวันที่ ' + p.loan.dueDay + ')"</div>' +
+      '<div class="dm-title"><b>' + esc(lender) + ' · ทวงหนี้ ' + num(p.loan.debt) + ' K$</b><br>"' + esc(lines.collect) + '"</div>' +
       '<small>ระหว่างเป็นหนี้: ทำงานหนักขึ้น 2 เท่า • คืนไม่ทันอาจโดนขายไต!</small>' +
       '<div>' + button("ยังไม่คืน", "focusedLoan=false;drawDM()") + button("💳 คืนหนี้ " + num(p.loan.debt) + " K$", "focusedLoan=false;repayLoan()", p.cash < p.loan.debt) + '</div>'
     );
     return;
   }
+  const offerLines = getLoanGangLines(lender, lc.days || 7, (p.day || 1) + (lc.days || 7));
   html("dmAnswer",
     circleHtml +
-    '<div class="dm-title"><b>' + esc(lender) + ' · กู้นอกระบบ +' + num(lc.amount) + ' K$</b><br>"เงินในกระเป๋าเริ่มไม่พอจ่ายค่าใช้จ่ายวันพรุ่งนี้แล้วใช่ไหม? เอาเงินสดด่วนไปหมุนก่อนสิ"</div>' +
+    '<div class="dm-title"><b>' + esc(lender) + ' · กู้นอกระบบ +' + num(lc.amount) + ' K$</b><br>"' + esc(offerLines.offer) + '"</div>' +
     '<small>เงินสดตอนนี้ ' + num(p.cash) + ' K$ · คืน ' + num(lc.repay) + ' K$ ภายใน ' + lc.days + ' วัน · ทำงานหนักขึ้น 2 เท่า</small>' +
     '<div>' + button("ไม่เอา", "focusedLoan=false;drawDM()") + button("💸 เอาเงิน +" + num(lc.amount) + " K$", "focusedLoan=false;takeLoan()") + '</div>'
   );

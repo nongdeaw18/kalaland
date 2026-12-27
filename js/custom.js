@@ -1213,9 +1213,9 @@ function defaultLoanConfig(c = cfg) {
     triggerCash: 5000,
     bg: "",
     gangs: [
-      { name: "🏍️ แก๊งหมวกกันน็อก", img: "" },
-      { name: "🛻 กระบะเก็บหนี้", img: "" },
-      { name: "🕶️ มาเฟียประจำถิ่น", img: "" },
+      { name: "🏍️ แก๊งหมวกกันน็อก", img: "assets/npcs/loan_helmet.jpg" },
+      { name: "🛻 กระบะเก็บหนี้", img: "assets/npcs/loan_pickup.jpg" },
+      { name: "🕶️ มาเฟียประจำถิ่น", img: "assets/npcs/loan_mafia.jpg" },
       { name: "💋 ทรงซ้อลายล้น", img: "assets/npcs/loan_songsor.jpg" },
     ],
   };
