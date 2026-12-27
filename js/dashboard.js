@@ -332,7 +332,7 @@ async function commit() {
   if ((cloudEnabled || rtdbSaveEnabled) && !synced) gameNotice("บันทึกในเครื่องแล้ว แต่ซิงก์ออนไลน์ไม่สำเร็จ\nกรุณาเปิดสิทธิ์ .read และ .write ให้โหนด /gameConfig ใน Firebase Realtime Database Rules");
 }
 const toolsTabs=['ตัวละคร','อาชีพ','ข้อความ DM','Connection','เพิ่มเสน่ห์','คอนเนคชั่น','สถานที่ทำงาน','เสื้อผ้าและเครื่องประดับ','รูปลักษณ์','ฟิตเนส','ศัลยกรรม','เสี่ยงทางธุรกิจ','มินิเกม','ไอเทมช่วยเหลือ','คลาสและฉากจบ','ภาพและเสียง/อารมณ์','Preview / Test Event','สนาม PvP','คู่สัมพันธ์และการสุ่ม','ผลรายวันและสุขภาพ','🧪 โหมดทดลองทุกอย่าง','🧭 สายอาชีพ & แพ้ทาง','🌙 กิจกรรมก่อนนอน','📖 คอร์สเรียน','💸 เงินกู้ & OnlyFans','🎁 โค้ดแจกรางวัล','🎨 ธีมหน้าล็อกอิน & BGM']
-const defaultsDM={income:100,plusPrice:500,plusIncome:30,connect:1,gym:5,clinic:1500,bonus:10,days:20,pvp:true}
+const defaultsDM={income:100,plusPrice:500,plusIncome:30,connect:1,gym:5,clinic:1500,bonus:10,days:10,pvp:true}
 function toolsPage(i,d,f,box){
  d.rules??={};d.names??=[...clientNames];d.places??=['ชายหาด','คาราโอเกะ','ร้านเหล้า','ร้านกินดื่ม','สปา','เลานจ์','โรงแรม VVIP']
  d.names=Array.from(d.jobs,(_,j)=>d.names[j]||clientNames[j]||'ลูกค้า')

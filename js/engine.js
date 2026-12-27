@@ -645,7 +645,9 @@ function advance(awake = false, locked = false) {
   clientDay(locked);
   if (typeof bizDay === "function") bizDay(locked);
   if (!locked && p.ev !== "jail") chooseEvent();
-  if (!locked && p.day % Math.max(1,rule("days")) === 0 && p.tier < 5) {
+  const daysPerTier = Math.max(1, rule("days"));
+  const expectedTier = Math.min(5, 1 + Math.floor(p.day / daysPerTier));
+  if (!locked && expectedTier > p.tier && p.tier < 5) {
     p.tier++;
     p.iq = clamp(p.iq + 5);
     p.luck = clamp(p.luck + 3);
