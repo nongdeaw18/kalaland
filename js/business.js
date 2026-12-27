@@ -619,9 +619,10 @@ function bizDetail(bizId) {
       mode: "roulette",
       name: "🎲 ให้โชคชะตานำพา",
       npc: "assets/pvp/npc_smear.jpg",
-      desc: "วัดดวงครึ่งราคา ลุ้นได้สิทธิ์ทันที",
-      costLbl: num(Math.round(price * 0.5)) + " KU¥",
-      disabled: !canDeal || p.cash < Math.round(price * 0.5),
+      desc: (p.luck || 0) >= 55 ? "สุ่มลุ้นลดราคา 15%–50% ตามค่า 🎲 ดวง" : ("🔒 ต้อง 🎲 ดวง ≥ 55 (ตอนนี้ " + (p.luck || 0) + ")"),
+      costLbl: (p.luck || 0) >= 55 ? "สุ่มลดราคา (ฟรี)" : "ล็อก (ดวงไม่ถึง)",
+      disabled: !canDeal || (p.luck || 0) < 55,
+      isFortune: true,
     },
     {
       mode: "spy",
@@ -806,27 +807,31 @@ function acquireBiz(bizId, method) {
     return bizDetail(biz.id);
   }
   if (method === "roulette") {
+    const luckVal = Number(p.luck || 0);
+    if (luckVal < 55) {
+      gameNotice("🔒 ต้องมีค่า 🎲 ดวงอย่างน้อย 55 จึงจะใช้โหมดให้โชคชะตานำพาได้ครับ (ตอนนี้ " + luckVal + ")");
+      return bizDetail(biz.id);
+    }
     if (b.rouletteDay !== p.day) spinBizRoulette();
     if (b.rouletteLeft <= 0) return;
     b.rouletteLeft--;
-    const rouletteOdds = Math.min(85, 45 + Math.floor((b.progress || 0) * 0.4));
-    if (rand(100) < rouletteOdds) {
-      const half = Math.round(price * 0.5);
-      if (p.cash < half) return;
-      p.cash -= half;
-      b.owned.push(biz.id);
-      p.note = "รูเล็ตเข้าเป้า! ซื้อ " + biz.name + " ในราคา " + num(half) + " KU¥";
-      sound("coin");
-      if (typeof maybeTriggerBizEvent === "function" && maybeTriggerBizEvent("buy", biz)) {
-        render();
-        return;
-      }
+    const hitChance = Math.min(85, 35 + Math.round((luckVal - 50) * 1.1));
+    const roll = rand(100);
+    if (roll < hitChance) {
+      const disc = roll < hitChance * 0.2 ? 50 : (roll < hitChance * 0.55 ? 30 : 15);
+      b.discounts[biz.id] = Math.min(60, Math.max(Number(b.discounts[biz.id] || 0), disc));
+      p.note = "🎲 โชคชะตาเข้าข้าง! ได้ส่วนลดราคา " + biz.name + " −" + b.discounts[biz.id] + "%";
+      sound("lottery");
+      save();
       render();
-      return bizMap();
+      gameNotice("🎲 โชคชะตาเข้าข้าง! กิจการ " + biz.name + " ลดราคาให้ทันที −" + b.discounts[biz.id] + "%!");
+      return bizDetail(biz.id);
     }
-    p.cash = Math.max(0, p.cash - 2000);
-    p.note = "พลาดดีลรูเล็ต " + biz.name + " เสียมัดจำ 2,000 KU¥";
+    p.note = "🎲 ดวงรอบนี้ยังไม่เข้าข้าง " + biz.name + " ไม่ได้รับส่วนลด";
+    sound("tap");
+    save();
     render();
+    gameNotice("🎲 ดวงรอบนี้ยังไม่เข้าข้าง ยังไม่ได้รับส่วนลดราคาสำหรับ " + biz.name);
     return bizDetail(biz.id);
   }
 

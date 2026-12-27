@@ -338,41 +338,54 @@ const duels = (() => {
       st.rivals = [
         {
           id: "rv_gov", name: "ปลัดใหญ่สายเข้ม", title: "นักกฎหมายเขี้ยวลาก", track: "gov_state",
-          avatar: "assets/npcs/05.webp", level: 12, day: 18, cash: 42000, wealth: 38, risk: 14, connPower: 48,
+          avatar: "assets/npcs/05.webp", baseLevel: 12, level: 12, day: 18, cash: 42000, wealth: 38, risk: 14, baseConn: 48, connPower: 48,
           defBuffs: ["corrupt_official"],
           businesses: [pickBiz(0, 2), pickBiz(3, 1)],
         },
         {
           id: "rv_corp", name: "คุณนายกระเป๋าหนัก", title: "นายทุนซื้อทุกโต๊ะ", track: "corp",
-          avatar: "assets/npcs/f_corp_5.png", level: 28, day: 34, cash: 95000, wealth: 62, risk: 22, connPower: 74,
+          avatar: "assets/npcs/f_corp_5.png", baseLevel: 28, level: 28, day: 34, cash: 95000, wealth: 62, risk: 22, baseConn: 74, connPower: 74,
           defBuffs: ["dark_lawyer"],
           businesses: [pickBiz(1, 3), pickBiz(4, 2)],
         },
         {
           id: "rv_craft", name: "เสี่ยตงรับเหมา", title: "ขุนศึกตรอกมืด", track: "craft_contractor",
-          avatar: "assets/npcs/18.webp", level: 16, day: 22, cash: 55000, wealth: 44, risk: 28, connPower: 55,
+          avatar: "assets/npcs/18.webp", baseLevel: 16, level: 16, day: 22, cash: 55000, wealth: 44, risk: 28, baseConn: 55, connPower: 55,
           defBuffs: ["underworld_gang"],
           businesses: [pickBiz(2, 2), pickBiz(5, 1)],
         },
         {
           id: "rv_faith", name: "อาจารย์เจ้าสำนัก", title: "เจ้าพ่อคลังคลิป", track: "faith",
-          avatar: "assets/npcs/f_faith_5.png", level: 22, day: 29, cash: 68000, wealth: 50, risk: 19, connPower: 64,
+          avatar: "assets/npcs/f_faith_5.png", baseLevel: 22, level: 22, day: 29, cash: 68000, wealth: 50, risk: 19, baseConn: 64, connPower: 64,
           defBuffs: ["cult_leader"],
           businesses: [pickBiz(6, 2), pickBiz(7, 2)],
         },
         {
           id: "rv_media", name: "บอสค่ายสื่อไวรัล", title: "จอมปั่นกระแส", track: "media_trend",
-          avatar: "assets/npcs/f_media_trend_5.png", level: 35, day: 41, cash: 118000, wealth: 68, risk: 36, connPower: 82,
+          avatar: "assets/npcs/f_media_trend_5.png", baseLevel: 42, level: 42, day: 41, cash: 135000, wealth: 74, risk: 36, baseConn: 90, connPower: 90,
           defBuffs: ["media_fixer", "dark_lawyer"],
-          businesses: [pickBiz(8, 3), pickBiz(1, 2)],
+          businesses: [pickBiz(8, 3), pickBiz(1, 3)],
         },
         {
-          id: "rv_grey", name: "เจ้าสัวกะลา", title: "มาเฟียโลกมืด", track: "grey_under",
-          avatar: "assets/npcs/14.webp", level: 105, day: 88, cash: 260000, wealth: 92, risk: 48, connPower: 120,
+          id: "rv_grey", name: "👑 เจ้าสัวกะลา", title: "มาเฟียโลกมืด (บอสสูงสุด)", track: "grey_under", isBoss: true,
+          avatar: "assets/npcs/14.webp", baseLevel: 110, level: 110, day: 88, cash: 360000, wealth: 96, risk: 48, baseConn: 150, connPower: 150,
           defBuffs: ["underworld_gang", "grey_officer"],
-          businesses: [pickBiz(9, 5), pickBiz(4, 4)],
+          businesses: [pickBiz(9, 5), pickBiz(4, 5)],
         },
       ];
+    }
+    // Scale bots progressively stronger as the player's day and PvP level grow
+    const growth = Math.floor(Math.max(0, (p?.day || 1) - 1) / 4) + Math.floor(Math.max(0, (st.level || 1) - 1) * 1.4);
+    for (const rv of st.rivals) {
+      const bLv = rv.baseLevel || rv.level || 12;
+      const bConn = rv.baseConn || rv.connPower || 48;
+      rv.baseLevel = bLv;
+      rv.baseConn = bConn;
+      const isApex = rv.id === "rv_grey" || rv.isBoss;
+      rv.level = Math.min(isApex ? 180 : 120, bLv + Math.round(growth * (isApex ? 1.5 : 1.0)));
+      rv.connPower = bConn + Math.round(growth * (isApex ? 3.2 : 2.2));
+      rv.wealth = Math.min(100, Math.max(rv.wealth || 40, Math.round((isApex ? 94 : 40) + growth * 0.9)));
+      if (isApex && !String(rv.name || "").includes("👑")) rv.name = "👑 เจ้าสัวกะลา";
     }
     return st.rivals;
   }
@@ -487,6 +500,16 @@ const duels = (() => {
   }
 
   let _curRivalId = "", _curBizId = "", _hiredBuffs = [], _selectedActionId = "", _battleTimer = null, _onlineRivals = [];
+  let _mapFilter = "all", _mapPage = 0, _mapSearch = "", _pvpDiscounts = {};
+
+  const SLOT_COORDS = [
+    { x: 24, y: 16 },
+    { x: 76, y: 16 },
+    { x: 22, y: 62 },
+    { x: 78, y: 62 },
+    { x: 24, y: 85 },
+    { x: 76, y: 85 },
+  ];
 
   async function fetchOnlineRivals() {
     if (typeof rtdbSaveEnabled === "undefined" || !rtdbSaveEnabled || typeof rtdbBase !== "function") return [];
@@ -530,6 +553,7 @@ const duels = (() => {
           risk: Number(d.risk || 15),
           connPower: 24 + (Array.isArray(d.lovers) ? d.lovers.length * 10 : 0),
           defBuffs: Array.isArray(d.pvp?.defBuffs) ? d.pvp.defBuffs : [],
+          shieldUntil: Number(d.pvpShieldUntil || 0),
           businesses: bizObjs,
         });
         idx++;
@@ -556,7 +580,8 @@ const duels = (() => {
       if (won) {
         defData.biz.owned = defData.biz.owned.filter((bid) => bid !== targetBiz.id);
         defData.cash = Math.max(0, Number(defData.cash || 0) - cashDelta);
-        defData.pvpAttackNotice = "⚔️ คุณถูก " + p.name + " บุกยึดกิจการ " + targetBiz.name + " และเสียเงิน −" + num(cashDelta) + " KU¥!";
+        defData.pvpShieldUntil = Date.now() + 20 * 60 * 1000;
+        defData.pvpAttackNotice = "⚔️ คุณถูก " + p.name + " บุกยึดกิจการ " + targetBiz.name + " และเสียเงิน −" + num(cashDelta) + " KU¥! (ได้รับเกราะกันรุม 20 นาที)";
       } else {
         const gain = Math.round(cashDelta * 0.6);
         defData.cash = Number(defData.cash || 0) + gain;
@@ -594,47 +619,99 @@ const duels = (() => {
     render();
   }
 
+  function setMapFilter(f) {
+    _mapFilter = f || "all";
+    _mapPage = 0;
+    renderMap();
+  }
+  function setMapPage(delta) {
+    _mapPage = Math.max(0, _mapPage + delta);
+    renderMap();
+  }
+  function setMapSearch(q) {
+    _mapSearch = String(q || "").trim();
+    _mapPage = 0;
+    renderMap();
+  }
+  function shuffleMap() {
+    if (_onlineRivals.length > 1) {
+      for (let i = _onlineRivals.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [_onlineRivals[i], _onlineRivals[j]] = [_onlineRivals[j], _onlineRivals[i]];
+      }
+    }
+    _mapPage = 0;
+    renderMap();
+  }
+
   function renderMap() {
     const st = pvpState();
-    const rivals = ensureRivals();
-    const myTrack = playerDominantTrack();
-    const myRoom = DISTRICT_ROOMS[myTrack] || DISTRICT_ROOMS.corp;
+    const bots = ensureRivals();
     const myBizCount = typeof bizState === "function" ? (bizState().owned || []).length : 0;
+    const nowMs = Date.now();
 
-    const rivalPins = rivals.map((rv) => {
-      const rm = DISTRICT_ROOMS[rv.track] || DISTRICT_ROOMS.corp;
-      const trIco = typeof trackIconHtml === "function" ? trackIconHtml(rv.track, 20) : "🏢";
+    const q = _mapSearch.toLowerCase();
+    const onlineWithBiz = _onlineRivals.filter((r) => (r.businesses || []).length > 0);
+    const onlinePool = q
+      ? _onlineRivals.filter((r) => (r.name || "").toLowerCase().includes(q))
+      : (onlineWithBiz.length ? onlineWithBiz : _onlineRivals);
+    const botPool = q
+      ? bots.filter((r) => (r.name || "").toLowerCase().includes(q))
+      : bots;
+
+    let fullPool = [];
+    if (_mapFilter === "online") fullPool = onlinePool;
+    else if (_mapFilter === "bot") fullPool = botPool;
+    else fullPool = [...onlinePool, ...botPool];
+
+    const totalPages = Math.max(1, Math.ceil(fullPool.length / 6));
+    if (_mapPage >= totalPages) _mapPage = totalPages - 1;
+    const pageItems = fullPool.slice(_mapPage * 6, _mapPage * 6 + 6);
+
+    const rivalPins = pageItems.map((rv, idx) => {
+      const slot = SLOT_COORDS[idx % SLOT_COORDS.length];
+      const trIco = typeof trackIconHtml === "function" ? trackIconHtml(rv.track, 18) : "🏢";
       const bizCnt = (rv.businesses || []).length;
+      const shieldMin = rv.shieldUntil && rv.shieldUntil > nowMs ? Math.ceil((rv.shieldUntil - nowMs) / 60000) : 0;
+      const isOnline = !!rv.isOnlinePlayer;
+      const badgeHtml = shieldMin > 0
+        ? `<span class="pvpPinShield" title="เกราะกันรุม ${shieldMin} นาที">🛡️${shieldMin}น.</span>`
+        : (isOnline
+          ? '<span class="pvpPinShield onlineBadge" title="ผู้เล่นออนไลน์">🌐</span>'
+          : (rv.defBuffs?.length ? '<span class="pvpPinShield" title="มีแนวป้องกัน">🛡️</span>' : ''));
       return `
-        <button type="button" class="pvpPin" style="left:${rm.x}%;top:${rm.y}%" onclick="duels.openRival('${esc(rv.id)}')">
-          <div class="pvpPinAv"><img src="${esc(rv.avatar)}" alt="">${rv.defBuffs?.length ? '<span class="pvpPinShield" title="มีแนวป้องกัน">🛡️</span>' : ''}</div>
-          <div class="pvpPinTag"><b>${esc(rv.name)}</b><small>${trIco} Lv.${rv.level} · วันที่ ${rv.day} · 🏢 ${bizCnt}</small></div>
+        <button type="button" class="pvpPin ${shieldMin > 0 ? "isShielded" : ""}" style="left:${slot.x}%;top:${slot.y}%" onclick="duels.openRival('${esc(rv.id)}')">
+          <div class="pvpPinAv ${isOnline ? "onlineAv" : ""}"><img src="${esc(rv.avatar)}" alt="">${badgeHtml}</div>
+          <div class="pvpPinTag ${isOnline ? "onlineTag" : ""}"><b>${isOnline ? "🌐 " : ""}${esc(rv.name)}</b><small>${trIco} Lv.${rv.level} · 🏢 ${bizCnt}</small></div>
         </button>`;
     }).join("");
 
-    // Place our own city pin cleanly in its own row away from outer rival pins
     const myX = 50;
     const myY = 39;
-
     const myAv = (typeof getPlayerAvatarUrl === "function" ? getPlayerAvatarUrl() : "") || "assets/pvp/my_home.jpg";
-
-    const onlineBar = _onlineRivals.length
-      ? `<div style="display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:rgba(12,24,48,.94);border-bottom:1px solid rgba(56,189,248,.35);">
-          <span style="font-size:11px;font-weight:800;color:#38bdf8;white-space:nowrap;align-self:center;">🌐 ออนไลน์ (${_onlineRivals.length}):</span>
-          ${_onlineRivals.map((rv) => `<button type="button" onclick="duels.openRival('${esc(rv.id)}')" style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#1e293b;border:1px solid #38bdf8;color:#f8fafc;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;"><img src="${esc(rv.avatar)}" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">${esc(rv.name)} (🏢${(rv.businesses||[]).length})</button>`).join("")}
-        </div>`
-      : "";
 
     el.innerHTML = `
       <div class="pvpWrap">
         <div class="pvpTopBar">
           <div>
-            <strong>🗺️ แผนที่ยึดกิจการกะลาแลนด์</strong>
+            <strong>🗺️ แผนที่โลกกะลาแลนด์</strong>
             <small>👤 ${esc(p.name)} · 🏅 ${esc(st.title)} (Lv.${st.level})</small>
           </div>
           <button type="button" class="pvpCloseBtn" onclick="duels.close()">× ออก</button>
         </div>
-        ${onlineBar}
+        <div class="pvpMapControls">
+          <div class="pvpFilterRow">
+            <button type="button" class="pvpFilterBtn ${_mapFilter === "all" ? "active" : ""}" onclick="duels.setMapFilter('all')">ทั้งหมด</button>
+            <button type="button" class="pvpFilterBtn ${_mapFilter === "online" ? "active" : ""}" onclick="duels.setMapFilter('online')">🌐 ผู้เล่น (${_onlineRivals.length})</button>
+            <button type="button" class="pvpFilterBtn ${_mapFilter === "bot" ? "active" : ""}" onclick="duels.setMapFilter('bot')">🤖 บอท</button>
+            <button type="button" class="pvpFilterBtn" onclick="duels.shuffleMap()" title="สุ่มชุดคู่แข่งใหม่">🔄 สุ่ม</button>
+          </div>
+          <div class="pvpSearchRow">
+            <input type="text" id="pvpSearchInp" value="${esc(_mapSearch)}" placeholder="🔍 ค้นหาชื่อเพื่อนเพื่อบุกยึด..." onkeydown="if(event.key==='Enter')duels.setMapSearch(this.value)">
+            <button type="button" class="pvpFilterBtn" onclick="duels.setMapSearch(document.getElementById('pvpSearchInp').value)">ค้นหา</button>
+            ${totalPages > 1 ? `<button type="button" class="pvpFilterBtn" onclick="duels.setMapPage(-1)" ${_mapPage <= 0 ? "disabled" : ""}>◀</button><span class="pvpPageLbl">${_mapPage + 1}/${totalPages}</span><button type="button" class="pvpFilterBtn" onclick="duels.setMapPage(1)" ${_mapPage >= totalPages - 1 ? "disabled" : ""}>▶</button>` : ""}
+          </div>
+        </div>
         <div class="pvpMapStage" style="background-image:url('assets/pvp/pvp_map.jpg')">
           <button type="button" class="pvpPin myCityPin" style="left:${myX}%;top:${myY}%" onclick="duels.openMyCity()">
             <div class="pvpPinAv myAv"><img src="${esc(myAv)}" alt=""><span class="pvpPinShield">${st.defBuffs.length}/2</span></div>
@@ -719,6 +796,10 @@ const duels = (() => {
   function openRival(rivalId) {
     const rv = findRivalById(rivalId);
     if (!rv) return;
+    if (rv.shieldUntil && rv.shieldUntil > Date.now()) {
+      const mins = Math.ceil((rv.shieldUntil - Date.now()) / 60000);
+      return gameNotice("🛡️ " + rv.name + " กำลังติดเกราะกันรุม (เพิ่งถูกบุกยึด) เหลืออีก " + mins + " นาที");
+    }
     _curRivalId = rv.id;
     _hiredBuffs = [];
     _selectedActionId = "";
@@ -792,8 +873,46 @@ const duels = (() => {
         </button>`;
     }).join("") : "";
 
+    const discKey = rv.id + ":" + (targetBiz?.id || "");
+    const discPct = Number(_pvpDiscounts[discKey] || 0);
+    const directPrice = targetBiz ? Math.round(targetBiz.value * (1 - discPct / 100)) : 0;
+    const luckVal = Number(p.luck || 0);
+    const luckOk = luckVal >= 55;
+    const fortuneUsed = _pvpDiscounts[discKey] !== undefined;
+
+    const dealRowHtml = targetBiz ? `
+      <button type="button" class="pvpFloatBubble buffBubble" onclick="duels.previewAction('_direct')" ${p.cash < directPrice ? "disabled" : ""}>
+        <img src="assets/items/helper_accountant.png" alt="">
+        <span><b>💰 ซื้อตรง</b><small>ซื้อโอนสิทธิ์ทันที 100% ไม่เพิ่ม ⚠️${discPct ? " (ลด " + discPct + "%)" : ""}</small><em>${num(directPrice)} KU¥</em></span>
+      </button>
+      <button type="button" class="pvpFloatBubble actionBubble" onclick="duels.rollRivalFortune()" ${!luckOk || fortuneUsed ? "disabled" : ""}>
+        <img src="assets/pvp/npc_smear.jpg" alt="">
+        <span><b>🎲 ให้โชคชะตานำพา</b><small>${!luckOk ? "🔒 ต้อง 🎲 ดวง ≥ 55 (ตอนนี้ " + luckVal + ")" : (fortuneUsed ? (discPct ? "✅ ได้ส่วนลด " + discPct + "% แล้ว" : "สุ่มรอบนี้แล้ว (ไม่ได้ส่วนลด)") : "สุ่มลุ้นลดราคาซื้อตรง 15%–50%")}</small><em>${!luckOk ? "ดวงไม่ถึง" : (fortuneUsed ? "ใช้แล้ว" : "สุ่มลดราคา")}</em></span>
+      </button>` : "";
+
     let confirmCardHtml = "";
-    if (targetBiz && _selectedActionId) {
+    if (targetBiz && _selectedActionId === "_direct") {
+      const canAfford = p.cash >= directPrice;
+      confirmCardHtml = `
+        <div class="pvpConfirmModal">
+          <div class="pvpConfirmHead">
+            <img src="assets/items/helper_accountant.png" alt="">
+            <div>
+              <strong>💰 ซื้อตรงกิจการ (${esc(targetBiz.name)})</strong>
+              <p>"จ่ายสดโอนสิทธิ์ทันที ไม่ต้องปะทะ ไม่เพิ่มความเสี่ยง ⚠️"</p>
+            </div>
+          </div>
+          <div class="pvpConfirmStats">
+            <span>🎯 เป้าหมาย: <b>${esc(targetBiz.name)} Lv.${targetBiz.level}</b></span>
+            <span>💰 ราคาซื้อตรง${discPct ? " (ลด " + discPct + "% จากโชคชะตา!)" : ""}: <b>${num(directPrice)} KU¥</b></span>
+            <span style="color:#4ade80;">✅ โอกาสสำเร็จ: <b>100%</b> · ไม่เพิ่ม ⚠️</span>
+          </div>
+          <div class="pvpConfirmBtns eqBtns">
+            <button type="button" onclick="duels.previewAction('')">✕ ไม่ซื้อ</button>
+            <button type="button" class="gold" onclick="duels.buyRivalDirect()" ${canAfford ? "" : "disabled"}>💰 ซื้อตรงเลย!</button>
+          </div>
+        </div>`;
+    } else if (targetBiz && _selectedActionId) {
       const ac = PVP_ACTIONS.find((x) => x.id === _selectedActionId);
       if (ac) {
         const ev = evaluateChance(rv, targetBiz, ac, _hiredBuffs);
@@ -843,6 +962,8 @@ const duels = (() => {
             </div>
           </div>
           ${targetBiz ? `
+            <div class="pvpSectionLbl">💰 ซื้อตรง & โชคชะตานำพา</div>
+            <div class="pvpBubbleGrid">${dealRowHtml}</div>
             <div class="pvpSectionLbl">🟡 ตัวช่วยเสริมศึกก่อนบุก (เลือกได้สูงสุด 2 ตัว · เลือกแล้ว ${_hiredBuffs.length}/2)</div>
             <div class="pvpBubbleGrid buffsRow">${buffRowHtml}</div>
             <div class="pvpSectionLbl">🔵 แตะเลือกแผนปฏิบัติการ (7 แผน) เพื่อประเมินโอกาสและเปิดศึก</div>
@@ -851,6 +972,76 @@ const duels = (() => {
         </div>
         ${confirmCardHtml}
       </div>`;
+  }
+
+  function rollRivalFortune() {
+    const rv = findRivalById(_curRivalId);
+    const targetBiz = (rv?.businesses || []).find((b) => b.id === _curBizId);
+    if (!rv || !targetBiz) return;
+    const luckVal = Number(p.luck || 0);
+    if (luckVal < 55) return gameNotice("🔒 ต้องมีค่า 🎲 ดวงอย่างน้อย 55 จึงจะใช้โหมดให้โชคชะตานำพาได้ครับ (ตอนนี้ " + luckVal + ")");
+    const discKey = rv.id + ":" + targetBiz.id;
+    if (_pvpDiscounts[discKey] !== undefined) return;
+    const roll = Math.random() * 100;
+    const hitChance = Math.min(85, 35 + Math.round((luckVal - 50) * 1.1));
+    let disc = 0;
+    if (roll < hitChance) {
+      disc = roll < hitChance * 0.2 ? 50 : (roll < hitChance * 0.55 ? 30 : 15);
+    }
+    _pvpDiscounts[discKey] = disc;
+    sound(disc > 0 ? "lottery" : "tap");
+    gameNotice(disc > 0
+      ? "🎲 โชคชะตาเข้าข้าง! ได้ส่วนลดซื้อตรง " + targetBiz.name + " ทันที −" + disc + "%!"
+      : "🎲 ดวงรอบนี้ยังไม่เข้าข้าง ไม่ได้รับส่วนลดราคาสำหรับกิจการนี้");
+    renderRivalRoom();
+  }
+
+  async function buyRivalDirect() {
+    const rv = findRivalById(_curRivalId);
+    const targetBiz = (rv?.businesses || []).find((b) => b.id === _curBizId);
+    if (!rv || !targetBiz) return;
+    const discKey = rv.id + ":" + targetBiz.id;
+    const discPct = Number(_pvpDiscounts[discKey] || 0);
+    const price = Math.round(targetBiz.value * (1 - discPct / 100));
+    if (p.cash < price) return gameNotice("เงินสด KU¥ ไม่พอสำหรับซื้อตรง (" + num(price) + " KU¥)");
+    p.cash -= price;
+    rv.businesses = (rv.businesses || []).filter((b) => b.id !== targetBiz.id);
+    if (typeof bizState === "function") {
+      const bs = bizState();
+      bs.owned ??= [];
+      bs.levels ??= {};
+      if (!bs.owned.includes(targetBiz.id)) {
+        bs.owned.push(targetBiz.id);
+        bs.levels[targetBiz.id] = Math.max(1, Math.min(5, targetBiz.level || 1));
+      } else {
+        bs.levels[targetBiz.id] = Math.min(5, (bs.levels[targetBiz.id] || 1) + 1);
+      }
+    }
+    if (rv.isOnlinePlayer && rv.rtdbKey && typeof rtdbBase === "function") {
+      try {
+        const url = rtdbBase() + "/players/" + rv.rtdbKey + ".json";
+        const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(7000) });
+        if (res.ok) {
+          const rec = await res.json();
+          const defData = rec && (typeof rec.data === "string" ? JSON.parse(rec.data) : rec.data);
+          if (defData && typeof defData === "object") {
+            defData.biz ??= { owned: [], levels: {} };
+            defData.biz.owned = (defData.biz.owned || []).filter((bid) => bid !== targetBiz.id);
+            defData.cash = Number(defData.cash || 0) + price;
+            defData.pvpAttackNotice = "💰 " + p.name + " ขอซื้อตรงกิจการ " + targetBiz.name + " ของคุณไปแล้ว! คุณได้รับเงินโอน +" + num(price) + " KU¥";
+            await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...rec, updatedAt: Date.now(), pvpDirty: true, data: JSON.stringify(defData) }) });
+          }
+        }
+      } catch {}
+    }
+    p.note = "💰 ซื้อตรงกิจการ " + targetBiz.name + " จาก " + rv.name + " (−" + num(price) + " KU¥)";
+    sound("coin");
+    save();
+    if (typeof syncNow === "function") syncNow();
+    _selectedActionId = "";
+    _curBizId = rv.businesses?.[0]?.id || "";
+    gameNotice("💰 ซื้อตรง " + targetBiz.name + " สำเร็จแล้ว! (−" + num(price) + " KU¥)");
+    renderRivalRoom();
   }
 
   function launchTakeover(actionId) {
@@ -1036,9 +1227,9 @@ const duels = (() => {
         <div class="pvpResultSummary">
           ${summaryLines.map((l) => `<div>${esc(l)}</div>`).join("")}
         </div>
-        <div class="pvpConfirmBtns" style="margin-top:8px;">
-          <button type="button" class="gold" onclick="duels.renderMap()">🗺️ กลับแผนที่ PvP</button>
-          <button type="button" onclick="duels.close()">กลับหน้าหลัก</button>
+        <div class="pvpConfirmBtns eqBtns" style="margin-top:8px;">
+          <button type="button" class="gold" onclick="duels.renderMap()">🗺️ กลับแผนที่</button>
+          <button type="button" onclick="duels.close()">🏠 กลับหน้าหลัก</button>
         </div>
       </div>`;
 
@@ -1058,6 +1249,12 @@ const duels = (() => {
     toggleAttackBuff,
     previewAction,
     launchTakeover,
+    rollRivalFortune,
+    buyRivalDirect,
+    setMapFilter,
+    setMapPage,
+    setMapSearch,
+    shuffleMap,
     computePvpTitle,
     DISTRICT_ROOMS,
   };
