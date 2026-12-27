@@ -290,11 +290,18 @@ const duels = (() => {
       rivals: null,
     };
     if (!Array.isArray(p.pvp.defBuffs)) p.pvp.defBuffs = [];
+    p.pvp.defLevels ??= {};
     if (p.pvp.defExpireDay && p.day > p.pvp.defExpireDay) {
       p.pvp.defBuffs = [];
       p.pvp.defExpireDay = 0;
     }
     return p.pvp;
+  }
+
+  function defUpgradeCost(bf, curLv) {
+    const mults = [1.8, 2.8, 4.2, 6.0, 8.5];
+    const m = mults[Math.min(mults.length - 1, Math.max(0, Number(curLv || 0)))];
+    return Math.round((Number(bf.cost || 3000) * m) / 100) * 100;
   }
 
   function computePvpTitle() {
@@ -484,10 +491,11 @@ const duels = (() => {
     if (helpers.some((h) => h.id === "shop_bodyguard")) chance += 6;
     if (helpers.some((h) => h.id === "shop_lawyer") && action.id === "lawsuit") chance += 5;
 
-    // Rival Defense Buffs
+    // Rival Defense Buffs (including +0..+5 defense upgrade levels!)
     const rvDefs = (rival.defBuffs || []).map((id) => PVP_BUFFS.find((b) => b.id === id)).filter(Boolean);
     for (const d of rvDefs) {
-      chance -= Math.round((d.defBonus || 10) * 0.85);
+      const dfLv = Math.max(0, Math.min(5, Number(rival.defLevels?.[d.id] || 0)));
+      chance -= Math.round(((d.defBonus || 10) + dfLv * 3) * 0.85);
     }
 
     return {
@@ -553,6 +561,7 @@ const duels = (() => {
           risk: Number(d.risk || 15),
           connPower: 24 + (Array.isArray(d.lovers) ? d.lovers.length * 10 : 0),
           defBuffs: Array.isArray(d.pvp?.defBuffs) ? d.pvp.defBuffs : [],
+          defLevels: (d.pvp?.defLevels && typeof d.pvp.defLevels === "object") ? d.pvp.defLevels : {},
           shieldUntil: Number(d.pvpShieldUntil || 0),
           businesses: bizObjs,
         });
@@ -579,9 +588,13 @@ const duels = (() => {
       defData.biz.owned ??= [];
       if (won) {
         defData.biz.owned = defData.biz.owned.filter((bid) => bid !== targetBiz.id);
+        defData.biz.levels ??= {};
+        delete defData.biz.levels[targetBiz.id];
+        defData.biz.seizedUntil ??= {};
+        defData.biz.seizedUntil[targetBiz.id] = Number(defData.day || 1) + 7;
         defData.cash = Math.max(0, Number(defData.cash || 0) - cashDelta);
         defData.pvpShieldUntil = Date.now() + 20 * 60 * 1000;
-        defData.pvpAttackNotice = "⚔️ คุณถูก " + p.name + " บุกยึดกิจการ " + targetBiz.name + " และเสียเงิน −" + num(cashDelta) + " K$! (ได้รับเกราะกันรุม 20 นาที)";
+        defData.pvpAttackNotice = "⚔️ คุณถูก " + p.name + " บุกยึดกิจการ " + targetBiz.name + " และเสียเงิน −" + num(cashDelta) + " K$! (ห้ามซื้อกิจการนี้ใหม่ 7 วัน ยกเว้นบุก PvP ชิงคืน · เกราะกันรุม 20 นาที)";
       } else {
         const gain = Math.round(cashDelta * 0.6);
         defData.cash = Number(defData.cash || 0) + gain;
@@ -714,14 +727,14 @@ const duels = (() => {
         </div>
         <div class="pvpMapStage" style="background-image:url('assets/pvp/pvp_map.jpg')">
           <button type="button" class="pvpPin myCityPin" style="left:${myX}%;top:${myY}%" onclick="duels.openMyCity()">
-            <div class="pvpPinAv myAv"><img src="${esc(myAv)}" alt=""><span class="pvpPinShield">${st.defBuffs.length}/2</span></div>
-            <div class="pvpPinTag myTag"><b>🏠 เมืองของเรา (${esc(p.name)})</b><small>🏢 ${myBizCount} กิจการ · 🛡️ ป้องกัน ${st.defBuffs.length}/2</small></div>
+            <div class="pvpPinAv myAv"><img src="${esc(myAv)}" alt=""><span class="pvpPinShield">${st.defBuffs.length}/4</span></div>
+            <div class="pvpPinTag myTag"><b>🏠 เมืองของเรา (${esc(p.name)})</b><small>🏢 ${myBizCount} กิจการ · 🛡️ ป้องกัน ${st.defBuffs.length}/4</small></div>
           </button>
           ${rivalPins}
         </div>
         <div class="pvpMapFooter">
           <span>🏆 ชนะ ${st.wins} · 💀 แพ้ ${st.losses} · ⭐ แต้ม ${num(st.points)}</span>
-          <small>แตะหมุดคู่แข่งเพื่อบุกยึดกิจการ หรือกดที่เมืองของเราเพื่อสร้างการป้องกัน (สูงสุด 2 ตัว)</small>
+          <small>แตะหมุดคู่แข่งเพื่อบุกยึดกิจการ หรือกดที่เมืองของเราเพื่อสร้างการป้องกัน (สูงสุด 4 ตัว · ตีบวก +5)</small>
         </div>
       </div>`;
   }
@@ -743,11 +756,27 @@ const duels = (() => {
 
     const buffBubbles = PVP_BUFFS.map((bf, idx) => {
       const hired = st.defBuffs.includes(bf.id);
-      const full = !hired && st.defBuffs.length >= 2;
+      const curLv = Math.max(0, Math.min(5, Number(st.defLevels?.[bf.id] || 0)));
+      const upCost = defUpgradeCost(bf, curLv);
+      const full = !hired && st.defBuffs.length >= 4;
+      const totDef = bf.defBonus + curLv * 3;
+      if (hired) {
+        return `
+          <div class="pvpFloatBubble buffBubble isHired" style="animation-delay:${(idx * 0.2).toFixed(2)}s;flex-direction:column;align-items:stretch;gap:6px;cursor:default;">
+            <div style="display:flex;align-items:center;gap:7px;">
+              <img src="${esc(bf.icon)}" alt="">
+              <span><b>${esc(bf.name)} (+${curLv}/5)</b><small>🛡️ ป้องกัน +${totDef}%</small></span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:5px;">
+              <button type="button" class="pvpFilterBtn ${curLv < 5 ? "active" : ""}" onclick="duels.upgradeDefenseBuff('${bf.id}')" ${curLv >= 5 || p.cash < upCost ? "disabled" : ""}>${curLv >= 5 ? "MAX +5" : "⬆ +" + (curLv + 1) + " · " + num(upCost) + " K$"}</button>
+              <button type="button" class="pvpFilterBtn" onclick="duels.toggleDefenseBuff('${bf.id}')" title="ถอดออก">✕</button>
+            </div>
+          </div>`;
+      }
       return `
-        <button type="button" class="pvpFloatBubble buffBubble ${hired ? "isHired" : ""}" style="animation-delay:${(idx * 0.25).toFixed(2)}s" onclick="duels.toggleDefenseBuff('${bf.id}')" ${full ? "disabled" : ""}>
+        <button type="button" class="pvpFloatBubble buffBubble" style="animation-delay:${(idx * 0.2).toFixed(2)}s" onclick="duels.toggleDefenseBuff('${bf.id}')" ${full || p.cash < bf.cost ? "disabled" : ""}>
           <img src="${esc(bf.icon)}" alt="">
-          <span><b>${esc(bf.name)}</b><small>${esc(bf.defDesc)}</small><em>${hired ? "✅ ประจำการอยู่ (แตะถอด)" : "🛡️ จ้าง " + num(bf.cost) + " K$"}</em></span>
+          <span><b>${esc(bf.name)}${curLv ? " (+" + curLv + ")" : ""}</b><small>+${totDef}% ป้องกันเมือง</small><em>🛡️ จ้าง ${num(bf.cost)} K$</em></span>
         </button>`;
     }).join("");
 
@@ -756,7 +785,7 @@ const duels = (() => {
         <div class="pvpTopBar">
           <div>
             <strong>🏠 ห้องบัญชาการป้องกัน · ${esc(p.name)}</strong>
-            <small>🏅 ${esc(st.title)} · 🛡️ แนวป้องกัน ${activeDefs.length}/2</small>
+            <small>🏅 ${esc(st.title)} · 🛡️ แนวป้องกัน ${activeDefs.length}/4</small>
           </div>
           <button type="button" class="pvpCloseBtn" onclick="duels.renderMap()">‹ แผนที่</button>
         </div>
@@ -766,7 +795,7 @@ const duels = (() => {
             <div class="pvpChipRow">${ownedList}</div>
             ${helperBadges ? `<div style="margin-top:6px;"><strong>🛡️ ตัวช่วยจากร้านค้าที่ส่งผลติดตัว</strong><div class="pvpChipRow">${helperBadges}</div></div>` : ""}
           </div>
-          <div class="pvpSectionLbl">🟡 แตะเพื่อจ้างกองกำลังป้องกันเมือง (สูงสุด 2 ตัว · อยู่ได้ 3 วัน)</div>
+          <div class="pvpSectionLbl">🟡 จ้างกองกำลังเฝ้าเมือง (สูงสุด 4 ตัว · ตีบวกได้ถึง +5)</div>
           <div class="pvpBubbleGrid">${buffBubbles}</div>
         </div>
       </div>`;
@@ -782,7 +811,7 @@ const duels = (() => {
       openMyCity();
       return;
     }
-    if (st.defBuffs.length >= 2) return gameNotice("วางแนวป้องกันได้สูงสุด 2 ตัวครับ");
+    if (st.defBuffs.length >= 4) return gameNotice("วางแนวป้องกันได้สูงสุด 4 ตัวครับ");
     if (p.cash < bf.cost) return gameNotice("เงินสด K$ ไม่พอสำหรับจ้าง " + bf.name);
     p.cash -= bf.cost;
     st.defBuffs.push(buffId);
@@ -790,6 +819,24 @@ const duels = (() => {
     p.note = "🛡️ จ้าง " + bf.name + " เฝ้าเมืองป้องกัน PvP (-" + num(bf.cost) + " K$)";
     sound("coin");
     save();
+    openMyCity();
+  }
+
+  function upgradeDefenseBuff(buffId) {
+    const st = pvpState();
+    const bf = PVP_BUFFS.find((x) => x.id === buffId);
+    if (!bf || !st.defBuffs.includes(buffId)) return;
+    st.defLevels ??= {};
+    const curLv = Math.max(0, Math.min(5, Number(st.defLevels[buffId] || 0)));
+    if (curLv >= 5) return;
+    const cost = defUpgradeCost(bf, curLv);
+    if (p.cash < cost) return gameNotice("เงินสด K$ ไม่พอสำหรับตีบวก +" + (curLv + 1) + " (" + num(cost) + " K$)");
+    p.cash -= cost;
+    st.defLevels[buffId] = curLv + 1;
+    p.note = "⬆️ ตีบวกแนวป้องกัน " + bf.name + " เป็น +" + (curLv + 1) + "/5 (−" + num(cost) + " K$)";
+    sound("coin");
+    save();
+    if (typeof syncNow === "function") syncNow();
     openMyCity();
   }
 
@@ -1222,6 +1269,7 @@ const duels = (() => {
         if (!bs.owned.includes(targetBiz.id)) {
           bs.owned.push(targetBiz.id);
           bs.levels[targetBiz.id] = Math.max(1, Math.min(5, targetBiz.level || 1));
+          if (bs.seizedUntil) delete bs.seizedUntil[targetBiz.id];
           summaryLines.push("🏢 ยึดกิจการสำเร็จ: " + targetBiz.name + " Lv." + bs.levels[targetBiz.id]);
         } else {
           const prevLv = bs.levels[targetBiz.id] || 1;
@@ -1311,6 +1359,7 @@ const duels = (() => {
     renderMap,
     openMyCity,
     toggleDefenseBuff,
+    upgradeDefenseBuff,
     openRival,
     selectTargetBiz,
     toggleAttackBuff,

@@ -579,7 +579,8 @@ function bizDetail(bizId) {
   const gp = bizPartnerInfo(biz.track, biz.reqPartnerLv);
   const hasSpin = b.rouletteDay === p.day && b.rouletteLeft > 0;
   const progOk = (b.progress || 0) >= 25;
-  const canDeal = !owned && !fullSlots && progOk && hasSpin && gp.ok && !p.done && p.ev !== "jail";
+  const seizedLeft = b.seizedUntil?.[biz.id] ? Math.max(0, Number(b.seizedUntil[biz.id]) - p.day) : 0;
+  const canDeal = !owned && !fullSlots && seizedLeft <= 0 && progOk && hasSpin && gp.ok && !p.done && p.ev !== "jail";
   const hasTwoTrackPartners = gp.count >= 2;
   const hasPoliceMax = hasMaxPoliceLover();
   const lvl = bizLevel(biz.id);
@@ -726,7 +727,8 @@ function bizDetail(bizId) {
           }).join("") +
           '</div>' +
           button("ขายกิจการทิ้ง (รับเงินคืน " + num(sellVal) + " K$)", "sellBiz('" + biz.id + "')")
-        : (fullSlots ? "<p>ถือครองครบ " + MAX_OWNED_BIZ + " กิจการแล้ว (ต้องขายกิจการเดิมออกก่อนจึงจะซื้อเพิ่มได้)</p>" : "") +
+        : (seizedLeft > 0 ? '<div class="pvpInfoCard" style="border-color:#f87171;margin-bottom:8px;color:#fecaca;">🔒 กิจการนี้เพิ่งถูกยึดไป! ห้ามซื้อใหม่เป็นเวลาอีก <b>' + seizedLeft + ' วัน</b> (เริ่มใหม่ Lv.1 เมื่อครบกำหนด · ยกเว้นบุก PvP ชิงคืนได้ทันที)</div>' : "") +
+          (fullSlots ? "<p>ถือครองครบ " + MAX_OWNED_BIZ + " กิจการแล้ว (ต้องขายกิจการเดิมออกก่อนจึงจะซื้อเพิ่มได้)</p>" : "") +
           (b.rouletteDay !== p.day ? button("🎲 เสี่ยงโชคเปิดสิทธิ์ซื้อกิจการวันนี้", "spinBizRoulette(true)", false, "gold") : "") +
           acquireGridHtml) +
       "</div>" +
@@ -794,6 +796,9 @@ function acquireBiz(bizId, method) {
   const b = bizState();
   const biz = bizData().businesses.find((x) => x.id === bizId);
   if (!biz || b.owned.includes(biz.id) || b.owned.length >= MAX_OWNED_BIZ || p.done || p.ev === "jail") return;
+  if (b.seizedUntil?.[biz.id] && p.day < Number(b.seizedUntil[biz.id])) {
+    return gameNotice("🔒 กิจการนี้เพิ่งโดนยึด ห้ามซื้อใหม่อีก " + (Number(b.seizedUntil[biz.id]) - p.day) + " วัน (ยกเว้นบุก PvP ชิงคืน)");
+  }
   const price = bizPrice(biz);
 
   if (method === "spy") {
