@@ -623,12 +623,18 @@ function advance(awake = false, locked = false) {
         p.loan.dueDay = p.day + 5;
         p.risk = clamp((p.risk || 0) + 8);
         p.note += (p.note ? " · " : "") + "🕶️ สายโลกมืดช่วยกันไม่ให้โดนขายไต! หนี้ทบขั้น " + missed + " เป็น " + num(p.loan.debt) + " K$ (ขยายเวลา 5 วัน · ⚠️ +8%)";
-      } else if (p.day > 20) {
-        p.done = 8;
-        p.note = "🚨 คืนหนี้" + lender + " ไม่ทันภายใน 7 วัน · โดนจับไปขายไต!";
-        return;
+      } else if (!p.loan.negotiated) {
+        p.loan.negotiated = true;
+        p.loan.debt = Math.round((p.loan.debt * 1.15) / 100) * 100;
+        p.loan.dueDay = p.day + 15;
+        p.note += (p.note ? " · " : "") + "🤝 คืนหนี้" + lender + " ไม่ทัน · ขอต่อรองยืดเวลาได้อีก 15 วัน (ยอดใหม่ " + num(p.loan.debt) + " K$ · ครบกำหนดวันที่ " + p.loan.dueDay + ")";
       } else {
-        p.note += (p.note ? " · " : "") + "⚠ เกินกำหนดหนี้" + lender + " 7 วัน! รีบคืนก่อนวันที่ 21";
+        p.loan.dueDay = p.day + 5;
+        p.risk = clamp((p.risk || 0) + 10);
+        p.note += (p.note ? " · " : "") + "🚨 เกินกำหนดต่อรอง 15 วันหนี้" + lender + " (" + num(p.loan.debt) + " K$)";
+        if (typeof openIdentityRebirthModal === "function") {
+          setTimeout(() => openIdentityRebirthModal("🚨 คืนหนี้นอกระบบไม่ทัน (ครบกำหนดต่อรอง 15 วัน)", "เจ้าหนี้" + lender + " บุกทวงหนี้หนัก (" + num(p.loan.debt) + " K$) คุณต้องการเปลี่ยนบัตร ปชช. เริ่มชีวิตใหม่ หรือจะกัดฟันสู้ต่อ?", false), 220);
+        }
       }
     } else {
       const dr = typeof defaultLoanConfig === "function" ? Number(defaultLoanConfig(cfg).dailyRisk ?? 4) : 4;

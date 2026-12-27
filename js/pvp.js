@@ -1,4 +1,4 @@
-// กะลาแลนด์ V.1.05 Beta · โหมด PvP แผนที่ยึดกิจการ (Auto Takeover + Floating Bubbles + คัตซีน 7 แผน)
+// กะลาแลนด์ V.1.1 Alpha · โหมด PvP แผนที่ยึดกิจการ (Auto Takeover + Floating Bubbles + คัตซีน 7 แผน)
 const duels = (() => {
   const el = $("ring");
 

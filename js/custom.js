@@ -1338,12 +1338,12 @@ function applyLoginTheme(c = cfg) {
   const brand = wel.querySelector(".brand");
   if (!brand) return;
   if (t.logoImg) {
-    brand.innerHTML = '<img class="customLoginLogo" src="' + esc(t.logoImg) + '" alt="' + esc(t.title2 || "กะลาแลนด์") + '"><span class="verBadge">V.1.05 Beta</span>';
+    brand.innerHTML = '<img class="customLoginLogo" src="' + esc(t.logoImg) + '" alt="' + esc(t.title2 || "กะลาแลนด์") + '"><span class="verBadge">V.1.1 Alpha</span>';
   } else {
     const t1 = t.title1 !== undefined ? t.title1 : "100 days";
     const t2 = t.title2 !== undefined ? t.title2 : "Dm";
     const t3 = t.title3 !== undefined ? t.title3 : "for Work";
-    brand.innerHTML = (t1 ? "<span>" + esc(t1) + "</span> " : "") + "<b>" + esc(t2) + "</b>" + (t3 ? " <em>" + esc(t3) + "</em>" : "") + '<span class="verBadge">V.1.05 Beta</span>';
+    brand.innerHTML = (t1 ? "<span>" + esc(t1) + "</span> " : "") + "<b>" + esc(t2) + "</b>" + (t3 ? " <em>" + esc(t3) + "</em>" : "") + '<span class="verBadge">V.1.1 Alpha</span>';
   }
 }
 

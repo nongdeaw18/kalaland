@@ -1778,6 +1778,7 @@ function openExitMenu() {
       '<img id="exitAvPreview" class="exitAvPreview" src="' + esc(av) + '" alt="รูป Display">' +
       '<b>' + esc(p?.name || "ผู้เล่นทั่วไป") + '</b>' +
       '<label class="loginAvBtn" for="exitAvInput">📷 อัปโหลด / เปลี่ยนรูป Display<input id="exitAvInput" type="file" accept="image/*" hidden></label>' +
+      button("🪪 เปลี่ยนบัตร ปชช. & เริ่มชีวิตใหม่", "openIdentityRebirthModal('🪪 รีเซ็ตตัวตนใหม่','คุณสามารถเปลี่ยนเลขบัตรประชาชน ลบหนี้/คดี และเริ่มต้นชีวิตใหม่ได้ทุกเมื่อ',false)", false, "") +
       button("🚪 ออกจากเกมไปหน้าล็อกอิน", "confirmLeaveGame()", false, "danger") +
       button("เล่นต่อ", "$('modal').close()", false, "gold") +
     "</div>"
