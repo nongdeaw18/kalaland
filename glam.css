@@ -523,6 +523,9 @@ button.danger{background:linear-gradient(#c53348,#932c42);border-color:#e06878;c
 #dock button{min-height:44px}
 #modal{padding-bottom:max(14px,env(safe-area-inset-bottom))}
 #modal #panel>button:not(.close){margin-top:8px;min-height:44px}
+/* Normalize ALL side-by-side buttons across the entire game so .gold never shifts height/margin */
+.eqTwoBtns,.holdBtnRow,.pvpConfirmBtns,.pvpBubbleGrid,.evActions,.chipRow,.bacActions,.matchActions,#dmAnswer>div:last-child,dialog.notice form{align-items:stretch}
+.eqTwoBtns button,.holdBtnRow button,.pvpConfirmBtns button,.evActions button,.matchActions button,#dmAnswer>div:last-child button,dialog.notice form button{margin:0!important;box-sizing:border-box!important}
 .eqTwoBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin-top:12px}
 .eqTwoBtns button{width:100%!important;height:48px!important;min-height:48px!important;margin:0!important;padding:0 10px!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap;box-sizing:border-box!important}
 .holdBtnRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
