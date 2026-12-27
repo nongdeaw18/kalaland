@@ -348,8 +348,8 @@ function drawSpecial(){
   const trackHint = !jail && p.eventTrack && tm !== 1 ? (tm < 1 ? " • 🛡️ Connection ชนะทาง (-28%)" : " • ⚡ แพ้ทาง (+25%)") : "";
   $("story").textContent=(courtRound?"⚖️ คุณต้องไปขึ้นศาลและเคลียร์คดี (โดนจับครบ 5 ครั้ง เสีย 10 วันโดยไม่มีเงื่อนไข)":storyText()+(jail?" • ⚖️ โดนจับ "+((p.arrests||0)>5?(p.arrests-5)+"/5 (รอบที่ 2/2)":(p.arrests||0)+"/5 (รอบที่ 1/2)"):"")+trackHint)+(forced>=0?" • ⚠️ ค่าพลังไม่พอ (ต้อง ✨ "+req.beauty+" · ❤️ "+req.energy+" · 🧠 "+req.iq+" · 🎲 "+req.luck+") บังคับเลือกทางที่เสี่ยงที่สุด!":"");
   if(!jail)showCast();
-  const options=courtRound?[["⚖️","คุณต้องไปขึ้นศาลและเคลียร์คดี","เสีย 10 วัน (ไม่มีเงื่อนไข)"]]:jail?[["⚖️","จ้างทนาย","เลือก 4 ระดับ"],["💸","ประกันตัว",num(legalFee(15000))+" KU¥ · ฉลาด ≥40"],["🔒","รอปล่อยตัว","ข้าม 8 วัน"]]:
-    p.ev==="lotto"?cfg.tickets.map(n=>["🎟️","ซื้อสลาก",num(n)+" KU¥"]):eventOptions();
+  const options=courtRound?[["⚖️","คุณต้องไปขึ้นศาลและเคลียร์คดี","เสีย 10 วัน (ไม่มีเงื่อนไข)"]]:jail?[["⚖️","จ้างทนาย","เลือก 4 ระดับ"],["💸","ประกันตัว",num(legalFee(15000))+" K$ · ฉลาด ≥40"],["🔒","รอปล่อยตัว","ข้าม 8 วัน"]]:
+    p.ev==="lotto"?cfg.tickets.map(n=>["🎟️","ซื้อสลาก",num(n)+" K$"]):eventOptions();
   html("cards",options.map((a,i)=>card(a,i,jail?"jailChoice":"act",
      forced>=0 ? i!==forced : ((chapter()&&p.cash+a[2]<0)||(p.ev==="wife_hunt"&&((i===0&&!canGuardWifeHunt())||(i===1&&p.cash<wifeHuntLawyerCost())))||(p.ev==="exposure"&&i===0&&!p.protection)||(p.ev==="audit"&&p.cash+a[2]<0)||(jail&&i===1&&(p.iq<40||p.cash<legalFee(15000)))||(p.ev==="lotto"&&p.cash<cfg.tickets[i])))).join(""));
 }
@@ -377,7 +377,7 @@ function render() {
   html("day", p.day + themeInfo + arrestInfo);
   if ($("hudPlayerAv")) $("hudPlayerAv").src = getPlayerAvatarUrl();
   $("fight").hidden=previewMode||!rule("pvp")||!!p.done;$("fight").innerHTML="⚔ PvP"+(p.badge?"<small>"+esc(p.badge)+"</small>":"");
-  html("cash", num(p.cash) + " KU¥");
+  html("cash", num(p.cash) + " K$");
   drawGauge();
   html(
     "stats",
@@ -440,7 +440,7 @@ function render() {
     const bp = p.betrayalPopup;
     delete p.betrayalPopup;
     if (typeof gameNotice === "function") {
-      gameNotice("🗡️ โดนหักหลัง!\n" + bp.msg + (bp.skim ? "\n💰 เสียหาย " + num(bp.skim) + " KU¥" : "") + (bp.riskAdd ? " · ⚠️ +" + bp.riskAdd + "%" : ""));
+      gameNotice("🗡️ โดนหักหลัง!\n" + bp.msg + (bp.skim ? "\n💰 เสียหาย " + num(bp.skim) + " K$" : "") + (bp.riskAdd ? " · ⚠️ +" + bp.riskAdd + "%" : ""));
     }
   }
   tick();
@@ -480,7 +480,7 @@ function jailChoice(i) {
             (j + 1) +
             " · " +
             cost +
-            " KU¥ · เหลือ " +
+            " K$ · เหลือ " +
             Math.max(0, 8 - n) +
             " วัน",
           "release(" + Math.max(0, 8 - n) + "," + cost + ")",
@@ -491,12 +491,12 @@ function jailChoice(i) {
       .join("") +
       "<p>ทางเลือกฉุกเฉินในเกม" + (p.escaped ? " (ใช้สิทธิ์แล้ว)" : " (ใช้ได้ 1 ครั้งตลอดเกม)") + "</p>" +
       button(
-        "ใบมรณบัตรปลอม · 65,000 KU¥ เสียคู่ 60%",
+        "ใบมรณบัตรปลอม · 65,000 K$ เสียคู่ 60%",
         "escapeCase(true)",
         p.escaped || p.cash < 65000,
       ) +
       button(
-        "หนีออกนอกประเทศ · 95,000 KU¥ เสียคู่ทั้งหมด คะแนน −35%",
+        "หนีออกนอกประเทศ · 95,000 K$ เสียคู่ทั้งหมด คะแนน −35%",
         "escapeCase(false)",
         p.escaped || p.cash < 95000,
       ),
@@ -584,7 +584,7 @@ async function nightfall(i){
     const bp = p.betrayalPopup;
     delete p.betrayalPopup;
     if (typeof gameNotice === "function") {
-      gameNotice("🗡️ โดนหักหลัง!\n" + bp.msg + (bp.skim ? "\n💰 เสียหาย " + num(bp.skim) + " KU¥" : "") + (bp.riskAdd ? " · ⚠️ +" + bp.riskAdd + "%" : ""));
+      gameNotice("🗡️ โดนหักหลัง!\n" + bp.msg + (bp.skim ? "\n💰 เสียหาย " + num(bp.skim) + " K$" : "") + (bp.riskAdd ? " · ⚠️ +" + bp.riskAdd + "%" : ""));
     }
   }
   if (p.ofForgottenCutscene && !p.done && !modal.open) {
@@ -622,17 +622,17 @@ function menu(i) {
       const done = a.oncePerDay && p.sleepDone?.[a.id] === p.day;
       const cost = Number(a.price || 0);
       const stats = formatStatTags(a);
-      return button((a.icon || "🌙") + " " + esc(a.name) + (cost ? " · " + num(cost) + " KU¥" : "") + (stats ? " · " + esc(stats) : ""), "runCustomSleep('" + esc(a.id) + "')", done || p.cash < cost);
+      return button((a.icon || "🌙") + " " + esc(a.name) + (cost ? " · " + num(cost) + " K$" : "") + (stats ? " · " + esc(stats) : ""), "runCustomSleep('" + esc(a.id) + "')", done || p.cash < cost);
     }).join("");
     return show(
       "🌙 พักผ่อน",
       sleepBanner +
       (p.venue?esc(venueName(p.venue))+" • "+seatStatus()+"<br>":"")+"<div>เมื่อเปลี่ยนวัน อีเวนต์ที่ค้างอยู่จะถูกข้าม</div>" +
-        button("ดูแลตัวเอง · " + num(careCost()) + " KU¥ · ✨ +12", "rest(1)", p.care || p.cash<careCost()) +
+        button("ดูแลตัวเอง · " + num(careCost()) + " K$ · ✨ +12", "rest(1)", p.care || p.cash<careCost()) +
         button("🔮 เสริมมู · 🎲 +8 · 🧠 −4", "rest(3)", p.ritual) +
         button("📖 อ่านหนังสือก่อนนอน<small>🧠 +8 · ❤️ −5 · ✨ −4</small>", "rest(4)", p.readNight || p.energy<=5) +
         customSleepHtml +
-      restPreview() + '<p style="font-size:.82em;margin:.25em 0">💸 จบวันจ่าย: ' + (!p.life?.house ? '🏠 ค่าหอพัก ' + num(dailyDormCost()) + ' KU¥ · ' : '') + '🍱 ค่ากินอยู่ ' + num(dailyPersonalCost()) + ' KU¥' + (p.singleMom ? ' · 👶 ค่าเลี้ยงดูลูก ' + num(dailyChildCost()) + ' KU¥' : '') + (typeof dailyStudyCost === 'function' && dailyStudyCost() > 0 ? ' · 📚 ค่าเรียนรายวัน ' + num(dailyStudyCost()) + ' KU¥' : '') + '</p>' + button("เข้านอน (จบวัน) · ❤️ +15", "rest(0)", false, "gold") +
+      restPreview() + '<p style="font-size:.82em;margin:.25em 0">💸 จบวันจ่าย: ' + (!p.life?.house ? '🏠 ค่าหอพัก ' + num(dailyDormCost()) + ' K$ · ' : '') + '🍱 ค่ากินอยู่ ' + num(dailyPersonalCost()) + ' K$' + (p.singleMom ? ' · 👶 ค่าเลี้ยงดูลูก ' + num(dailyChildCost()) + ' K$' : '') + (typeof dailyStudyCost === 'function' && dailyStudyCost() > 0 ? ' · 📚 ค่าเรียนรายวัน ' + num(dailyStudyCost()) + ' K$' : '') + '</p>' + button("เข้านอน (จบวัน) · ❤️ +15", "rest(0)", false, "gold") +
         button("อดนอน · ลูกค้า +2 · ⚠️ สลบ 30%<small>ไม่ลด ⚠️</small>", "rest(2)"),
     );
   }
@@ -693,17 +693,17 @@ function loanBubble(){
     const daysLeft = Math.max(0, p.loan.dueDay - p.day);
     html("dmAnswer",
       circleHtml +
-      '<div class="dm-title"><b>' + esc(lender) + ' · ทวงหนี้ ' + num(p.loan.debt) + ' KU¥</b><br>"อย่าคิดเบี้ยวนะ เหลือเวลาคืนอีก ' + daysLeft + ' วัน (ครบกำหนดวันที่ ' + p.loan.dueDay + ')"</div>' +
+      '<div class="dm-title"><b>' + esc(lender) + ' · ทวงหนี้ ' + num(p.loan.debt) + ' K$</b><br>"อย่าคิดเบี้ยวนะ เหลือเวลาคืนอีก ' + daysLeft + ' วัน (ครบกำหนดวันที่ ' + p.loan.dueDay + ')"</div>' +
       '<small>ระหว่างเป็นหนี้: ทำงานหนักขึ้น 2 เท่า • คืนไม่ทันอาจโดนขายไต!</small>' +
-      '<div>' + button("ยังไม่คืน", "focusedLoan=false;drawDM()") + button("💳 คืนหนี้ " + num(p.loan.debt) + " KU¥", "focusedLoan=false;repayLoan()", p.cash < p.loan.debt) + '</div>'
+      '<div>' + button("ยังไม่คืน", "focusedLoan=false;drawDM()") + button("💳 คืนหนี้ " + num(p.loan.debt) + " K$", "focusedLoan=false;repayLoan()", p.cash < p.loan.debt) + '</div>'
     );
     return;
   }
   html("dmAnswer",
     circleHtml +
-    '<div class="dm-title"><b>' + esc(lender) + ' · กู้นอกระบบ +' + num(lc.amount) + ' KU¥</b><br>"เงินในกระเป๋าเริ่มไม่พอจ่ายค่าใช้จ่ายวันพรุ่งนี้แล้วใช่ไหม? เอาเงินสดด่วนไปหมุนก่อนสิ"</div>' +
-    '<small>เงินสดตอนนี้ ' + num(p.cash) + ' KU¥ · คืน ' + num(lc.repay) + ' KU¥ ภายใน ' + lc.days + ' วัน · ทำงานหนักขึ้น 2 เท่า</small>' +
-    '<div>' + button("ไม่เอา", "focusedLoan=false;drawDM()") + button("💸 เอาเงิน +" + num(lc.amount) + " KU¥", "focusedLoan=false;takeLoan()") + '</div>'
+    '<div class="dm-title"><b>' + esc(lender) + ' · กู้นอกระบบ +' + num(lc.amount) + ' K$</b><br>"เงินในกระเป๋าเริ่มไม่พอจ่ายค่าใช้จ่ายวันพรุ่งนี้แล้วใช่ไหม? เอาเงินสดด่วนไปหมุนก่อนสิ"</div>' +
+    '<small>เงินสดตอนนี้ ' + num(p.cash) + ' K$ · คืน ' + num(lc.repay) + ' K$ ภายใน ' + lc.days + ' วัน · ทำงานหนักขึ้น 2 เท่า</small>' +
+    '<div>' + button("ไม่เอา", "focusedLoan=false;drawDM()") + button("💸 เอาเงิน +" + num(lc.amount) + " K$", "focusedLoan=false;takeLoan()") + '</div>'
   );
 }
 function loanMenu(fromWarn = false){
@@ -717,15 +717,15 @@ function loanMenu(fromWarn = false){
     ? '<div class="activityBanner"' + (lc.bg ? ' style="background-image:linear-gradient(rgba(16,12,20,.58),rgba(16,12,20,.88)),url(' + esc(lc.bg) + ')"' : '') + '>' + (gObj.img ? '<img class="bannerArt" src="' + esc(gObj.img) + '" alt="">' : '') + '<div class="bannerMeta"><strong>' + esc(lender) + '</strong></div></div>'
     : '';
   show(
-    l ? lender + " · ทวงหนี้" : (fromWarn ? "⚠️ เงินสดต่ำกว่า " + num(lc.triggerCash) + " KU¥ · " + lender : "💸 กู้นอกระบบ (" + lender + ")"),
+    l ? lender + " · ทวงหนี้" : (fromWarn ? "⚠️ เงินสดต่ำกว่า " + num(lc.triggerCash) + " K$ · " + lender : "💸 กู้นอกระบบ (" + lender + ")"),
     banner + '<div class="lifeSummary">' +
     (l
-      ? '<b>⚠ ติดหนี้' + esc(lender) + ' ' + num(l.debt) + ' KU¥</b><br>เหลือเวลาคืน <b>' + daysLeft + ' วัน</b> (ครบกำหนดวันที่ ' + l.dueDay + ')<br><small>ระหว่างเป็นหนี้: ทำงานหนักขึ้น 2 เท่า (❤️ −20/งาน) • ถ้าคืนไม่ทันอาจโดนจับไปขายไต!</small>'
-      : '<b>' + esc(lender) + ' · เงินสดตอนนี้ ' + num(p.cash) + ' KU¥</b><br><small>กู้ด่วน +' + num(lc.amount) + ' KU¥ (ยอดคืน ' + num(lc.repay) + ' KU¥ ภายใน ' + lc.days + ' วัน)<br>⚠ ระหว่างเป็นหนี้ต้องทำงานหนักขึ้น 2 เท่า และหากคืนไม่ทันอาจโดนขายไต!</small>') +
+      ? '<b>⚠ ติดหนี้' + esc(lender) + ' ' + num(l.debt) + ' K$</b><br>เหลือเวลาคืน <b>' + daysLeft + ' วัน</b> (ครบกำหนดวันที่ ' + l.dueDay + ')<br><small>ระหว่างเป็นหนี้: ทำงานหนักขึ้น 2 เท่า (❤️ −20/งาน) • ถ้าคืนไม่ทันอาจโดนจับไปขายไต!</small>'
+      : '<b>' + esc(lender) + ' · เงินสดตอนนี้ ' + num(p.cash) + ' K$</b><br><small>กู้ด่วน +' + num(lc.amount) + ' K$ (ยอดคืน ' + num(lc.repay) + ' K$ ภายใน ' + lc.days + ' วัน)<br>⚠ ระหว่างเป็นหนี้ต้องทำงานหนักขึ้น 2 เท่า และหากคืนไม่ทันอาจโดนขายไต!</small>') +
     '</div>' +
     (l
-      ? button("💳 คืนหนี้ทั้งหมด · " + num(l.debt) + " KU¥", "repayLoan()", p.done || p.cash < l.debt, "gold")
-      : button("💸 กู้กับ" + esc(lender) + " +" + num(lc.amount) + " KU¥", "takeLoan()", p.done || p.ev === "jail", "gold") +
+      ? button("💳 คืนหนี้ทั้งหมด · " + num(l.debt) + " K$", "repayLoan()", p.done || p.cash < l.debt, "gold")
+      : button("💸 กู้กับ" + esc(lender) + " +" + num(lc.amount) + " K$", "takeLoan()", p.done || p.ev === "jail", "gold") +
         button(fromWarn ? "ไม่เอา (หาเงินเอง)" : "ปิด", "modal.close()"))
   );
 }
@@ -737,7 +737,7 @@ function takeLoan(){
   p.cash += Number(lc.amount || 20000);
   p.loan = { lender, debt: Number(lc.repay || 28000), dueDay: p.day + Math.max(1, Number(lc.days || 7)) };
   delete p.loanOfferName;
-  p.note = lender + " โอนแล้ว +" + num(lc.amount) + " KU¥ (คืน " + num(p.loan.debt) + " KU¥ ภายในวันที่ " + p.loan.dueDay + " · ทำงานหนักขึ้น 2 เท่า)";
+  p.note = lender + " โอนแล้ว +" + num(lc.amount) + " K$ (คืน " + num(p.loan.debt) + " K$ ภายในวันที่ " + p.loan.dueDay + " · ทำงานหนักขึ้น 2 เท่า)";
   sound("coin");
   render();
 }
@@ -747,7 +747,7 @@ function repayLoan(){
   const paid = p.loan.debt, lender = p.loan.lender || "เจ้าหนี้นอกระบบ";
   p.cash -= paid;
   delete p.loan;
-  p.note = "✅ คืนหนี้" + lender + " ครบ " + num(paid) + " KU¥ แล้ว";
+  p.note = "✅ คืนหนี้" + lender + " ครบ " + num(paid) + " K$ แล้ว";
   sound("coin");
   render();
 }
@@ -775,17 +775,17 @@ function onlyfansMenu(isRenewPrompt = false){
   const planCards = OF_PLANS.map((pl, idx) =>
     '<button type="button" class="pvpFloatBubble ' + (idx >= 2 ? "buffBubble" : "actionBubble") + '" style="animation-delay:' + (idx * 0.16).toFixed(2) + 's" onclick="onlyfansSubscribe(' + pl.days + ',' + pl.cost + ')" ' + (p.done || p.ev === "jail" || p.cash < pl.cost ? "disabled" : "") + '>' +
       '<img src="' + esc(pl.img) + '" alt="">' +
-      '<span><b>📅 เปิด ' + esc(pl.label) + '</b><small>' + esc(pl.desc) + '</small><em>' + num(pl.cost) + ' KU¥</em></span></button>'
+      '<span><b>📅 เปิด ' + esc(pl.label) + '</b><small>' + esc(pl.desc) + '</small><em>' + num(pl.cost) + ' K$</em></span></button>'
   ).join("");
   const actCards = active ? (
     '<div class="pvpSectionLbl" style="margin:6px 0;">🔵 กิจกรรมทำรายได้วันนี้</div>' +
     '<div class="pvpBubbleGrid">' +
       '<button type="button" class="pvpFloatBubble buffBubble" onclick="onlyfansAct(0)" ' + (p.done || p.ev === "jail" || p.ofPosted || p.energy <= oc.postEnergy ? "disabled" : "") + '>' +
         '<img src="assets/pvp/npc_seduce.jpg" alt="">' +
-        '<span><b>📸 โพสต์คอนเทนต์</b><small>❤️ −' + oc.postEnergy + ' · ⚠️ +' + oc.postRisk + '%</small><em>+' + num(oc.postMin) + '~' + num(oc.postMax) + ' KU¥</em></span></button>' +
+        '<span><b>📸 โพสต์คอนเทนต์</b><small>❤️ −' + oc.postEnergy + ' · ⚠️ +' + oc.postRisk + '%</small><em>+' + num(oc.postMin) + '~' + num(oc.postMax) + ' K$</em></span></button>' +
       '<button type="button" class="pvpFloatBubble actionBubble" onclick="onlyfansAct(1)" ' + (p.done || p.ev === "jail" || p.ofPosted || p.energy <= oc.liveEnergy ? "disabled" : "") + '>' +
         '<img src="assets/pvp/npc_smear.jpg" alt="">' +
-        '<span><b>🔴 ไลฟ์สดพิเศษ</b><small>❤️ −' + oc.liveEnergy + ' · ⚠️ +' + oc.liveRisk + '%</small><em>+' + num(oc.liveMin) + '~' + num(oc.liveMax) + ' KU¥</em></span></button>' +
+        '<span><b>🔴 ไลฟ์สดพิเศษ</b><small>❤️ −' + oc.liveEnergy + ' · ⚠️ +' + oc.liveRisk + '%</small><em>+' + num(oc.liveMin) + '~' + num(oc.liveMax) + ' K$</em></span></button>' +
     '</div>'
   ) : "";
   show(
@@ -794,7 +794,7 @@ function onlyfansMenu(isRenewPrompt = false){
       '<div class="pvpInfoCard" style="margin-bottom:8px;">' +
         '<strong>' + (isRenewPrompt ? "⏰ ครบกำหนดระยะเวลาที่เปิดไว้แล้ว ต้องการต่ออายุไหม?" : (active ? "⭐ สถานะ: เปิดช่องดาว OnlyFans อยู่ (เหลือ " + daysLeft + " วัน)" : "📸 เลือกระยะเวลาเปิดช่องดาว OnlyFans")) + '</strong>' +
         '<div style="font-size:12px;color:#cbd5e1;margin-top:4px;line-height:1.4;">' +
-          (active ? "ผู้ติดตาม <b>" + num(p.ofSubs || 0) + "</b> คน · รายได้ประจำวัน <b>+" + num(ofDailyIncome()) + " KU¥/วัน</b> · ครบกำหนดวันที่ <b>" + (p.ofEndDay || p.day) + "</b><br>" : "") +
+          (active ? "ผู้ติดตาม <b>" + num(p.ofSubs || 0) + "</b> คน · รายได้ประจำวัน <b>+" + num(ofDailyIncome()) + " K$/วัน</b> · ครบกำหนดวันที่ <b>" + (p.ofEndDay || p.day) + "</b><br>" : "") +
           "กติกา: รายได้สูงมาก แต่เกิดอีเวนต์ไม่ดีบ่อยขึ้น · สามารถกดยกเลิกกลางคันได้ทุกเมื่อ" +
         '</div>' +
       '</div>' +
@@ -817,7 +817,7 @@ function onlyfansSubscribe(days, cost){
   p.ofSubs ??= 25;
   p.ofPastDone = false;
   delete p.ofPastStart;
-  p.note = "⭐ เปิดช่องดาว OnlyFans +" + days + " วัน (ครบกำหนดวันที่ " + p.ofEndDay + " · ค่าเปิด " + num(cost) + " KU¥)";
+  p.note = "⭐ เปิดช่องดาว OnlyFans +" + days + " วัน (ครบกำหนดวันที่ " + p.ofEndDay + " · ค่าเปิด " + num(cost) + " K$)";
   sound("coin");
   save();
   render();
@@ -882,7 +882,7 @@ function onlyfansAct(mode){
   p.ofSubs = (p.ofSubs || 0) + subs;
   p.cash += pay;
   p.risk = clamp(p.risk + riskAdd);
-  p.note = "📸 " + (mode ? "ไลฟ์สด OnlyFans" : "โพสต์คอนเทนต์ OnlyFans") + " +" + num(pay) + " KU¥ · ผู้ติดตาม +" + subs;
+  p.note = "📸 " + (mode ? "ไลฟ์สด OnlyFans" : "โพสต์คอนเทนต์ OnlyFans") + " +" + num(pay) + " K$ · ผู้ติดตาม +" + subs;
   sound("coin");
   check();
   render();
@@ -924,7 +924,7 @@ function lottoDetails() {
         .join("") +
       cfg.tickets
         .map((n, j) =>
-          button("🎫 " + num(n) + " KU¥", "draw(" + j + ")", p.cash < n, "gold"),
+          button("🎫 " + num(n) + " K$", "draw(" + j + ")", p.cash < n, "gold"),
         )
         .join(""),
   );
@@ -1611,7 +1611,7 @@ async function triggerDailyNotice() {
   if (!item) return;
   const fx = item.fx || {};
   const fxTags = [];
-  if (fx.cash) { p.cash = Math.max(0, Math.round((p.cash || 0) + fx.cash)); fxTags.push((fx.cash > 0 ? "+" : "−") + num(Math.abs(fx.cash)) + " KU¥"); }
+  if (fx.cash) { p.cash = Math.max(0, Math.round((p.cash || 0) + fx.cash)); fxTags.push((fx.cash > 0 ? "+" : "−") + num(Math.abs(fx.cash)) + " K$"); }
   if (fx.energy) { p.energy = clamp((p.energy || 0) + fx.energy); fxTags.push("❤️ " + (fx.energy > 0 ? "+" : "") + fx.energy); }
   if (fx.iq) { p.iq = clamp((p.iq || 0) + fx.iq); fxTags.push("🧠 " + (fx.iq > 0 ? "+" : "") + fx.iq); }
   if (fx.luck) { p.luck = clamp((p.luck || 0) + fx.luck); fxTags.push("🎲 " + (fx.luck > 0 ? "+" : "") + fx.luck); }
@@ -1632,17 +1632,17 @@ const SUGAR_DADDY_POOL = [
   {
     name: "เสี่ยฮาวาย Sugar Daddy",
     img: "assets/npcs/sugar_daddy_1.jpg",
-    speech: "เพิ่งเข้ามาตั้งตัวในกะลาแลนด์อย่าเพิ่งลำบากเลย... มาให้ป๋าดูแลส่งเสีย 5 วัน ป๋าโอนค่าขนมให้ทันที 4,000 KU¥ แล้วโอนให้อีกวันละ 3,500 KU¥ ทุกเช้า สนใจไหมล่ะ?",
+    speech: "เพิ่งเข้ามาตั้งตัวในกะลาแลนด์อย่าเพิ่งลำบากเลย... มาให้ป๋าดูแลส่งเสีย 5 วัน ป๋าโอนค่าขนมให้ทันที 4,000 K$ แล้วโอนให้อีกวันละ 3,500 K$ ทุกเช้า สนใจไหมล่ะ?",
   },
   {
     name: "ป๋าซิการ์ Sugar Daddy",
     img: "assets/npcs/sugar_daddy_2.jpg",
-    speech: "เห็นแววเธอตั้งแต่ก้าวแรกเข้าเมืองนี้... ถ้าอยากตั้งหลักไวๆ ให้ป๋าช่วยซัพพอร์ต 5 วันเต็ม ก้อนแรก 4,000 KU¥ พร้อมเบี้ยเลี้ยงวันละ 3,500 KU¥ แค่คอยมาคุยเป็นเพื่อนป๋าก็พอ",
+    speech: "เห็นแววเธอตั้งแต่ก้าวแรกเข้าเมืองนี้... ถ้าอยากตั้งหลักไวๆ ให้ป๋าช่วยซัพพอร์ต 5 วันเต็ม ก้อนแรก 4,000 K$ พร้อมเบี้ยเลี้ยงวันละ 3,500 K$ แค่คอยมาคุยเป็นเพื่อนป๋าก็พอ",
   },
   {
     name: "เสี่ยคลับหรู Sugar Daddy",
     img: "assets/npcs/sugar_daddy_3.jpg",
-    speech: "เงินทองในเมืองนี้มันหายากนะหนู... ให้ป๋าเปย์ดูแลสัก 5 วันดีกว่า โอนสดตอนนี้เลย 4,000 KU¥ แถมค่าเลี้ยงดูวันละ 3,500 KU¥ เอาไปตั้งตัวก่อนเลย!",
+    speech: "เงินทองในเมืองนี้มันหายากนะหนู... ให้ป๋าเปย์ดูแลสัก 5 วันดีกว่า โอนสดตอนนี้เลย 4,000 K$ แถมค่าเลี้ยงดูวันละ 3,500 K$ เอาไปตั้งตัวก่อนเลย!",
   },
 ];
 function openSugarDaddyEvent() {
@@ -1659,7 +1659,7 @@ function openSugarDaddyEvent() {
         '<p style="margin:0;font-size:13px;line-height:1.45;color:#f8fafc;background:rgba(15,23,42,.82);padding:10px;border-radius:12px;border:1px solid rgba(253,224,71,.35);">"' + esc(sd.speech) + '"</p>' +
       '</div>' +
       '<div style="display:grid;gap:8px;margin-top:10px;">' +
-        button("💎 ตกลงให้ป๋าดูแล (+4,000 KU¥ ทันที · +3,500 KU¥/วัน 5 วัน · ❤️ −5 · ⚠️ +6%)", "resolveSugarDaddy(true)", false, "gold") +
+        button("💎 ตกลงให้ป๋าดูแล (+4,000 K$ ทันที · +3,500 K$/วัน 5 วัน · ❤️ −5 · ⚠️ +6%)", "resolveSugarDaddy(true)", false, "gold") +
         button("🙅 ปฏิเสธ ขอสู้ด้วยตัวเอง (✨ +3 · 🧠 +2)", "resolveSugarDaddy(false)") +
       '</div>' +
     '</div>'
@@ -1673,7 +1673,7 @@ function resolveSugarDaddy(accept) {
     p.energy = clamp((p.energy || 0) - 5);
     p.risk = clamp((p.risk || 0) + 6);
     p.sugar = { name: sd.name, img: sd.img, daily: 3500, daysLeft: 5 };
-    p.note = "💎 ตกลงรับการดูแลจาก " + sd.name + " · รับก้อนแรก +4,000 KU¥ (ส่งเสีย +3,500 KU¥/วัน อีก 5 วัน)";
+    p.note = "💎 ตกลงรับการดูแลจาก " + sd.name + " · รับก้อนแรก +4,000 K$ (ส่งเสีย +3,500 K$/วัน อีก 5 วัน)";
     sound("coin");
   } else {
     p.beauty = clamp((p.beauty || 0) + 3);
@@ -1696,7 +1696,7 @@ function triggerCashCrunchEvent() {
   const loss = Math.max(2500, Math.round((p.cash || 0) - keepCash));
   p.cash = Math.max(0, (p.cash || 0) - loss);
   p.lastCrunchDay = p.day;
-  p.note = ev.title + " เสียเงิน −" + num(loss) + " KU¥ (เงินเหลือ " + num(p.cash) + " KU¥)";
+  p.note = ev.title + " เสียเงิน −" + num(loss) + " K$ (เงินเหลือ " + num(p.cash) + " K$)";
   save();
   render();
   const gObj = currentLenderObj();
@@ -1705,8 +1705,8 @@ function triggerCashCrunchEvent() {
     '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(36,8,14,.62),rgba(10,14,28,.94)),url(\'assets/pvp/lose_bribe.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:12px;border:1.5px solid #f87171;">' +
       '<p style="margin:0 0 8px;font-size:13.5px;line-height:1.45;color:#fee2e2;">' + esc(ev.desc) + '</p>' +
       '<div class="pvpInfoCard" style="margin-bottom:10px;text-align:center;">' +
-        '<b style="color:#f87171;font-size:15px;">💸 เสียเงินสด −' + num(loss) + ' KU¥</b><br>' +
-        '<small>เงินสดคงเหลือตอนนี้: <b>' + num(p.cash) + ' KU¥</b> (อาจไม่พอค่าใช้จ่ายวันถัดไป!)</small>' +
+        '<b style="color:#f87171;font-size:15px;">💸 เสียเงินสด −' + num(loss) + ' K$</b><br>' +
+        '<small>เงินสดคงเหลือตอนนี้: <b>' + num(p.cash) + ' K$</b> (อาจไม่พอค่าใช้จ่ายวันถัดไป!)</small>' +
       '</div>' +
       '<div style="display:flex;align-items:center;gap:10px;background:rgba(15,23,42,.88);padding:8px;border-radius:12px;border:1px solid rgba(253,224,71,.4);margin-bottom:10px;">' +
         '<img src="' + esc(gObj.img || "assets/npcs/sugar_daddy_2.jpg") + '" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fde047;flex-shrink:0;">' +
@@ -1832,8 +1832,8 @@ function openSecretConnections() {
       ? (owned ? " · 🛡️ บอดี้การ์ด Lv." + Math.max(1, Number(p.guardStock || 1)) + " (MAX+)" : " · 🛡️ ปลด/อัปบอดี้การ์ด +1 ระดับ")
       : "";
     const emTxt = owned
-      ? ("✅ ถาวร · ค่าดูแล " + num(curFee) + " KU¥/7วัน")
-      : (num(sc.price) + " KU¥ · ดูแล " + num(curFee) + "/7วัน");
+      ? ("✅ ถาวร · ค่าดูแล " + num(curFee) + " K$/7วัน")
+      : (num(sc.price) + " K$ · ดูแล " + num(curFee) + "/7วัน");
     return '<button type="button" class="pvpFloatBubble ' + (owned ? "isHired" : (sc.isDark ? "buffBubble" : "actionBubble")) + '" style="animation-delay:' + (idx * 0.16).toFixed(2) + 's" onclick="buySecretConnection(\'' + sc.id + '\')" ' + (owned || p.cash < sc.price ? "disabled" : "") + '>' +
       '<img src="' + esc(sc.img) + '" alt="">' +
       '<span><b>' + esc(sc.name) + '</b><small>' + esc(sc.trackName + " · " + sc.statLabel + darkNote + " · " + roleTag) + '</small><em>' + esc(emTxt) + '</em></span></button>';
@@ -1894,7 +1894,7 @@ function runSecretCrossDeal() {
   p.cash += pay;
   p.secretDealDay = p.day;
   p.luck = clamp((p.luck || 0) + 1);
-  p.note = "🔀 " + pick.dealName + " (ผ่าน " + pick.name + ") รับ +" + num(pay) + " KU¥ · 🎲 +1";
+  p.note = "🔀 " + pick.dealName + " (ผ่าน " + pick.name + ") รับ +" + num(pay) + " K$ · 🎲 +1";
   sound("coin");
   save();
   render();
@@ -1917,7 +1917,7 @@ function billSecretConnections() {
   }
   if (totalBill > 0) {
     p.cash -= totalBill;
-    p.note += (p.note ? " · " : "") + "🕶️ ค่าดูแลคอนเนคชั่นลับ (" + count + " แห่ง/รอบ 7 วัน) −" + num(totalBill) + " KU¥";
+    p.note += (p.note ? " · " : "") + "🕶️ ค่าดูแลคอนเนคชั่นลับ (" + count + " แห่ง/รอบ 7 วัน) −" + num(totalBill) + " K$";
   }
 }
 function calcSeverSecretCost(sc) {
@@ -1951,7 +1951,7 @@ function openSeverSecretModal() {
         const dis = p.cash < cost;
         return '<button type="button" class="pvpFloatBubble ' + (sc.isDark ? "buffBubble" : "actionBubble") + '" style="animation-delay:' + (idx * 0.16).toFixed(2) + 's" onclick="severSecretConnection(\'' + sc.id + '\')" ' + (dis ? "disabled" : "") + '>' +
           '<img src="' + esc(sc.img) + '" alt="">' +
-          '<span><b>❌ ลบ ' + esc(sc.name) + '</b><small>' + esc(reasons.join(" · ")) + '</small><em>' + num(cost) + ' KU¥</em></span></button>';
+          '<span><b>❌ ลบ ' + esc(sc.name) + '</b><small>' + esc(reasons.join(" · ")) + '</small><em>' + num(cost) + ' K$</em></span></button>';
       }).join("")
     : '<div class="pvpInfoCard" style="text-align:center;">คุณยังไม่มีคอนเนคชั่นลับถาวรที่ต้องตัดขาด</div>';
 
@@ -1982,7 +1982,7 @@ function severSecretConnection(id) {
     delete p.darkGuardBoost;
     p.guardStock = Math.max(0, Number(p.guardStock || 1) - 1);
   }
-  p.note = "🏛️ ใช้ใบสั่งตัดขาดพันธะลับ ลบ " + sc.name + " ออกถาวร (−" + num(cost) + " KU¥)";
+  p.note = "🏛️ ใช้ใบสั่งตัดขาดพันธะลับ ลบ " + sc.name + " ออกถาวร (−" + num(cost) + " K$)";
   sound("coin");
   save();
   render();
@@ -1999,7 +1999,7 @@ function openRepeatPrisonModal(peak, negCash) {
         '<strong style="color:#fca5a5;font-size:15px;">🚨 โทษผู้กระทำผิดซ้ำ (โดนจับครั้งที่ ' + (p.arrests || 3) + ')</strong>' +
         '<div style="font-size:12.5px;color:#f1f5f9;margin-top:6px;line-height:1.55;">' +
           '• <b>⛓️ จำคุกเพิ่มวัน:</b> +20 วัน (ข้ามมาวันที่ <b>' + p.day + '</b>)<br>' +
-          '• <b>💸 ยึดทรัพย์ติดลบ:</b> เงินสดติดลบ <b style="color:#f87171;">' + num(negCash) + ' KU¥</b> (50% จากเงินสูงสุดที่เคยหาได้ ' + num(peak) + ' KU¥)<br>' +
+          '• <b>💸 ยึดทรัพย์ติดลบ:</b> เงินสดติดลบ <b style="color:#f87171;">' + num(negCash) + ' K$</b> (50% จากเงินสูงสุดที่เคยหาได้ ' + num(peak) + ' K$)<br>' +
           '• <b>💎 แช่แข็งมั่งคั่ง:</b> ค่ามั่งคั่งไม่ขึ้นเลยเป็นเวลา <b>' + freezeDays + ' วัน</b> (ถึงวันที่ ' + (p.wealthFreezeUntil || p.day + 10) + ')<br>' +
           '• <b>⚠️ เสี่ยงพุ่ง ×2 เท่า:</b> ค่าเสี่ยงเพิ่มขึ้น 1 เท่าเป็นระยะเวลาอย่างน้อย <b>' + doubleDays + ' วัน</b> (ถึงวันที่ ' + (p.riskDoubleUntil || p.day + 15) + ')' +
         '</div>' +
@@ -2174,8 +2174,8 @@ function maybeShowCurrencyNotice() {
     "💴 แนะนำหน่วยเงินในเกม (วันที่ " + p.day + "/3)",
     '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(12,18,38,.72),rgba(8,12,26,.94)),url(\'assets/pvp/room_corp.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:14px;border:2px solid #fde047;text-align:center;">' +
       '<div style="font-size:38px;margin-bottom:6px;">💴</div>' +
-      '<div style="display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(253,224,71,.16);border:1.5px solid #fde047;color:#fde68a;font-size:16px;font-weight:900;margin-bottom:10px;">KU¥ = กะลา ยูไนเต็ด เยน (หน่วยการเงิน)</div>' +
-      '<p style="margin:0 0 12px;font-size:13px;color:#e2e8f0;line-height:1.5;"><b>KU¥</b> คือหน่วยเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเมืองกะลาแลนด์</p>' +
+      '<div style="display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(253,224,71,.16);border:1.5px solid #fde047;color:#fde68a;font-size:16px;font-weight:900;margin-bottom:10px;">K$ = หน่วยค่าเงินของเกมกะลาแลนด์</div>' +
+      '<p style="margin:0 0 12px;font-size:13px;color:#e2e8f0;line-height:1.5;"><b>K$</b> คือหน่วยค่าเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเกมกะลาแลนด์</p>' +
       button("เข้าใจแล้ว · ลุยต่อเลย!", "modal.close()", false, "gold") +
     '</div>'
   );

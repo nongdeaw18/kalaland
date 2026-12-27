@@ -261,7 +261,7 @@ function eventOptions(){
   const cost=wifeHuntLawyerCost();
   out=[
    [choices[0][0], choices[0][1]+(p.armor?" (มีบอดี้การ์ด)":hasInfluencerForVenue()?" (มีผู้มีอิทธิพล)":" (ต้องมีบอดี้การ์ด/ผู้มีอิทธิพล ระดับ "+((p.venue||0)+1)+"+)"), 0, ...choices[0].slice(3)],
-   [choices[1][0], choices[1][1]+" ("+num(cost)+" KU¥)", -cost, ...choices[1].slice(3)],
+   [choices[1][0], choices[1][1]+" ("+num(cost)+" K$)", -cost, ...choices[1].slice(3)],
    choices[2]
   ];
  }else if(p.ev==="audit"&&p.accountant){
@@ -507,27 +507,27 @@ function advance(awake = false, locked = false) {
   p.readNight = false;
   p.ofPosted = false;
   p.fainted=false;
-  p.note = salary ? "รับค่าประจำร้าน +"+num(salary)+" KU¥" : "";
+  p.note = salary ? "รับค่าประจำร้าน +"+num(salary)+" K$" : "";
   p.lastDailyCosts = "";
   if (!locked) {
     const parts = [];
     if (!p.life?.house) {
       const dorm = dailyDormCost();
       p.cash -= dorm;
-      parts.push("🏠 ค่าหอพัก −" + num(dorm) + " KU¥");
+      parts.push("🏠 ค่าหอพัก −" + num(dorm) + " K$");
     }
     const personal = dailyPersonalCost();
     p.cash -= personal;
-    parts.push("🍱 ค่ากินอยู่ −" + num(personal) + " KU¥");
+    parts.push("🍱 ค่ากินอยู่ −" + num(personal) + " K$");
     const child = dailyChildCost();
     if (child > 0) {
       p.cash -= child;
-      parts.push("👶 ค่าเลี้ยงดูลูก −" + num(child) + " KU¥");
+      parts.push("👶 ค่าเลี้ยงดูลูก −" + num(child) + " K$");
     }
     const study = typeof dailyStudyCost === "function" ? dailyStudyCost() : 0;
     if (study > 0) {
       p.cash -= study;
-      parts.push("📚 ค่าเรียนรายวัน −" + num(study) + " KU¥");
+      parts.push("📚 ค่าเรียนรายวัน −" + num(study) + " K$");
     }
     p.lastDailyCosts = parts.join(" · ");
     p.note += (p.note ? " · " : "") + p.lastDailyCosts;
@@ -561,13 +561,13 @@ function advance(awake = false, locked = false) {
   if (p.onlyfans && !locked && !noWork() && !p.fainted && typeof ofDailyIncome === "function") {
     const ofPay = ofDailyIncome();
     p.cash += ofPay;
-    p.note += (p.note ? " · " : "") + "📸 ดาว OnlyFans +" + num(ofPay) + " KU¥";
+    p.note += (p.note ? " · " : "") + "📸 ดาว OnlyFans +" + num(ofPay) + " K$";
   }
   if (!locked && p.sugar && p.sugar.daysLeft > 0) {
     const sPay = Number(p.sugar.daily || 3500);
     p.cash += sPay;
     p.sugar.daysLeft -= 1;
-    p.note += (p.note ? " · " : "") + "💎 " + (p.sugar.name || "Sugar Daddy") + " โอนค่าเลี้ยงดู +" + num(sPay) + " KU¥" + (p.sugar.daysLeft > 0 ? " (เหลือ " + p.sugar.daysLeft + " วัน)" : " (ครบสัญญาแล้ว)");
+    p.note += (p.note ? " · " : "") + "💎 " + (p.sugar.name || "Sugar Daddy") + " โอนค่าเลี้ยงดู +" + num(sPay) + " K$" + (p.sugar.daysLeft > 0 ? " (เหลือ " + p.sugar.daysLeft + " วัน)" : " (ครบสัญญาแล้ว)");
     if (p.sugar.daysLeft <= 0) delete p.sugar;
   }
   if (!locked && typeof billSecretConnections === "function") billSecretConnections();
@@ -585,7 +585,7 @@ function advance(awake = false, locked = false) {
     if (p.day >= p.loan.dueDay) {
       if (p.cash >= p.loan.debt) {
         p.cash -= p.loan.debt;
-        p.note += (p.note ? " · " : "") + lender + " หักหนี้ครบ " + num(p.loan.debt) + " KU¥";
+        p.note += (p.note ? " · " : "") + lender + " หักหนี้ครบ " + num(p.loan.debt) + " K$";
         delete p.loan;
       } else if (p.day > 20) {
         p.done = 8;
@@ -625,7 +625,7 @@ function catchUp() {
     n++;
   }
   if (n && !p.done) p.note = "ผ่านไป " + n + " วัน · " + p.note;
-  if(n>1&&!p.done&&p.seatTotal>previous)p.note="ผ่านไป "+n+" วัน • ค่าประจำร้าน +"+num(p.seatTotal-previous)+" KU¥";
+  if(n>1&&!p.done&&p.seatTotal>previous)p.note="ผ่านไป "+n+" วัน • ค่าประจำร้าน +"+num(p.seatTotal-previous)+" K$";
   return n;
 }
 function strike() {
@@ -658,7 +658,7 @@ function act(i) {
   delete p.eventTrack;
   p.cash += m;
   p.risk = clamp(p.risk + r);
-  p.note = label + " · " + (m >= 0 ? "+" : "") + num(m) + " KU¥";
+  p.note = label + " · " + (m >= 0 ? "+" : "") + num(m) + " K$";
   [a, b, c, d].forEach((v, j) => {
     let k = ["energy", "iq", "luck", "beauty"][j];
     p[k] = clamp(p[k] + v);
@@ -703,10 +703,10 @@ function draw(i) {
   p.note =
     "🎟️ " +
     (win
-      ? "ถูกรางวัล ×" + win + (luckBonusMult > 1 ? " (โบนัสดวงดี!)" : "") + " รับ " + num(prize) + " KU¥"
+      ? "ถูกรางวัล ×" + win + (luckBonusMult > 1 ? " (โบนัสดวงดี!)" : "") + " รับ " + num(prize) + " K$"
       : "ไม่ถูกรางวัล (🎲 " + luckVal + ")") +
     " · ค่าสลาก " +
-    num(cost) + " KU¥";
+    num(cost) + " K$";
   render();
   sound(win ? "lottery" : "tap");
   show("🎟️ ผลรางวัล", "<h2>" + p.note + "</h2>");

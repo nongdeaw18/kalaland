@@ -115,7 +115,7 @@ function openFitnessModal() {
         esc(stats) +
         (g.oncePerDay ? " · วันละ 1 ครั้ง" : "") +
         "</small></div>" +
-        button(Number(g.price || 0) > 0 ? num(g.price) + " KU¥" : "ฟรี", "runGymProgram(" + idx + ")", locked, "gold") +
+        button(Number(g.price || 0) > 0 ? num(g.price) + " K$" : "ฟรี", "runGymProgram(" + idx + ")", locked, "gold") +
         "</div>"
       );
     })
@@ -132,7 +132,7 @@ function openFitnessModal() {
       p.beauty +
       "</strong><small>💰 " +
       num(p.cash) +
-      " KU¥ • " +
+      " K$ • " +
       (p.trained ? "✅ วันนี้ฝึกฟิตเนสแล้ว" : "พร้อมฝึกฟิตเนส") +
       "</small></div></div>" +
       '<div class="actList">' +
@@ -150,7 +150,7 @@ function runGymProgram(idx) {
   p.cash -= cost;
   applyStatDelta(g);
   if (g.oncePerDay) p.trained = true;
-  p.note = (g.icon || "🏋️") + " " + g.name + (cost ? " −" + num(cost) + " KU¥" : "") + (formatStatTags(g) ? " · " + formatStatTags(g) : "");
+  p.note = (g.icon || "🏋️") + " " + g.name + (cost ? " −" + num(cost) + " K$" : "") + (formatStatTags(g) ? " · " + formatStatTags(g) : "");
   sound("coin");
   check();
   render();
@@ -174,7 +174,7 @@ function openClinicModal() {
     const img = g.img || CLINIC_NPCS[idx % CLINIC_NPCS.length];
     return '<button type="button" class="pvpFloatBubble buffBubble" style="animation-delay:' + (idx * 0.16).toFixed(2) + 's" onclick="runClinicProgram(' + idx + ')" ' + (locked ? "disabled" : "") + '>' +
       '<img src="' + esc(img) + '" alt="">' +
-      '<span><b>' + esc((g.icon || "✨") + " " + g.name) + '</b><small>' + esc(stats) + '</small><em>' + (cost > 0 ? num(cost) + " KU¥" : "ฟรี") + '</em></span></button>';
+      '<span><b>' + esc((g.icon || "✨") + " " + g.name) + '</b><small>' + esc(stats) + '</small><em>' + (cost > 0 ? num(cost) + " K$" : "ฟรี") + '</em></span></button>';
   }).join("");
 
   const gymCards = gymList.map((g, idx) => {
@@ -184,7 +184,7 @@ function openClinicModal() {
     const img = g.img || GYM_NPCS[idx % GYM_NPCS.length];
     return '<button type="button" class="pvpFloatBubble actionBubble" style="animation-delay:' + ((idx + 2) * 0.16).toFixed(2) + 's" onclick="runGymProgram(' + idx + ')" ' + (locked ? "disabled" : "") + '>' +
       '<img src="' + esc(img) + '" alt="">' +
-      '<span><b>' + esc((g.icon || "🏋️") + " " + g.name) + '</b><small>' + esc(stats) + (g.oncePerDay ? " · วันละ 1 ครั้ง" : "") + '</small><em>' + (cost > 0 ? num(cost) + " KU¥" : "ฟรี") + '</em></span></button>';
+      '<span><b>' + esc((g.icon || "🏋️") + " " + g.name) + '</b><small>' + esc(stats) + (g.oncePerDay ? " · วันละ 1 ครั้ง" : "") + '</small><em>' + (cost > 0 ? num(cost) + " K$" : "ฟรี") + '</em></span></button>';
   }).join("");
 
   show(
@@ -207,7 +207,7 @@ function runClinicProgram(idx) {
   if (p.cash < cost) return;
   p.cash -= cost;
   applyStatDelta(g);
-  p.note = (g.icon || "🏥") + " " + g.name + (cost ? " −" + num(cost) + " KU¥" : "") + (formatStatTags(g) ? " · " + formatStatTags(g) : "");
+  p.note = (g.icon || "🏥") + " " + g.name + (cost ? " −" + num(cost) + " K$" : "") + (formatStatTags(g) ? " · " + formatStatTags(g) : "");
   sound("coin");
   check();
   render();
@@ -242,7 +242,7 @@ function _legacyMinigameHubDisabled() {
       num(bac.minBet) +
       "–" +
       num(bac.maxBet) +
-      " KU¥ · ผู้เล่น ×" +
+      " K$ · ผู้เล่น ×" +
       bac.playerMult +
       " · เจ้ามือ ×" +
       bac.bankerMult +
@@ -259,7 +259,7 @@ function _legacyMinigameHubDisabled() {
       '<div class="actInfo"><strong>' +
       esc(m.name) +
       "</strong><small>" +
-      esc(m.desc || ("ค่าเล่น " + num(m.cost) + " KU¥ · โอกาสชนะ " + m.winChance + "% · ชนะ ×" + m.winMult)) +
+      esc(m.desc || ("ค่าเล่น " + num(m.cost) + " K$ · โอกาสชนะ " + m.winChance + "% · ชนะ ×" + m.winMult)) +
       "</small></div>" +
       button("เปิดเกม", "openCustomMinigame('" + esc(m.id) + "')", false, "gold") +
       "</div>";
@@ -268,7 +268,7 @@ function _legacyMinigameHubDisabled() {
     "🎮 โซนมินิเกม",
     '<div class="meet">💰 ' +
       num(p.cash) +
-      " KU¥ · 🎲 " +
+      " K$ · 🎲 " +
       p.luck +
       " · ❤️ " +
       p.energy +
@@ -322,13 +322,13 @@ function openBaccarat() {
     '<div class="bacTable"' +
       bgStyle +
       ">" +
-      '<div class="bacStatus">💰 ' + num(p.cash) + " KU¥ · ❤️ " + p.energy + " · 🎲 " + p.luck + "</div>" +
+      '<div class="bacStatus">💰 ' + num(p.cash) + " K$ · ❤️ " + p.energy + " · 🎲 " + p.luck + "</div>" +
       tableHtml +
       "</div>" +
       '<div class="chipRow">' +
-      chips.map((v) => button(num(v) + " KU¥", "setBacBet(" + v + ")", false, _bacBet === v ? "gold" : "")).join("") +
+      chips.map((v) => button(num(v) + " K$", "setBacBet(" + v + ")", false, _bacBet === v ? "gold" : "")).join("") +
       "</div>" +
-      '<label class="row">ยอดเดิมพัน (' + num(bac.minBet) + "–" + num(bac.maxBet) + ' KU¥)<input type="number" min="' + bac.minBet + '" max="' + bac.maxBet + '" value="' + _bacBet + '" onchange="setBacBet(this.value)"></label>' +
+      '<label class="row">ยอดเดิมพัน (' + num(bac.minBet) + "–" + num(bac.maxBet) + ' K$)<input type="number" min="' + bac.minBet + '" max="' + bac.maxBet + '" value="' + _bacBet + '" onchange="setBacBet(this.value)"></label>' +
       '<div class="bacActions">' +
       button("🔵 ผู้เล่น<small>×" + bac.playerMult + "</small>", "playBaccarat('player')", cantPlay, "bacBlue") +
       button("🟢 เสมอ<small>×" + bac.tieMult + "</small>", "playBaccarat('tie')", cantPlay, "bacGreen") +
@@ -405,8 +405,8 @@ function playBaccarat(pick) {
   }
   const sideLabel = { player: "ผู้เล่น", banker: "เจ้ามือ", tie: "เสมอ" };
   const msg = won
-    ? "🎉 แจ็กพอต 1%! ออก" + sideLabel[winner] + " รับ +" + num(payout) + " KU¥ (กำไร " + num(payout - bet) + " KU¥)"
-    : "💸 เจ้ามือรับกิน! ออก" + sideLabel[winner] + " เสีย −" + num(bet) + " KU¥";
+    ? "🎉 แจ็กพอต 1%! ออก" + sideLabel[winner] + " รับ +" + num(payout) + " K$ (กำไร " + num(payout - bet) + " K$)"
+    : "💸 เจ้ามือรับกิน! ออก" + sideLabel[winner] + " เสีย −" + num(bet) + " K$";
   _bacLast = { pCards, bCards, pScore, bScore, winner, won, msg };
   p.note = "🃏 บาคาร่า · " + msg;
   sound(won ? "lottery" : "alert");
@@ -434,13 +434,13 @@ function openCustomMinigame(id) {
       ">" +
       (m.img ? '<img class="bannerArt" src="' + esc(m.img) + '" alt="">' : '<div class="actIcon lg">' + esc(m.icon || "🎮") + "</div>") +
       '<div class="bannerMeta"><strong>' + esc(m.name) + "</strong><small>" + esc(m.desc || "") + "</small></div></div>" +
-      '<div class="meet">💰 เงินสด ' + num(p.cash) + " KU¥ · ค่าเล่น " + (cost ? num(cost) + " KU¥" : "ฟรี") + "<br>" +
+      '<div class="meet">💰 เงินสด ' + num(p.cash) + " K$ · ค่าเล่น " + (cost ? num(cost) + " K$" : "ฟรี") + "<br>" +
       "🎯 โอกาสชนะ " + Number(m.winChance || 0) + "% · รางวัลเงิน ×" + Number(m.winMult || 0) +
       (winStats ? "<br>🏆 ชนะ: " + esc(winStats) : "") +
       (loseStats ? "<br>💥 แพ้: " + esc(loseStats) : "") +
       "</div>" +
       (res ? '<div class="bacOutcome ' + (res.won ? "win" : "lose") + '">' + esc(res.msg) + "</div>" : "") +
-      button("🎲 เล่นเลย" + (cost ? " · " + num(cost) + " KU¥" : ""), "playCustomMinigame('" + esc(id) + "')", p.cash < cost, "gold") +
+      button("🎲 เล่นเลย" + (cost ? " · " + num(cost) + " K$" : ""), "playCustomMinigame('" + esc(id) + "')", p.cash < cost, "gold") +
       button("‹ กลับโซนมินิเกม", "openMinigameHub()")
   );
 }
@@ -458,10 +458,10 @@ function playCustomMinigame(id) {
     const prize = Math.round(cost * Number(m.winMult || 0));
     p.cash += prize;
     applyStatDelta({ energy: m.winEnergy, beauty: m.winBeauty, iq: m.winIq, luck: m.winLuck, risk: m.winRisk });
-    msg = "🎉 ชนะ " + m.name + "!" + (prize ? " รับ +" + num(prize) + " KU¥" : "");
+    msg = "🎉 ชนะ " + m.name + "!" + (prize ? " รับ +" + num(prize) + " K$" : "");
   } else {
     applyStatDelta({ energy: m.loseEnergy, risk: m.loseRisk });
-    msg = "😅 พลาดโอกาสใน " + m.name + (cost ? " เสีย −" + num(cost) + " KU¥" : "");
+    msg = "😅 พลาดโอกาสใน " + m.name + (cost ? " เสีย −" + num(cost) + " K$" : "");
   }
   _customMgResult[id] = { won, msg };
   p.note = (m.icon || "🎮") + " " + msg;
@@ -626,8 +626,8 @@ function venuesAdmin(d, f, box) {
       return box(
         "ระดับ " + (j + 1) + " · " + name,
         f("ชื่อสถานที่", "places." + j, name) +
-          f("ค่าประจำร้าน/วัน (KU¥)", "venuePay." + j, d.venuePay[j] ?? dailyPay[j]) +
-          f("ค่าเดินทางพื้นฐาน (KU¥)", "venueFare." + j, d.venueFare[j] ?? (j === 0 ? 150 : 200 + j * 150)) +
+          f("ค่าประจำร้าน/วัน (K$)", "venuePay." + j, d.venuePay[j] ?? dailyPay[j]) +
+          f("ค่าเดินทางพื้นฐาน (K$)", "venueFare." + j, d.venueFare[j] ?? (j === 0 ? 150 : 200 + j * 150)) +
           imgField("รูปการ์ดสถานที่ (URL/อัปโหลด)", "venueMedia." + j + ".img", m.img) +
           imgField("รูปพื้นหลังฉาก (URL/อัปโหลด)", "venueMedia." + j + ".bg", m.bg)
       );
@@ -641,12 +641,12 @@ function venuesAdmin(d, f, box) {
         button("🗑 ลบสถานที่", "deleteCustomVenue(" + j + ")", false, "danger") +
           f("เปิดใช้งาน", pfx + "enabled", v.enabled !== false) +
           f("ชื่อสถานที่", pfx + "name", v.name) +
-          f("ค่าประจำร้าน/วัน (KU¥)", pfx + "pay", v.pay) +
-          f("ค่าเดินทาง (KU¥)", pfx + "fare", v.fare) +
+          f("ค่าประจำร้าน/วัน (K$)", pfx + "pay", v.pay) +
+          f("ค่าเดินทาง (K$)", pfx + "fare", v.fare) +
           f("สวยขั้นต่ำ", pfx + "reqBeauty", v.reqBeauty) +
           f("ฉลาดขั้นต่ำ", pfx + "reqIq", v.reqIq) +
           f("อดทนขั้นต่ำ", pfx + "reqEnergy", v.reqEnergy) +
-          f("เงินขั้นต่ำ (KU¥)", pfx + "reqCash", v.reqCash) +
+          f("เงินขั้นต่ำ (K$)", pfx + "reqCash", v.reqCash) +
           f("คลาสขั้นต่ำ (1–5)", pfx + "reqTier", v.reqTier) +
           imgField("รูปการ์ดสถานที่ (URL/อัปโหลด)", pfx + "img", v.img) +
           imgField("รูปพื้นหลังฉาก (URL/อัปโหลด)", pfx + "bg", v.bg)
@@ -704,7 +704,7 @@ function itemsAdmin(d, f, box) {
           '<label class="row">ประเภท<select data-field="' + pfx + 'kind"><option value="dress" ' + (it.kind !== "acc" ? "selected" : "") + '>ชุดแฟชั่น</option><option value="acc" ' + (it.kind === "acc" ? "selected" : "") + ">เครื่องประดับ</option></select></label>" +
           f("ชื่อ", pfx + "name", it.name) +
           f("คำอธิบาย", pfx + "desc", it.desc || "") +
-          f("ราคา (KU¥)", pfx + "price", it.price) +
+          f("ราคา (K$)", pfx + "price", it.price) +
           f("✨ สวย +/-", pfx + "beauty", it.beauty || 0) +
           f("❤️ อดทน +/-", pfx + "energy", it.energy || 0) +
           f("🧠 ฉลาด +/-", pfx + "iq", it.iq || 0) +
@@ -724,7 +724,7 @@ function itemsAdmin(d, f, box) {
       return box(
         (j < 6 ? "👗 " : "💍 ") + s,
         f("ชื่อ", "items." + j, s) +
-          f("ราคา (KU¥)", "prices." + j, d.prices[j]) +
+          f("ราคา (K$)", "prices." + j, d.prices[j]) +
           imgField("รูปสินค้า (URL/อัปโหลด)", "itemMedia." + j + ".img", m.img) +
           (j < 6 ? imgField("รูปตัวละครเมื่อสวมชุดนี้ (ไม่บังคับ)", "itemMedia." + j + ".charImg", m.charImg) : "") +
           f("เสียงตอนซื้อ (URL/Data)", "itemMedia." + j + ".sound", m.sound || "") +
@@ -830,7 +830,7 @@ function gymAdmin(d, f, box) {
           f("เปิดใช้งาน", pfx + "enabled", g.enabled !== false) +
           f("ชื่อคอร์ส", pfx + "name", g.name) +
           f("ไอคอน", pfx + "icon", g.icon || "🏋️") +
-          f("ราคา (KU¥)", pfx + "price", g.price || 0) +
+          f("ราคา (K$)", pfx + "price", g.price || 0) +
           f("จำกัดวันละ 1 ครั้ง", pfx + "oncePerDay", !!g.oncePerDay) +
           f("❤️ อดทน +/-", pfx + "energy", g.energy || 0) +
           f("✨ สวย +/-", pfx + "beauty", g.beauty || 0) +
@@ -895,7 +895,7 @@ function clinicAdmin(d, f, box) {
           f("เปิดใช้งาน", pfx + "enabled", g.enabled !== false) +
           f("ชื่อแพ็กเกจ", pfx + "name", g.name) +
           f("ไอคอน", pfx + "icon", g.icon || "🏥") +
-          f("ราคา (KU¥)", pfx + "price", g.price || 0) +
+          f("ราคา (K$)", pfx + "price", g.price || 0) +
           f("✨ สวย +/-", pfx + "beauty", g.beauty || 0) +
           f("❤️ อดทน +/-", pfx + "energy", g.energy || 0) +
           f("🧠 ฉลาด +/-", pfx + "iq", g.iq || 0) +
@@ -1019,7 +1019,7 @@ function minigamesAdmin(d, f, box) {
   d.customMinigames ??= [];
   const lottoBox = box(
     "🎟️ มินิเกมหวยลุ้นโชค",
-    d.tickets.map((v, j) => f("ราคาสลาก " + (j + 1) + " (KU¥)", "tickets." + j, v)).join("") +
+    d.tickets.map((v, j) => f("ราคาสลาก " + (j + 1) + " (K$)", "tickets." + j, v)).join("") +
       imgField("รูปประกอบหวย", "minigameMedia.lottoImg", d.minigameMedia.lottoImg) +
       imgField("พื้นหลังหน้าหวย", "minigameMedia.lottoBg", d.minigameMedia.lottoBg) +
       button("ตั้งค่าโอกาส RNG", "dash(0)")
@@ -1028,8 +1028,8 @@ function minigamesAdmin(d, f, box) {
     "🃏 มินิเกมบาคาร่า (Baccarat)",
     button("▶ ทดลองเล่นบาคาร่า", "previewActivity('baccarat')", false, "gold") +
       f("เปิดใช้งานบาคาร่า", "baccarat.enabled", d.baccarat.enabled !== false) +
-      f("เดิมพันขั้นต่ำ (KU¥)", "baccarat.minBet", d.baccarat.minBet) +
-      f("เดิมพันสูงสุด (KU¥)", "baccarat.maxBet", d.baccarat.maxBet) +
+      f("เดิมพันขั้นต่ำ (K$)", "baccarat.minBet", d.baccarat.minBet) +
+      f("เดิมพันสูงสุด (K$)", "baccarat.maxBet", d.baccarat.maxBet) +
       f("ตัวคูณฝั่งผู้เล่น (Player)", "baccarat.playerMult", d.baccarat.playerMult) +
       f("ตัวคูณฝั่งเจ้ามือ (Banker)", "baccarat.bankerMult", d.baccarat.bankerMult) +
       f("ตัวคูณออกเสมอ (Tie)", "baccarat.tieMult", d.baccarat.tieMult) +
@@ -1056,7 +1056,7 @@ function minigamesAdmin(d, f, box) {
           f("ชื่อมินิเกม", pfx + "name", m.name) +
           f("ไอคอน", pfx + "icon", m.icon || "🎮") +
           f("คำอธิบาย", pfx + "desc", m.desc || "") +
-          f("ค่าเข้าเล่น (KU¥)", pfx + "cost", m.cost || 0) +
+          f("ค่าเข้าเล่น (K$)", pfx + "cost", m.cost || 0) +
           f("โอกาสชนะ (%)", pfx + "winChance", m.winChance || 0) +
           f("ตัวคูณเงินเมื่อชนะ", pfx + "winMult", m.winMult || 0) +
           f("ชนะ: ❤️ อดทน +/-", pfx + "winEnergy", m.winEnergy || 0) +
@@ -1117,7 +1117,7 @@ function helpersAdmin(d, f, box) {
   const baseBox = box(
     "🛡 ไอเทมช่วยเหลือพื้นฐาน",
     f("เกราะบอดี้การ์ดลดเหตุร้าย (%)", "armor", d.armor) +
-      f("ค่าจ้างสำนักงานบัญชี (KU¥)", "rules.accountantPrice", d.rules?.accountantPrice ?? 25000) +
+      f("ค่าจ้างสำนักงานบัญชี (K$)", "rules.accountantPrice", d.rules?.accountantPrice ?? 25000) +
       f("สำนักงานบัญชีลดเสี่ยง (%)", "rules.accountantRisk", d.rules?.accountantRisk ?? 15) +
       imgField("รูปทนายความ", "helperMedia.0", d.helperMedia[0]) +
       imgField("รูปสำนักงานบัญชี", "helperMedia.1", d.helperMedia[1]) +
@@ -1136,7 +1136,7 @@ function helpersAdmin(d, f, box) {
           f("เปิดใช้งาน", pfx + "enabled", h.enabled !== false) +
           f("ชื่อไอเทม", pfx + "name", h.name) +
           f("คำอธิบาย", pfx + "desc", h.desc || "") +
-          f("ราคา (KU¥)", pfx + "price", h.price || 0) +
+          f("ราคา (K$)", pfx + "price", h.price || 0) +
           f("ซื้อซ้ำได้", pfx + "repeatable", !!h.repeatable) +
           f("❤️ อดทน +/-", pfx + "energy", h.energy || 0) +
           f("✨ สวย +/-", pfx + "beauty", h.beauty || 0) +
@@ -1258,7 +1258,7 @@ function runCustomSleep(id) {
   p.cash -= cost;
   applyStatDelta(act);
   if (act.oncePerDay) p.sleepDone[id] = p.day;
-  p.note = (act.icon || "🌙") + " " + act.name + (cost ? " −" + num(cost) + " KU¥" : "") + (formatStatTags(act) ? " · " + formatStatTags(act) : "");
+  p.note = (act.icon || "🌙") + " " + act.name + (cost ? " −" + num(cost) + " K$" : "") + (formatStatTags(act) ? " · " + formatStatTags(act) : "");
   sound("coin");
   check();
   render();
@@ -1316,7 +1316,7 @@ function submitRedeemCode(raw) {
   const cashAdd = Number(found.cash || 0);
   if (cashAdd) p.cash += cashAdd;
   applyStatDelta(found);
-  const rewardText = [cashAdd ? "💰 +" + num(cashAdd) + " KU¥" : "", formatStatTags(found)].filter(Boolean).join(" · ") || "รางวัลพิเศษ";
+  const rewardText = [cashAdd ? "💰 +" + num(cashAdd) + " K$" : "", formatStatTags(found)].filter(Boolean).join(" · ") || "รางวัลพิเศษ";
   p.note = "🎁 รับโค้ด " + code + " · " + rewardText;
   sound("lottery");
   check();
@@ -1367,7 +1367,7 @@ function sleepAdmin(d, f, box) {
           f("เปิดใช้งาน", pfx + "enabled", a.enabled !== false) +
           f("ชื่อกิจกรรม", pfx + "name", a.name) +
           f("ไอคอน", pfx + "icon", a.icon || "🌙") +
-          f("ค่าใช้จ่าย (KU¥)", pfx + "price", a.price || 0) +
+          f("ค่าใช้จ่าย (K$)", pfx + "price", a.price || 0) +
           f("จำกัดวันละ 1 ครั้ง", pfx + "oncePerDay", a.oncePerDay !== false) +
           f("❤️ อดทน +/-", pfx + "energy", a.energy || 0) +
           f("✨ สวย +/-", pfx + "beauty", a.beauty || 0) +
@@ -1422,7 +1422,7 @@ function coursesAdmin(d, f, box) {
       .map(
         (name, j) =>
           f("ชื่อวิชา #" + (j + 1), "courseNames." + j, d.courseNames[j] ?? name) +
-          f("ค่าเรียน #" + (j + 1) + " (KU¥)", "courseFees." + j, d.courseFees[j] ?? fees[j])
+          f("ค่าเรียน #" + (j + 1) + " (K$)", "courseFees." + j, d.courseFees[j] ?? fees[j])
       )
       .join("")
   );
@@ -1435,7 +1435,7 @@ function coursesAdmin(d, f, box) {
           f("เปิดใช้งาน", pfx + "enabled", c.enabled !== false) +
           f("ชื่อคอร์ส", pfx + "name", c.name) +
           f("ไอคอน", pfx + "icon", c.icon || "📚") +
-          f("ค่าเรียน (KU¥)", pfx + "fee", c.fee || 0) +
+          f("ค่าเรียน (K$)", pfx + "fee", c.fee || 0) +
           f("ใช้อดทน", pfx + "energyCost", c.energyCost ?? 6) +
           f("🧠 ฉลาด +", pfx + "iq", c.iq || 0) +
           f("✨ สวย +/-", pfx + "beauty", c.beauty || 0) +
@@ -1484,11 +1484,11 @@ function loanOfAdmin(d, f, box) {
   const loanBox = box(
     "💸 ตั้งค่ากู้นอกระบบ & แก๊งทวงหนี้",
     f("เปิดระบบกู้นอกระบบ", "loanConfig.enabled", d.loanConfig.enabled !== false) +
-      f("ยอดเงินที่กู้ได้ (KU¥)", "loanConfig.amount", d.loanConfig.amount) +
-      f("ยอดเงินที่ต้องคืน (KU¥)", "loanConfig.repay", d.loanConfig.repay) +
+      f("ยอดเงินที่กู้ได้ (K$)", "loanConfig.amount", d.loanConfig.amount) +
+      f("ยอดเงินที่ต้องคืน (K$)", "loanConfig.repay", d.loanConfig.repay) +
       f("จำนวนวันครบกำหนดคืน", "loanConfig.days", d.loanConfig.days) +
       f("เสี่ยงเพิ่มต่อวัน (%)", "loanConfig.dailyRisk", d.loanConfig.dailyRisk) +
-      f("เตือนเมื่อเงินต่ำกว่า (KU¥)", "loanConfig.triggerCash", d.loanConfig.triggerCash) +
+      f("เตือนเมื่อเงินต่ำกว่า (K$)", "loanConfig.triggerCash", d.loanConfig.triggerCash) +
       imgField("รูปพื้นหลังหน้ากู้นอกระบบ", "loanConfig.bg", d.loanConfig.bg) +
       button("＋ เพิ่มแก๊งทวงหนี้ใหม่", "addLoanGang()", false, "gold")
   );
@@ -1506,14 +1506,14 @@ function loanOfAdmin(d, f, box) {
   const ofBox = box(
     "📸 ตั้งค่าโหมดดาว OnlyFans",
     f("เปิดโหมดดาว OnlyFans", "onlyfansConfig.enabled", d.onlyfansConfig.enabled !== false) +
-      f("รายได้พื้นฐานต่อวัน (KU¥)", "onlyfansConfig.baseDaily", d.onlyfansConfig.baseDaily) +
-      f("รายได้ต่อผู้ติดตาม 1 คน (KU¥)", "onlyfansConfig.perSubRate", d.onlyfansConfig.perSubRate) +
-      f("โพสต์: รายได้ขั้นต่ำ (KU¥)", "onlyfansConfig.postMin", d.onlyfansConfig.postMin) +
-      f("โพสต์: รายได้สูงสุด (KU¥)", "onlyfansConfig.postMax", d.onlyfansConfig.postMax) +
+      f("รายได้พื้นฐานต่อวัน (K$)", "onlyfansConfig.baseDaily", d.onlyfansConfig.baseDaily) +
+      f("รายได้ต่อผู้ติดตาม 1 คน (K$)", "onlyfansConfig.perSubRate", d.onlyfansConfig.perSubRate) +
+      f("โพสต์: รายได้ขั้นต่ำ (K$)", "onlyfansConfig.postMin", d.onlyfansConfig.postMin) +
+      f("โพสต์: รายได้สูงสุด (K$)", "onlyfansConfig.postMax", d.onlyfansConfig.postMax) +
       f("โพสต์: ใช้อดทน", "onlyfansConfig.postEnergy", d.onlyfansConfig.postEnergy) +
       f("โพสต์: เพิ่มเสี่ยง (%)", "onlyfansConfig.postRisk", d.onlyfansConfig.postRisk) +
-      f("ไลฟ์สด: รายได้ขั้นต่ำ (KU¥)", "onlyfansConfig.liveMin", d.onlyfansConfig.liveMin) +
-      f("ไลฟ์สด: รายได้สูงสุด (KU¥)", "onlyfansConfig.liveMax", d.onlyfansConfig.liveMax) +
+      f("ไลฟ์สด: รายได้ขั้นต่ำ (K$)", "onlyfansConfig.liveMin", d.onlyfansConfig.liveMin) +
+      f("ไลฟ์สด: รายได้สูงสุด (K$)", "onlyfansConfig.liveMax", d.onlyfansConfig.liveMax) +
       f("ไลฟ์สด: ใช้อดทน", "onlyfansConfig.liveEnergy", d.onlyfansConfig.liveEnergy) +
       f("ไลฟ์สด: เพิ่มเสี่ยง (%)", "onlyfansConfig.liveRisk", d.onlyfansConfig.liveRisk) +
       imgField("รูปประกอบ OnlyFans", "onlyfansConfig.img", d.onlyfansConfig.img) +
@@ -1551,7 +1551,7 @@ function redeemAdmin(d, f, box) {
           f("เปิดใช้งาน", pfx + "enabled", rc.enabled !== false) +
           f("รหัสโค้ด (ตัวพิมพ์ใหญ่)", pfx + "code", rc.code) +
           f("คำอธิบายรางวัล", pfx + "desc", rc.desc || "") +
-          f("💰 แจกเงิน (KU¥)", pfx + "cash", rc.cash || 0) +
+          f("💰 แจกเงิน (K$)", pfx + "cash", rc.cash || 0) +
           f("❤️ อดทน +/-", pfx + "energy", rc.energy || 0) +
           f("✨ สวย +/-", pfx + "beauty", rc.beauty || 0) +
           f("🧠 ฉลาด +/-", pfx + "iq", rc.iq || 0) +

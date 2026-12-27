@@ -22,7 +22,7 @@ function healthShop(){
   const dis=off||p.cash<cost
   return '<button type="button" class="pvpFloatBubble '+(i===0||i===2?'buffBubble':'actionBubble')+'" style="animation-delay:'+(i*0.16).toFixed(2)+'s" onclick="careBuy('+i+')" '+(dis?'disabled':'')+'>'+
    '<img src="'+esc(CARE_NPCS[i%CARE_NPCS.length])+'" alt="">'+
-   '<span><b>'+esc(name)+'</b><small>'+esc(CARE_DESCS[i]||'')+'</small><em>'+num(cost)+' KU¥</em></span></button>'
+   '<span><b>'+esc(name)+'</b><small>'+esc(CARE_DESCS[i]||'')+'</small><em>'+num(cost)+' K$</em></span></button>'
  }).join('')
  show(
   '🩺 สุขภาพและการป้องกัน',

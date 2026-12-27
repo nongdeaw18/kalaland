@@ -99,10 +99,10 @@ const duels = (() => {
       bg: "assets/pvp/act_bribe.jpg",
       winBg: "assets/pvp/win_bribe.jpg",
       loseBg: "assets/pvp/lose_bribe.jpg",
-      statHint: "💰 เงินสด KU¥ · 🤝 Connection",
+      statHint: "💰 เงินสด K$ · 🤝 Connection",
       bubbleText: "กระเป๋าใบนี้วางบนโต๊ะเมื่อไหร่ เอกสารโอนสิทธิ์ผ่านฉลุยภายในคืนเดียว... แค่ต้องระวังโดนล่อซื้อ",
       battleLines: [
-        "💼 เปิดกระเป๋าเงินสด KU¥ วางบนโต๊ะเจรจาลับ...",
+        "💼 เปิดกระเป๋าเงินสด K$ วางบนโต๊ะเจรจาลับ...",
         "🤝 ยื่นซองใต้โต๊ะให้คนวงในเร่งอนุมัติโอนสิทธิ์กิจการ!",
         "🚨 ลุ้นนาทีประทับตรา — ผ่านฉลุยหรือเป็นกับดักล่อซื้อ?!"
       ],
@@ -151,7 +151,7 @@ const duels = (() => {
       bg: "assets/pvp/act_smear.jpg",
       winBg: "assets/pvp/win_smear.jpg",
       loseBg: "assets/pvp/lose_smear.jpg",
-      statHint: "✨ เสน่ห์ · 💰 KU¥ · สื่อช่วยบวก",
+      statHint: "✨ เสน่ห์ · 💰 K$ · สื่อช่วยบวก",
       bubbleText: "นักข่าวกับเพจปั่นกระแสพร้อมหน้าเวทีแล้ว กดปล่อยข่าวเมื่อไหร่ทัวร์ลงจนมันต้องขายกิจการหนี",
       battleLines: [
         "📰 กองทัพกล้องและไมค์จุดกระแสข่าวฉาวถล่มคู่แข่งทั้งเมือง!",
@@ -216,7 +216,7 @@ const duels = (() => {
       cost: 3200,
       atkBonus: 10,
       defBonus: 12,
-      atkDesc: "+10% โอกาสชนะ · ลดค่าปรับ KU¥ 50%",
+      atkDesc: "+10% โอกาสชนะ · ลดค่าปรับ K$ 50%",
       defDesc: "+12% ป้องกันเมือง · ฟ้องสวนเรียกค่าชดเชยเพิ่ม",
       fineMitigate: 0.5,
     },
@@ -258,7 +258,7 @@ const duels = (() => {
       cost: 4200,
       atkBonus: 16,
       defBonus: 16,
-      atkDesc: "+16% โอกาสชนะ · แย่ง KU¥ เพิ่ม +25%",
+      atkDesc: "+16% โอกาสชนะ · แย่ง K$ เพิ่ม +25%",
       defDesc: "+16% ป้องกันเมือง · ชนแผนกำจัดเด็ดขาด",
       lootBonus: 0.25,
     },
@@ -270,7 +270,7 @@ const duels = (() => {
     seduce: ["นักหว่านเสน่ห์มือใหม่", "นางพญาห้องลับ", "จอมลวงใจวีไอพี", "เสน่ห์พิฆาต", "ราชินีกลืนกิจการ", "จักรพรรดิเสน่หาครองเมือง"],
     mole: ["มือแงะข้อมูลข้างถนน", "สายข่าวเงา", "นักเจาะระบบลับ", "จอมบงการเงา", "สถาปนิกเงามืด", "ปรมาจารย์หนอนบ่อนไส้"],
     blackmail: ["นักแฉขาจร", "มือเก็บภาพลับ", "เจ้าพ่อคลังคลิป", "เจ้าพ่อแฉทะลุจอ", "ผู้กุมความลับทั้งเมือง", "ราชันย์แบล็กเมล์ไร้เงา"],
-    bribe: ["เด็กเดินซอง", "นายหน้าวิ่งเต้น", "เสี่ยโต๊ะเจรจา", "นายทุนซื้อทุกโต๊ะ", "เจ้าสัวใต้ดิน", "จักรพรรดิเงินตรา KU¥"],
+    bribe: ["เด็กเดินซอง", "นายหน้าวิ่งเต้น", "เสี่ยโต๊ะเจรจา", "นายทุนซื้อทุกโต๊ะ", "เจ้าสัวใต้ดิน", "จักรพรรดิเงินตรา K$"],
     lawsuit: ["มือฟ้องหน้าใหม่", "นักไล่บี้สัญญา", "ทนายเขี้ยวเงิน", "นักกฎหมายเขี้ยวลาก", "ตุลาการเงา", "เจ้าพ่อกฎหมายกะลาแลนด์"],
     smear: ["เกรียนคีย์บอร์ด", "แอดมินเพจปั่น", "หัวหน้าขบวนทัวร์", "จอมปั่นกระแส", "เจ้าพ่อสื่อคุมเมือง", "เทพเจ้าปั่นข่าวโลกมืด"],
     eliminate: ["นักเลงหัวไม้", "มือเคลียร์หน้างาน", "ขุนศึกตรอกมืด", "เจ้าพ่อไร้ปรานี", "ราชันย์โลกมืด", "มาเฟียโลกมืด"],
@@ -581,11 +581,11 @@ const duels = (() => {
         defData.biz.owned = defData.biz.owned.filter((bid) => bid !== targetBiz.id);
         defData.cash = Math.max(0, Number(defData.cash || 0) - cashDelta);
         defData.pvpShieldUntil = Date.now() + 20 * 60 * 1000;
-        defData.pvpAttackNotice = "⚔️ คุณถูก " + p.name + " บุกยึดกิจการ " + targetBiz.name + " และเสียเงิน −" + num(cashDelta) + " KU¥! (ได้รับเกราะกันรุม 20 นาที)";
+        defData.pvpAttackNotice = "⚔️ คุณถูก " + p.name + " บุกยึดกิจการ " + targetBiz.name + " และเสียเงิน −" + num(cashDelta) + " K$! (ได้รับเกราะกันรุม 20 นาที)";
       } else {
         const gain = Math.round(cashDelta * 0.6);
         defData.cash = Number(defData.cash || 0) + gain;
-        defData.pvpAttackNotice = "🛡️ ป้องกันเมืองสำเร็จ! " + p.name + " บุกยึด " + targetBiz.name + " ไม่ผ่าน คุณได้ค่าชดเชย +" + num(gain) + " KU¥";
+        defData.pvpAttackNotice = "🛡️ ป้องกันเมืองสำเร็จ! " + p.name + " บุกยึด " + targetBiz.name + " ไม่ผ่าน คุณได้ค่าชดเชย +" + num(gain) + " K$";
       }
       const nextPayload = { ...rec, updatedAt: Date.now(), pvpDirty: true, data: JSON.stringify(defData) };
       await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(nextPayload) });
@@ -747,7 +747,7 @@ const duels = (() => {
       return `
         <button type="button" class="pvpFloatBubble buffBubble ${hired ? "isHired" : ""}" style="animation-delay:${(idx * 0.25).toFixed(2)}s" onclick="duels.toggleDefenseBuff('${bf.id}')" ${full ? "disabled" : ""}>
           <img src="${esc(bf.icon)}" alt="">
-          <span><b>${esc(bf.name)}</b><small>${esc(bf.defDesc)}</small><em>${hired ? "✅ ประจำการอยู่ (แตะถอด)" : "🛡️ จ้าง " + num(bf.cost) + " KU¥"}</em></span>
+          <span><b>${esc(bf.name)}</b><small>${esc(bf.defDesc)}</small><em>${hired ? "✅ ประจำการอยู่ (แตะถอด)" : "🛡️ จ้าง " + num(bf.cost) + " K$"}</em></span>
         </button>`;
     }).join("");
 
@@ -783,11 +783,11 @@ const duels = (() => {
       return;
     }
     if (st.defBuffs.length >= 2) return gameNotice("วางแนวป้องกันได้สูงสุด 2 ตัวครับ");
-    if (p.cash < bf.cost) return gameNotice("เงินสด KU¥ ไม่พอสำหรับจ้าง " + bf.name);
+    if (p.cash < bf.cost) return gameNotice("เงินสด K$ ไม่พอสำหรับจ้าง " + bf.name);
     p.cash -= bf.cost;
     st.defBuffs.push(buffId);
     st.defExpireDay = Math.max(st.defExpireDay || 0, (p.day || 1) + 3);
-    p.note = "🛡️ จ้าง " + bf.name + " เฝ้าเมืองป้องกัน PvP (-" + num(bf.cost) + " KU¥)";
+    p.note = "🛡️ จ้าง " + bf.name + " เฝ้าเมืองป้องกัน PvP (-" + num(bf.cost) + " K$)";
     sound("coin");
     save();
     openMyCity();
@@ -820,7 +820,7 @@ const duels = (() => {
       _hiredBuffs = _hiredBuffs.filter((x) => x !== buffId);
     } else {
       if (_hiredBuffs.length >= 2) return gameNotice("ใช้ตัวช่วยบุกได้สูงสุด 2 ตัวต่อ 1 ศึกครับ");
-      if (p.cash < bf.cost) return gameNotice("เงินสด KU¥ ไม่พอสำหรับจ้าง " + bf.name);
+      if (p.cash < bf.cost) return gameNotice("เงินสด K$ ไม่พอสำหรับจ้าง " + bf.name);
       _hiredBuffs.push(buffId);
     }
     renderRivalRoom();
@@ -842,7 +842,7 @@ const duels = (() => {
       ? rv.businesses.map((bz) => `
           <button type="button" class="pvpBizPick ${targetBiz?.id === bz.id ? "active" : ""}" onclick="duels.selectTargetBiz('${esc(bz.id)}')">
             <img src="${esc(bz.img)}" alt="">
-            <span><b>${esc(bz.name)}</b><small>Lv.${bz.level} · มูลค่า ${num(bz.value)} KU¥</small></span>
+            <span><b>${esc(bz.name)}</b><small>Lv.${bz.level} · มูลค่า ${num(bz.value)} K$</small></span>
           </button>`).join("")
       : '<div class="pvpInfoCard">ผู้เล่นคนนี้โดนยึดกิจการไปหมดแล้ว!</div>';
 
@@ -854,7 +854,7 @@ const duels = (() => {
       return `
         <button type="button" class="pvpFloatBubble buffBubble compact ${on ? "isHired" : ""}" style="animation-delay:${(idx * 0.22).toFixed(2)}s" onclick="duels.toggleAttackBuff('${bf.id}')" ${disabled ? "disabled" : ""}>
           <img src="${esc(bf.icon)}" alt="">
-          <span><b>${esc(bf.name)}</b><small>${esc(bf.atkDesc)}</small><em>${on ? "✅ เลือกแล้ว" : num(bf.cost) + " KU¥"}</em></span>
+          <span><b>${esc(bf.name)}</b><small>${esc(bf.atkDesc)}</small><em>${on ? "✅ เลือกแล้ว" : num(bf.cost) + " K$"}</em></span>
         </button>`;
     }).join("");
 
@@ -868,7 +868,7 @@ const duels = (() => {
           <span>
             <b>${ac.icon} ${esc(ac.name)}</b>
             <small>${esc(ac.statHint)}</small>
-            <em>โอกาสชนะ ${ev.chance}% · ใช้ ${num(totCost)} KU¥</em>
+            <em>โอกาสชนะ ${ev.chance}% · ใช้ ${num(totCost)} K$</em>
           </span>
         </button>`;
     }).join("") : "";
@@ -883,7 +883,7 @@ const duels = (() => {
     const dealRowHtml = targetBiz ? `
       <button type="button" class="pvpFloatBubble buffBubble" onclick="duels.previewAction('_direct')" ${p.cash < directPrice ? "disabled" : ""}>
         <img src="assets/items/helper_accountant.png" alt="">
-        <span><b>💰 ซื้อตรง</b><small>ซื้อโอนสิทธิ์ทันที 100% ไม่เพิ่ม ⚠️${discPct ? " (ลด " + discPct + "%)" : ""}</small><em>${num(directPrice)} KU¥</em></span>
+        <span><b>💰 ซื้อตรง</b><small>ซื้อโอนสิทธิ์ทันที 100% ไม่เพิ่ม ⚠️${discPct ? " (ลด " + discPct + "%)" : ""}</small><em>${num(directPrice)} K$</em></span>
       </button>
       <button type="button" class="pvpFloatBubble actionBubble" onclick="duels.rollRivalFortune()" ${!luckOk || fortuneUsed ? "disabled" : ""}>
         <img src="assets/pvp/npc_smear.jpg" alt="">
@@ -904,7 +904,7 @@ const duels = (() => {
           </div>
           <div class="pvpConfirmStats">
             <span>🎯 เป้าหมาย: <b>${esc(targetBiz.name)} Lv.${targetBiz.level}</b></span>
-            <span>💰 ราคาซื้อตรง${discPct ? " (ลด " + discPct + "% จากโชคชะตา!)" : ""}: <b>${num(directPrice)} KU¥</b></span>
+            <span>💰 ราคาซื้อตรง${discPct ? " (ลด " + discPct + "% จากโชคชะตา!)" : ""}: <b>${num(directPrice)} K$</b></span>
             <span style="color:#4ade80;">✅ โอกาสสำเร็จ: <b>100%</b> · ไม่เพิ่ม ⚠️</span>
           </div>
           <div class="pvpConfirmBtns eqBtns">
@@ -931,12 +931,12 @@ const duels = (() => {
               <span>🎯 เป้าหมาย: <b>${esc(targetBiz.name)} Lv.${targetBiz.level}</b></span>
               <span>📊 โอกาสชนะประเมิน: <b style="color:${ev.chance >= 55 ? "#4ade80" : ev.chance >= 38 ? "#fde047" : "#f87171"}">${ev.chance}%</b></span>
               ${ev.counterNote ? `<span>${ev.counterNote}</span>` : ""}
-              <span>💰 ค่าปฏิบัติการรวมบัฟ (${_hiredBuffs.length}/2): <b>${num(totCost)} KU¥</b></span>
+              <span>💰 ค่าปฏิบัติการรวมบัฟ (${_hiredBuffs.length}/2): <b>${num(totCost)} K$</b></span>
               <span style="color:#fca5a5;">⚖️ หากแพ้: ${esc(ac.legalTag)} · ⚠️ +${ac.riskOnLose}% · มั่งคั่งลด</span>
             </div>
             <div class="pvpConfirmBtns">
               <button type="button" onclick="duels.previewAction('')">เลือกแผนอื่น</button>
-              <button type="button" class="gold" onclick="duels.launchTakeover('${ac.id}')" ${canAfford ? "" : "disabled"}>⚔ ลุยยึดกิจการเลย! (${num(totCost)} KU¥)</button>
+              <button type="button" class="gold" onclick="duels.launchTakeover('${ac.id}')" ${canAfford ? "" : "disabled"}>⚔ ลุยยึดกิจการเลย! (${num(totCost)} K$)</button>
             </div>
           </div>`;
       }
@@ -1003,7 +1003,7 @@ const duels = (() => {
     const discKey = rv.id + ":" + targetBiz.id;
     const discPct = Number(_pvpDiscounts[discKey] || 0);
     const price = Math.round(targetBiz.value * (1 - discPct / 100));
-    if (p.cash < price) return gameNotice("เงินสด KU¥ ไม่พอสำหรับซื้อตรง (" + num(price) + " KU¥)");
+    if (p.cash < price) return gameNotice("เงินสด K$ ไม่พอสำหรับซื้อตรง (" + num(price) + " K$)");
     p.cash -= price;
     rv.businesses = (rv.businesses || []).filter((b) => b.id !== targetBiz.id);
     if (typeof bizState === "function") {
@@ -1028,19 +1028,19 @@ const duels = (() => {
             defData.biz ??= { owned: [], levels: {} };
             defData.biz.owned = (defData.biz.owned || []).filter((bid) => bid !== targetBiz.id);
             defData.cash = Number(defData.cash || 0) + price;
-            defData.pvpAttackNotice = "💰 " + p.name + " ขอซื้อตรงกิจการ " + targetBiz.name + " ของคุณไปแล้ว! คุณได้รับเงินโอน +" + num(price) + " KU¥";
+            defData.pvpAttackNotice = "💰 " + p.name + " ขอซื้อตรงกิจการ " + targetBiz.name + " ของคุณไปแล้ว! คุณได้รับเงินโอน +" + num(price) + " K$";
             await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...rec, updatedAt: Date.now(), pvpDirty: true, data: JSON.stringify(defData) }) });
           }
         }
       } catch {}
     }
-    p.note = "💰 ซื้อตรงกิจการ " + targetBiz.name + " จาก " + rv.name + " (−" + num(price) + " KU¥)";
+    p.note = "💰 ซื้อตรงกิจการ " + targetBiz.name + " จาก " + rv.name + " (−" + num(price) + " K$)";
     sound("coin");
     save();
     if (typeof syncNow === "function") syncNow();
     _selectedActionId = "";
     _curBizId = rv.businesses?.[0]?.id || "";
-    gameNotice("💰 ซื้อตรง " + targetBiz.name + " สำเร็จแล้ว! (−" + num(price) + " KU¥)");
+    gameNotice("💰 ซื้อตรง " + targetBiz.name + " สำเร็จแล้ว! (−" + num(price) + " K$)");
     renderRivalRoom();
   }
 
@@ -1052,7 +1052,7 @@ const duels = (() => {
 
     const buffTotalCost = _hiredBuffs.reduce((s, id) => s + (PVP_BUFFS.find((b) => b.id === id)?.cost || 0), 0);
     const totCost = ac.cost + buffTotalCost;
-    if (p.cash < totCost) return gameNotice("เงินสด KU¥ ไม่พอสำหรับปฏิบัติการนี้");
+    if (p.cash < totCost) return gameNotice("เงินสด K$ ไม่พอสำหรับปฏิบัติการนี้");
 
     p.cash -= totCost;
     const ev = evaluateChance(rv, targetBiz, ac, _hiredBuffs);
@@ -1162,11 +1162,11 @@ const duels = (() => {
           summaryLines.push("🏢 อัปเกรดกิจการเดิม: " + targetBiz.name + " → Lv." + bs.levels[targetBiz.id]);
         }
       }
-      summaryLines.push("💰 ยึดทรัพย์คู่แข่ง +" + num(cashLoot) + " KU¥");
+      summaryLines.push("💰 ยึดทรัพย์คู่แข่ง +" + num(cashLoot) + " K$");
       summaryLines.push("🏆 แต้ม PvP +" + num(120 + (targetBiz.level || 1) * 55) + " · ระดับ PvP Lv." + st.level);
       const newTitle = computePvpTitle();
       summaryLines.push("🏅 ฉายาปัจจุบัน: " + newTitle);
-      p.note = "🏆 ยึด " + targetBiz.name + " จาก " + rv.name + " สำเร็จ! (+" + num(cashLoot) + " KU¥)";
+      p.note = "🏆 ยึด " + targetBiz.name + " จาก " + rv.name + " สำเร็จ! (+" + num(cashLoot) + " K$)";
       if (rv.isOnlinePlayer) syncOnlineTakeoverToDefender(rv, targetBiz, true, cashLoot);
       sound("lottery");
     } else {
@@ -1193,10 +1193,10 @@ const duels = (() => {
 
       const newTitle = computePvpTitle();
       summaryLines.push("⚖️ " + ac.legalTag);
-      summaryLines.push("💸 เสียค่าปรับและชดเชย −" + num(fine) + " KU¥ (มั่งคั่งลดลง)");
+      summaryLines.push("💸 เสียค่าปรับและชดเชย −" + num(fine) + " K$ (มั่งคั่งลดลง)");
       summaryLines.push("⚠️ เสี่ยง +" + riskAdd + "% · ❤️ −" + (ac.energyOnLose || 8));
       summaryLines.push("🏅 ฉายาปัจจุบัน: " + newTitle);
-      p.note = "💀 แพ้ศึก " + ac.name + " (" + ac.legalTag + ") เสีย −" + num(fine) + " KU¥";
+      p.note = "💀 แพ้ศึก " + ac.name + " (" + ac.legalTag + ") เสีย −" + num(fine) + " K$";
       if (rv.isOnlinePlayer) syncOnlineTakeoverToDefender(rv, targetBiz, false, fine);
       sound("siren");
     }

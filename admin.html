@@ -539,7 +539,7 @@
   <div class="backdrop">
     <header>
       <div>
-        <h1>🎮 กะลาแลนด์ — Admin Dashboard (แนวนอน) <span class="badge info" style="vertical-align:middle;">V.1.05 Beta · KU¥</span></h1>
+        <h1>🎮 กะลาแลนด์ — Admin Dashboard (แนวนอน) <span class="badge info" style="vertical-align:middle;">V.1.05 Beta · K$</span></h1>
         <div style="font-size:11px;color:var(--muted);">แยกหมวดหมู่ชัดเจน: คอลัมน์ 1 เลือกหมวด · คอลัมน์ 2 เลือกรายการ · คอลัมน์ 3 แก้ไขสถานะ/สไลด์/สุ่มค่า</div>
       </div>
       <div class="toolbar">
@@ -651,7 +651,7 @@
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:13px;" id="previewTitle">เลือกรายการทางซ้าย</div>
               <div style="font-size:11px;color:#475569;margin:2px 0;" id="previewSpeech">เพื่อดูตัวอย่างการแสดงผลในเกมจริง</div>
-              <div style="font-weight:700;font-size:12px;color:#15803d;" id="previewCash">+0 KU¥</div>
+              <div style="font-weight:700;font-size:12px;color:#15803d;" id="previewCash">+0 K$</div>
             </div>
           </div>
 
@@ -1270,7 +1270,7 @@
         avatar.innerHTML = avSrc ? `<img src="${avSrc}" alt="" />` : getTrackLogo(item.category);
         title.textContent = (item.speechNames && item.speechNames[0]) || 'ไม่มีชื่อ';
         speech.textContent = item.speech || '';
-        cash.textContent = `+${Number(item.cash || 0).toLocaleString()} KU¥`;
+        cash.textContent = `+${Number(item.cash || 0).toLocaleString()} K$`;
         cash.style.color = '#15803d';
         meta.textContent = `สังกัดหลังบ้าน: ${getTrackAdminLabel(item.category)} | ด่านขั้นต่ำ: T${item.minVenueTier || 1} | เสี่ยง: ${item.riskDelta || 0}%`;
       } else if (type === 'events') {
@@ -1291,8 +1291,8 @@
         const src = resolveImg(item.img);
         avatar.innerHTML = src ? `<img src="${src}" alt="" />` : getTrackLogo(item.category);
         title.textContent = item.name || '';
-        speech.textContent = `อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} KU¥ · เสี่ยง ${item.riskDelta || 0}%`;
-        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} KU¥`;
+        speech.textContent = `อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} K$ · เสี่ยง ${item.riskDelta || 0}%`;
+        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} K$`;
         cash.style.color = '#15803d';
         meta.textContent = `หมวด: ${getTrackAdminLabel(item.category)} | ตีบวกสูงสุด +${item.maxUpgrade || 5}`;
       } else if (type === 'businessUpgrades') {
@@ -1300,8 +1300,8 @@
         const src = resolveImg(item.img);
         avatar.innerHTML = src ? `<img src="${src}" alt="" />` : '🏢';
         title.textContent = item.name || '';
-        speech.textContent = `รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} KU¥ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%`;
-        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} KU¥`;
+        speech.textContent = `รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} K$ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%`;
+        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} K$`;
         cash.style.color = '#15803d';
         meta.textContent = `หมวดที่เกื้อหนุน: ${(item.synergyTracks || []).map(getTrackAdminLabel).join(', ') || '-'} | สูงสุด +${item.maxUpgrade || 5}`;
       } else if (type === 'characterPacks') {
@@ -1328,7 +1328,7 @@
         if (item.incomeBonusPct) parts.push(`💰 ${item.incomeBonusPct > 0 ? '+' : ''}${item.incomeBonusPct}%`);
         if (item.riskDelta) parts.push(`⚠️ ${item.riskDelta > 0 ? '+' : ''}${item.riskDelta}%`);
         speech.textContent = parts.join(' · ');
-        cash.textContent = item.cashDelta ? `💵 เงินสดเริ่มต้น ${item.cashDelta > 0 ? '+' : ''}${Number(item.cashDelta).toLocaleString()} KU¥` : 'ใช้ในการ์ดหน้าเลือกตัวละคร';
+        cash.textContent = item.cashDelta ? `💵 เงินสดเริ่มต้น ${item.cashDelta > 0 ? '+' : ''}${Number(item.cashDelta).toLocaleString()} K$` : 'ใช้ในการ์ดหน้าเลือกตัวละคร';
         cash.style.color = '#0369a1';
         meta.textContent = `รหัส: ${item.id} | เปลี่ยนรูปไอคอน ชื่อ รูปร่าง และสถานะเริ่มต้นได้ทั้งหมด`;
       } else {
@@ -1569,12 +1569,12 @@
         listControls.classList.add('hidden');
         listTitle.textContent = '🧪 2. เลือกระบบที่ต้องการทดสอบทันที';
         const TEST_CASES = [
-          { id: 'prison', cat: 'events', icon: '⛓️', name: 'ระบบเรือนจำ (โดนจับเกิน 3 ครั้ง)', desc: 'จำลอง peak 100,000 KU¥ → เพิ่ม +20 วัน · ติดลบ -50,000 KU¥ · แช่แข็งมั่งคั่ง 10 วัน · เสี่ยง ×2 นาน 15 วัน' },
-          { id: 'sugar', cat: 'events', icon: '💎', name: 'อีเวนต์ Sugar Daddy (ต้นเกม)', desc: 'ป๋าเสนอส่งเสีย +4,000 KU¥ ทันที และ +3,500 KU¥/วัน 5 วัน พร้อมรูป NPC 3 แบบ' },
+          { id: 'prison', cat: 'events', icon: '⛓️', name: 'ระบบเรือนจำ (โดนจับเกิน 3 ครั้ง)', desc: 'จำลอง peak 100,000 K$ → เพิ่ม +20 วัน · ติดลบ -50,000 K$ · แช่แข็งมั่งคั่ง 10 วัน · เสี่ยง ×2 นาน 15 วัน' },
+          { id: 'sugar', cat: 'events', icon: '💎', name: 'อีเวนต์ Sugar Daddy (ต้นเกม)', desc: 'ป๋าเสนอส่งเสีย +4,000 K$ ทันที และ +3,500 K$/วัน 5 วัน พร้อมรูป NPC 3 แบบ' },
           { id: 'crunch', cat: 'events', icon: '🚨', name: 'อีเวนต์วิกฤตเงินร่อยหรอ', desc: 'เงินสดลดฮวบจนเกือบไม่พอวันพรุ่งนี้ พร้อมทางลัดคุยแก๊งเงินกู้นอกระบบ' },
           { id: 'loan', cat: 'events', icon: '💸', name: 'แก๊งเงินกู้นอกระบบ', desc: 'เปิดหน้าต่างกู้นอกระบบพร้อมรูป NPC ใหม่' },
           { id: 'notice', cat: 'events', icon: '📢', name: 'ป้ายโนติรายวัน (700 เหตุการณ์)', desc: 'เด้งโนติอากาศ/DSI/หมวดอาชีพ 5 วินาทีใต้แถบเมนู พร้อมผลสเตตัสจริง' },
-          { id: 'pvp', cat: 'pvp_biz', icon: '⚔️', name: 'โหมด PvP แผนที่ยึดกิจการ', desc: 'เข้าแผนที่ PvP พร้อมเงิน 120,000 KU¥ · เมืองของเรา + 6 คู่แข่ง + คัตซีน 7 แผน' },
+          { id: 'pvp', cat: 'pvp_biz', icon: '⚔️', name: 'โหมด PvP แผนที่ยึดกิจการ', desc: 'เข้าแผนที่ PvP พร้อมเงิน 120,000 K$ · เมืองของเรา + 6 คู่แข่ง + คัตซีน 7 แผน' },
           { id: 'biz', cat: 'pvp_biz', icon: '🏢', name: 'หน้าซื้อกิจการ (2 คอลัมน์แบบ PvP)', desc: 'เปิดหน้ารายละเอียดกิจการพร้อมฉากห้องและ 8 วิธีเข้าซื้อ' },
           { id: 'secret', cat: 'pvp_biz', icon: '🕶️', name: 'คอนเนคชั่นลับ (6 หมวดถาวร)', desc: 'ปลดล็อกถาวร · ค่าดูแล 7 วัน (+8% ทุก 15 วัน) · บอดี้การ์ด MAX+ โลกมืด' },
           { id: 'sever', cat: 'pvp_biz', icon: '🏛️', name: 'ใบสั่งตัดขาดพันธะลับ', desc: 'ลบคอนเนคชั่นถาวร · ราคาขึ้นตาม OnlyFans / ⚠️ / ×2 หมวดโลกมืด' },
@@ -1788,7 +1788,7 @@
           const av = resolveImg(item.avatarImage);
           thumbHtml = av ? `<img class="list-thumb" src="${av}" alt="" />` : `<div class="list-thumb">${getTrackLogo(item.category)}</div>`;
           titleText = (item.speechNames && item.speechNames[0]) || 'ไม่มีชื่อ';
-          subText = `Lv.${item.rankTier || 1} · +${Number(item.cash || 0).toLocaleString()} KU¥ · เสี่ยง ${item.riskDelta || 0}%`;
+          subText = `Lv.${item.rankTier || 1} · +${Number(item.cash || 0).toLocaleString()} K$ · เสี่ยง ${item.riskDelta || 0}%`;
         } else if (tab === 'events') {
           const evCat = getEventCategoryKey(item);
           const av = resolveImg(item.avatarImage || item.bgImage);
@@ -1800,7 +1800,7 @@
           const img = resolveImg(item.img);
           thumbHtml = img ? `<img class="list-thumb" src="${img}" alt="" />` : `<div class="list-thumb">${getTrackLogo(item.category)}</div>`;
           titleText = item.name || 'ไม่มีชื่อ';
-          subText = `+${item.upgradeLevel || 0}/5 · ${Number(item.price || 0).toLocaleString()} KU¥`;
+          subText = `+${item.upgradeLevel || 0}/5 · ${Number(item.price || 0).toLocaleString()} K$`;
         } else if (tab === 'characterPacks') {
           const bImg = resolveImg(item.normalImg || item.slimImg || item.headsImg);
           thumbHtml = bImg
@@ -1857,7 +1857,7 @@
           const img = resolveImg(item.img);
           thumbHtml = img ? `<img class="list-thumb" src="${img}" alt="" />` : `<div class="list-thumb">🏢</div>`;
           titleText = item.name || 'ไม่มีชื่อ';
-          subText = `+${item.upgradeLevel || 0}/5 · รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} KU¥`;
+          subText = `+${item.upgradeLevel || 0}/5 · รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} K$`;
         }
 
         row.innerHTML = `
@@ -1941,7 +1941,7 @@
               </select>
             </div>
             <div>
-              <label>💰 เงิน (KU¥)</label>
+              <label>💰 เงิน (K$)</label>
               <input type="number" class="inp-cash" value="${item.cash || 0}" />
             </div>
           </div>
@@ -2113,7 +2113,7 @@
                     <input type="text" class="ch-label" value="${escapeAttr(ch.label || '')}" placeholder="ข้อความปุ่มทางเลือก" />
                     <button type="button" class="danger btn-del-choice" data-ci="${ci}" style="padding:3px 8px;font-size:11px;">✕</button>
                   </div>
-                  <div><label>💰 เงิน (+/- KU¥)</label><input type="number" class="ch-cash" value="${ch.cashDelta || 0}" /></div>
+                  <div><label>💰 เงิน (+/- K$)</label><input type="number" class="ch-cash" value="${ch.cashDelta || 0}" /></div>
                   <div class="grid2">
                     ${renderSlider('ch-risk', '⚠️ เสี่ยง', -25, 35, 1, ch.riskDelta || 0, '%')}
                     ${renderSlider('ch-end', '❤️ อดทน', -20, 20, 1, ch.stats?.endurance || 0)}
@@ -2233,7 +2233,7 @@
             ${thumbHtml}
             <div style="flex:1;min-width:0;">
               <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(item.name || 'ไม่มีชื่อ')}</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:3px;">อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} KU¥ · เสี่ยง ${item.riskDelta || 0}%</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} K$ · เสี่ยง ${item.riskDelta || 0}%</div>
             </div>
             <button type="button" class="warn btn-rand-card" title="สุ่มค่าไอเทม (คงรูปเดิมไว้)">🎲 สุ่มค่า</button>
           </div>
@@ -2252,7 +2252,7 @@
               </select>
             </div>
             <div>
-              <label>💰 ราคา (KU¥)</label>
+              <label>💰 ราคา (K$)</label>
               <input type="number" class="inp-price" value="${item.price || 0}" />
             </div>
           </div>
@@ -2268,7 +2268,7 @@
             <div class="grid2">
               ${renderSlider('inp-upglv', '⭐ ระดับตีบวก', 0, 5, 1, item.upgradeLevel || 0, '', '+')}
               ${renderSlider('inp-pow', '⚡ อำนาจ', -10, 30, 1, item.powerBonus || 0)}
-              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' KU¥')}
+              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' K$')}
               ${renderSlider('inp-risk', '⚠️ เสี่ยง', -15, 15, 1, item.riskDelta || 0, '%')}
               ${renderSlider('inp-st-end', '❤️ อดทน', -15, 20, 1, item.stats?.endurance || 0)}
               ${renderSlider('inp-st-int', '🧠 ฉลาด', -15, 20, 1, item.stats?.intelligence || 0)}
@@ -2345,7 +2345,7 @@
             ${thumbHtml}
             <div style="flex:1;min-width:0;">
               <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(item.name || 'ไม่มีชื่อ')}</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:3px;">รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} KU¥ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} K$ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%</div>
             </div>
             <button type="button" class="warn btn-rand-card" title="สุ่มค่าของแต่งกิจการ (คงรูปเดิมไว้)">🎲 สุ่มค่า</button>
           </div>
@@ -2361,8 +2361,8 @@
             <input type="text" class="inp-name" value="${escapeAttr(item.name || '')}" />
           </div>
           <div class="grid2">
-            <div><label>💰 ราคา (KU¥)</label><input type="number" class="inp-price" value="${item.price || 0}" /></div>
-            <div><label>💵 รายได้ (+/- KU¥)</label><input type="number" class="inp-inc" value="${item.incomeBonus || 0}" /></div>
+            <div><label>💰 ราคา (K$)</label><input type="number" class="inp-price" value="${item.price || 0}" /></div>
+            <div><label>💵 รายได้ (+/- K$)</label><input type="number" class="inp-inc" value="${item.incomeBonus || 0}" /></div>
           </div>
           <div>
             <label>หมวดที่เกื้อหนุน (เปิด/ปิดได้หลายหมวด)</label>
@@ -2384,7 +2384,7 @@
             <div class="grid2">
               ${renderSlider('inp-upglv', '⭐ ระดับตีบวก', 0, 5, 1, item.upgradeLevel || 0, '', '+')}
               ${renderSlider('inp-pow', '⚡ อำนาจ', -10, 30, 1, item.powerBonus || 0)}
-              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' KU¥')}
+              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' K$')}
               ${renderSlider('inp-risk', '⚠️ เสี่ยง', -20, 20, 1, item.riskDelta || 0, '%')}
             </div>
           </div>
@@ -2524,7 +2524,7 @@
                     ${thumb}
                     <div class="grid2" style="flex:1;">
                       <div><label>ช่องที่ ${oi + 1} · ชื่อชุด</label><input type="text" class="po-name" value="${escapeAttr(o.name || '')}" /></div>
-                      <div><label>💰 ราคา (KU¥)</label><input type="number" class="po-price" value="${o.price || 0}" /></div>
+                      <div><label>💰 ราคา (K$)</label><input type="number" class="po-price" value="${o.price || 0}" /></div>
                     </div>
                   </div>
                   <div class="grid2">
@@ -2658,7 +2658,7 @@
               ${renderSlider('id-risk', '⚠️ เสี่ยงเริ่มต้น (%)', -20, 30, 1, item.riskDelta || 0, '%')}
             </div>
             <div>
-              <label>💵 เงินสดเริ่มต้นเพิ่ม / ลด (KU¥)</label>
+              <label>💵 เงินสดเริ่มต้นเพิ่ม / ลด (K$)</label>
               <input type="number" class="id-cash" step="500" value="${Number(item.cashDelta || 0)}" />
             </div>
           </div>
@@ -2733,7 +2733,7 @@
               <div class="summary-box"><strong>🔑 สถานะรหัสผ่าน</strong><br><span style="color:${pl.hasPass ? '#fde047' : '#94a3b8'};">${pl.hasPass ? 'ตั้งรหัสผ่านไว้ (เข้ารหัส PBKDF2)' : 'ไม่ได้ตั้งรหัสผ่าน (เข้าด้วยชื่อได้เลย)'}</span></div>
               <div class="summary-box"><strong>🏅 ฉายาปัจจุบัน</strong><br><span>${escapeAttr(pl.title || 'มือใหม่หัดเดิน')}</span></div>
               <div class="summary-box"><strong>📅 วันที่เล่นถึง</strong><br><span>วันที่ ${pl.day || 1}</span></div>
-              <div class="summary-box"><strong>💰 เงินสดล่าสุด</strong><br><span>${pl.cash !== null && pl.cash !== undefined ? Number(pl.cash).toLocaleString() + ' KU¥' : '—'}</span></div>
+              <div class="summary-box"><strong>💰 เงินสดล่าสุด</strong><br><span>${pl.cash !== null && pl.cash !== undefined ? Number(pl.cash).toLocaleString() + ' K$' : '—'}</span></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
               ${pl.hasPass ? '<button type="button" class="warn" id="resetPassPlayerBtn">🔑 ล้างรหัสผ่านผู้เล่นนี้</button>' : ''}

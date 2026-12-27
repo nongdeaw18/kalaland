@@ -18,7 +18,7 @@ function applyRepeatPrisonPenalty() {
   p.ev = "dm";
   p.played = true;
   p.next = Date.now() + period();
-  p.note = "⛓️ เข้าเรือนจำ (โดนจับครั้งที่ " + p.arrests + ") · +20 วัน · เงินติดลบ " + num(p.cash) + " KU¥ · แช่แข็งมั่งคั่ง 10 วัน · เสี่ยง ×2 นาน 15 วัน";
+  p.note = "⛓️ เข้าเรือนจำ (โดนจับครั้งที่ " + p.arrests + ") · +20 วัน · เงินติดลบ " + num(p.cash) + " K$ · แช่แข็งมั่งคั่ง 10 วัน · เสี่ยง ×2 นาน 15 วัน";
   if (typeof save === "function") save();
   if (typeof openRepeatPrisonModal === "function") {
     setTimeout(() => openRepeatPrisonModal(peak, p.cash), 120);

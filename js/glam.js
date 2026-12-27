@@ -33,7 +33,7 @@ function formatIdentitySub(opt){
  add("✨",opt.beautyDelta);
  add("💰",opt.incomeBonusPct,"%");
  add("⚠️",opt.riskDelta,"%");
- if(Number(opt.cashDelta||0))parts.push("💵 "+(Number(opt.cashDelta)>0?"+":"")+num(Number(opt.cashDelta))+"KU¥");
+ if(Number(opt.cashDelta||0))parts.push("💵 "+(Number(opt.cashDelta)>0?"+":"")+num(Number(opt.cashDelta))+"K$");
  return parts.join(" · ");
 }
 const MALE_OUTFIT_NAMES=['สตรีทเสื้อยืดยีนส์','สูทผู้บริหารกรมท่า','สูทดำ VIP','ชุดวอร์มสปอร์ตเขียว','สตรีทออลแบล็ก','สปอร์ตไนท์มิดไนท์'];
@@ -234,8 +234,8 @@ function venues(i=p.venue){
  const img=venueImg(j);
  const pay=seatIncome(j);
  const art=img?'<div class="tile venueArt" style="background-image:url('+esc(img)+');background-size:cover;background-position:center"></div>':(j<2?'<div class="tile venueArt '+(j?"karaoke":"beach")+'"></div>':artTile("map",1320,226+Math.min(6,j)*79,262,59));
- return button(art+'<strong><b>'+(j+1)+'</b> '+esc(j?venueName(j):"ชายหาด")+'</strong><span>'+(locked?'🔒':j===i?'✅':num(pay)+' KU¥')+'</span>',"venues("+j+")",false,i===j?"chosen":"")
- }).join("")+'</div><div class="caption">'+esc(i>p.unlockedVenue?(i>p.unlockedVenue+1?"ผ่านระดับก่อนหน้า • ":"")+(rules[i]?.[1]||""):!venueDressCheck(i)[0]?"👗 ชุดไม่ตรงกติกา: "+venueDressCheck(i)[1]:i?"นั่งประจำ "+num(seatIncome(i))+" KU¥/วัน • วันที่รับเงิน DM งดค่าประจำร้าน":"เลือกรับงานจาก DM")+(p.unlockedVenue>0?'<br>🛡️ ถอยกลับด่านเก่าได้ เพื่อลดความรุนแรงของเหตุการณ์อันตราย':'')+'</div>'+button(travelCost(i)?"➤ เดินทาง · "+num(travelCost(i))+" KU¥":"อยู่ที่นี่แล้ว","chooseSeat("+i+")",i>p.unlockedVenue||!venueDressCheck(i)[0]||p.cash<travelCost(i)||i===p.venue,"sun"));
+ return button(art+'<strong><b>'+(j+1)+'</b> '+esc(j?venueName(j):"ชายหาด")+'</strong><span>'+(locked?'🔒':j===i?'✅':num(pay)+' K$')+'</span>',"venues("+j+")",false,i===j?"chosen":"")
+ }).join("")+'</div><div class="caption">'+esc(i>p.unlockedVenue?(i>p.unlockedVenue+1?"ผ่านระดับก่อนหน้า • ":"")+(rules[i]?.[1]||""):!venueDressCheck(i)[0]?"👗 ชุดไม่ตรงกติกา: "+venueDressCheck(i)[1]:i?"นั่งประจำ "+num(seatIncome(i))+" K$/วัน • วันที่รับเงิน DM งดค่าประจำร้าน":"เลือกรับงานจาก DM")+(p.unlockedVenue>0?'<br>🛡️ ถอยกลับด่านเก่าได้ เพื่อลดความรุนแรงของเหตุการณ์อันตราย':'')+'</div>'+button(travelCost(i)?"➤ เดินทาง · "+num(travelCost(i))+" K$":"อยู่ที่นี่แล้ว","chooseSeat("+i+")",i>p.unlockedVenue||!venueDressCheck(i)[0]||p.cash<travelCost(i)||i===p.venue,"sun"));
  const pl=view.querySelector(".places");if(pl&&prevScroll)pl.scrollTop=prevScroll;
 }
 const COFFEE_PRICE=300,COFFEE_ENERGY=20,COFFEE_BEAUTY_LOSS=8;
@@ -245,7 +245,7 @@ function buyCoffee(tab=0){
  p.cash-=cPrice;
  p.coffee=(p.coffee||0)+1;
  p.beauty=clamp(p.beauty-COFFEE_BEAUTY_LOSS);
- p.note="☕ ซื้อกาแฟ 1 แก้ว (−"+num(cPrice)+" KU¥) · ✨ −"+COFFEE_BEAUTY_LOSS+" · เหลือ "+p.coffee+" แก้ว";
+ p.note="☕ ซื้อกาแฟ 1 แก้ว (−"+num(cPrice)+" K$) · ✨ −"+COFFEE_BEAUTY_LOSS+" · เหลือ "+p.coffee+" แก้ว";
  sound("coin");
  render();
  shop(tab);
@@ -271,7 +271,7 @@ function services(){
  button("🏥 ศัลยกรรมและความงาม","openClinicModal()",p.ev==="jail")+
  button("🎟️ มินิเกม","lotto()",p.ev==="jail","gold")+
  button("📸 ดาว OnlyFans"+(p.onlyfans?" (เปิด)":""),"onlyfansMenu()",false,"gold")+
- button("☕ ซื้อกาแฟ "+num(cPrice)+" KU¥","buyCoffee(0)",p.energy>=10||p.cash<cPrice)+
+ button("☕ ซื้อกาแฟ "+num(cPrice)+" K$","buyCoffee(0)",p.energy>=10||p.cash<cPrice)+
  button("☕ ดื่มกาแฟ +"+COFFEE_ENERGY+" ("+(p.coffee||0)+")","drinkCoffee(0)",!(p.coffee>0)||p.energy>=100)+
  "</div>"
 }
@@ -284,7 +284,7 @@ function shop(tab=0,group=0){
  const itemPrice=Math.round(cfg.prices[j]*mult);
  const customImg=cfg.itemMedia?.[j]?.img;
  const photo=customImg?'<img class="tile itemCustomImg" src="'+esc(customImg)+'" alt="">':(j<6?(p.bodyType==='male'?packCellTile('assets/normal_male.png?v=3',3,2,j,'itemCustomImg',p.skin||0):artTile("fashion",579+179*(j%3),216+309*Math.floor(j/3),159,170)):'<div class="item" style="background-position:'+((j%3)*50)+'% 100%"></div>');
- return button(photo+'<strong>'+esc(labelName)+'</strong><small>'+(j<6?(owned?"มีแล้ว":"💰 "+num(itemPrice)+" KU¥"):["กันเตือน 3 ครั้ง","ลดเหตุร้าย "+cfg.armor+"%","✨ +10"][j-6])+'</small><b>'+(buy?(j<6?"🛒 ซื้อ":num(itemPrice)+" KU¥"):active?(j<6?"สวมอยู่":"ถอด"):"สวมใส่")+'</b>',"equip("+j+","+tab+")",buy&&p.cash<itemPrice,"product")
+ return button(photo+'<strong>'+esc(labelName)+'</strong><small>'+(j<6?(owned?"มีแล้ว":"💰 "+num(itemPrice)+" K$"):["กันเตือน 3 ครั้ง","ลดเหตุร้าย "+cfg.armor+"%","✨ +10"][j-6])+'</small><b>'+(buy?(j<6?"🛒 ซื้อ":num(itemPrice)+" K$"):active?(j<6?"สวมอยู่":"ถอด"):"สวมใส่")+'</b>',"equip("+j+","+tab+")",buy&&p.cash<itemPrice,"product")
  }).join("");
  const curBodyType=p.bodyType||'female';
  const extraItems=(cfg.customItems||[]).filter(it=>it&&it.enabled!==false&&(!it.gender||it.gender===curBodyType)).map(it=>{
@@ -293,8 +293,8 @@ function shop(tab=0,group=0){
  if(tab===0&&((group===0&&it.kind==="acc")||(group===1&&it.kind!=="acc")))return "";
  const active=it.kind==="acc"?p.customAcc===it.id:p.customDress===it.id;
  const photo=it.sheetImg?packCellTile(it.sheetImg,3,2,it.dressIndex||0,'itemCustomImg'):(it.img?'<img class="tile itemCustomImg" src="'+esc(it.img)+'" alt="">':'<div class="actIcon">'+(it.kind==="acc"?"💍":"👗")+'</div>');
- const sub=it.desc||formatStatTags(it)||(owned?"มีแล้ว":"💰 "+num(it.price)+" KU¥");
- return button(photo+'<strong>'+esc(it.name)+'</strong><small>'+esc(sub)+'</small><b>'+(!owned?"🛒 "+num(it.price)+" KU¥":active?"สวมอยู่":"สวมใส่")+'</b>',"equipCustomItem('"+esc(it.id)+"',"+tab+")",!owned&&p.cash<Number(it.price||0),"product");
+ const sub=it.desc||formatStatTags(it)||(owned?"มีแล้ว":"💰 "+num(it.price)+" K$");
+ return button(photo+'<strong>'+esc(it.name)+'</strong><small>'+esc(sub)+'</small><b>'+(!owned?"🛒 "+num(it.price)+" K$":active?"สวมอยู่":"สวมใส่")+'</b>',"equipCustomItem('"+esc(it.id)+"',"+tab+")",!owned&&p.cash<Number(it.price||0),"product");
  }).join("");
  const kalaItemsHtml=(tab===0&&group===1)?(cfg.kalalandItems||[]).filter(it=>it&&it.enabled!==false).map((it,idx)=>{
   const lv=(p.kalalandItems||{})[it.id];
@@ -303,7 +303,7 @@ function shop(tab=0,group=0){
   const maxLv=5;
   const upCost=Math.round((it.price||3000)*(0.6+curLv*0.4));
   const actionCost=isOwned?upCost:Number(it.price||3000);
-  const label=!isOwned?("🛒 "+num(actionCost)+" KU¥"):(curLv>=maxLv?"เพิ่มระดับ +5/5 เต็ม":"⬆ เพิ่มระดับ +"+(curLv+1)+" ("+num(upCost)+" KU¥)");
+  const label=!isOwned?("🛒 "+num(actionCost)+" K$"):(curLv>=maxLv?"เพิ่มระดับ +5/5 เต็ม":"⬆ เพิ่มระดับ +"+(curLv+1)+" ("+num(upCost)+" K$)");
   const disabled=(isOwned&&curLv>=maxLv)||p.cash<actionCost;
   const sub="⚡ +"+(it.powerBonus||0)+" · 💎 +"+num(it.wealthBonus||0)+(it.riskDelta?" · ⚠️ "+(it.riskDelta>0?"+":"")+it.riskDelta+"%":"");
   const fallbackImg=/สร้อย|คริสตัล/.test(it.name||"")?"assets/item_29.png":("assets/item_"+String((idx%30)+1).padStart(2,"0")+".png");
@@ -345,7 +345,7 @@ function lotto(){
  const lm=cfg.minigameMedia||{};
  const art=lm.lottoImg?'<img class="lottoHero" src="'+esc(lm.lottoImg)+'" alt="">':'<div style="font-size:56px;text-align:center;margin:10px 0 4px;">🎟️</div>';
  const luckBonus=Math.round(Math.min(28,Math.max(0,(p.luck||35)-20)*0.32));
- screen("raffle",art+'<div class="slip"><strong>🎟 หวยลุ้นโชคกะลาแลนด์</strong><small style="display:block;margin-bottom:6px;">🎲 ดวงของคุณ: '+(p.luck||0)+' (โบนัสเพิ่มโอกาสถูกรางวัล +'+luckBonus+'%)</small>'+(cfg.tickets||[500,2000,5000,15000]).map((v,j)=>button(num(v)+" KU¥","draw("+j+")",p.cash<v||p.ticket,"green")).join("")+button("ดูโอกาสถูกรางวัล","lottoDetails()")+'</div>');
+ screen("raffle",art+'<div class="slip"><strong>🎟 หวยลุ้นโชคกะลาแลนด์</strong><small style="display:block;margin-bottom:6px;">🎲 ดวงของคุณ: '+(p.luck||0)+' (โบนัสเพิ่มโอกาสถูกรางวัล +'+luckBonus+'%)</small>'+(cfg.tickets||[500,2000,5000,15000]).map((v,j)=>button(num(v)+" K$","draw("+j+")",p.cash<v||p.ticket,"green")).join("")+button("ดูโอกาสถูกรางวัล","lottoDetails()")+'</div>');
  if(lm.lottoBg){view.style.backgroundImage='linear-gradient(rgba(14,12,28,.55),rgba(14,12,28,.82)),url('+lm.lottoBg+')';view.style.backgroundSize='cover';view.style.backgroundPosition='center';}
  else view.style.backgroundImage='';
 }
@@ -371,7 +371,7 @@ function helpers(){
    name:"📊 สำนักงานบัญชี",
    img:"assets/items/helper_accountant.png",
    desc:"⚠️ −"+accRisk+"% · ซื้อเก็บไว้ได้ ("+(accStock?"มี "+accStock+" สิทธิ์":"ลดเสี่ยง")+")",
-   em:num(accPrice)+" KU¥",
+   em:num(accPrice)+" K$",
    act:"accountHelp()",
    dis:p.done||p.ev==="jail"||p.cash<accPrice,
    gold:true
@@ -380,7 +380,7 @@ function helpers(){
    name:"🛡️ บอดี้การ์ด",
    img:"assets/items/helper_bodyguard.png",
    desc:"ลดเหตุร้าย "+cfg.armor+"% · ซื้อเก็บไว้ได้ ("+(bgStock?"คุ้มกัน "+bgStock+" ชั้น":"คุ้มกันตัว")+")",
-   em:num(bgPrice)+" KU¥",
+   em:num(bgPrice)+" K$",
    act:"buyBodyguard()",
    dis:p.done||p.ev==="jail"||p.cash<bgPrice,
    gold:true
@@ -412,7 +412,7 @@ function helpers(){
    name:h.name,
    img:h.img||"assets/items/helper_risk_broker.png",
    desc:info||"ตัวช่วยพิเศษ",
-   em:used?"ใช้แล้ว":(price>0?num(price)+" KU¥":"รับฟรี"),
+   em:used?"ใช้แล้ว":(price>0?num(price)+" K$":"รับฟรี"),
    act:"buyCustomHelper('"+esc(h.id)+"')",
    dis:used||p.cash<price,
    gold:false
@@ -438,7 +438,7 @@ function lawInfo(){
   const grid=list.map(([c,d],i)=>
     '<button type="button" class="pvpFloatBubble buffBubble" style="animation-delay:'+(i*0.16).toFixed(2)+'s" onclick="buyLawyerRetainer('+i+')" '+(p.cash<c||p.done?'disabled':'')+'>'+
     '<img src="'+esc(LAWYER_NPCS[i%LAWYER_NPCS.length])+'" alt="">'+
-    '<span><b>⚖️ ทนายระดับ '+(i+1)+'</b><small>ลดวันขัง '+d+' วัน · ซื้อเก็บไว้ล่วงหน้าได้</small><em>'+num(c)+' KU¥</em></span></button>'
+    '<span><b>⚖️ ทนายระดับ '+(i+1)+'</b><small>ลดวันขัง '+d+' วัน · ซื้อเก็บไว้ล่วงหน้าได้</small><em>'+num(c)+' K$</em></span></button>'
   ).join("");
   show(
     "⚖️ จ้างทนายความล่วงหน้า",

@@ -160,7 +160,7 @@ function riskBrokerModal() {
     const canUse = ownedCnt > 0 && hasNeed;
     const emTxt = canUse
       ? "✅ ใช้คูปองฟรี (มี " + ownedCnt + ")"
-      : (locked ? "🔒 ต้อง Connection +" + t.reqLv : num(t.cost) + " KU¥" + (ownedCnt ? " (เก็บ " + ownedCnt + ")" : ""));
+      : (locked ? "🔒 ต้อง Connection +" + t.reqLv : num(t.cost) + " K$" + (ownedCnt ? " (เก็บ " + ownedCnt + ")" : ""));
     const act = canUse ? ("useRiskCoupon(" + i + ")") : ("buyRiskService(" + i + ")");
     return '<button type="button" class="pvpFloatBubble ' + (i === 3 ? "buffBubble" : "actionBubble") + '" style="animation-delay:' + (i * 0.16).toFixed(2) + 's" onclick="' + act + '" ' + (!canUse && !canBuy ? "disabled" : "") + '>' +
       '<img src="' + esc(RISK_BROKER_NPCS[i % RISK_BROKER_NPCS.length]) + '" alt="">' +
@@ -188,7 +188,7 @@ function buyRiskService(idx) {
   if ((p.risk || 0) > 0 || (b.heat || 0) > 0) {
     p.risk = clamp(p.risk - t.riskDrop);
     b.heat = clamp((b.heat || 0) - t.heatDrop);
-    p.note = "🕶️ " + t.name + " (−" + num(t.cost) + " KU¥ · ⚠️ −" + t.riskDrop + "%, 😈 −" + t.heatDrop + "%)";
+    p.note = "🕶️ " + t.name + " (−" + num(t.cost) + " K$ · ⚠️ −" + t.riskDrop + "%, 😈 −" + t.heatDrop + "%)";
   } else {
     p.riskCoupons ??= [0, 0, 0, 0];
     p.riskCoupons[idx] = Number(p.riskCoupons[idx] || 0) + 1;
@@ -367,7 +367,7 @@ function drawBizDM() {
           esc(o.ask) +
           "</span><b>+" +
           num(pay.rate) +
-          " KU¥" +
+          " K$" +
           (pay.tag ? "<br>(" + esc(pay.tag) + ")" : "") +
           "</b></span></button>"
         );
@@ -390,7 +390,7 @@ function drawBizDM() {
         (pay.tone === "support" ? "bizSupportTxt" : pay.tone === "enemy" ? "bizEnemyTxt" : "") +
         '">+' +
         num(pay.rate) +
-        " KU¥</b></div><small>ช่องทางแนะนำธุรกิจ · ❤️ −" +
+        " K$</b></div><small>ช่องทางแนะนำธุรกิจ · ❤️ −" +
         (p.loan ? 20 : 10) +
         " · ⚠️ +" +
         selected.risk +
@@ -433,10 +433,10 @@ function answerBizOffer(id, accept) {
     b.paid.push({ day: p.day, id, amount: netPay });
     if (betrayal) {
       p.betrayalPopup = { name: offer.name, msg: betrayal.msg, skim: betrayal.lost, riskAdd: betrayal.riskAdd };
-      p.note = "🗡️ " + offer.name + " · " + betrayal.msg + " (รับเหลือ +" + num(netPay) + " KU¥ · ⚠️ +" + betrayal.riskAdd + "%)";
+      p.note = "🗡️ " + offer.name + " · " + betrayal.msg + " (รับเหลือ +" + num(netPay) + " K$ · ⚠️ +" + betrayal.riskAdd + "%)";
       sound("alert");
     } else {
-      p.note = offer.name + " · +" + num(netPay) + " KU¥" + (pay.tag ? " (" + pay.tag + ")" : "") + " · ความพร้อมธุรกิจ +" + progGain + "% (รวม " + b.progress + "%)";
+      p.note = offer.name + " · +" + num(netPay) + " K$" + (pay.tag ? " (" + pay.tag + ")" : "") + " · ความพร้อมธุรกิจ +" + progGain + "% (รวม " + b.progress + "%)";
       sound("coin");
     }
   } else {
@@ -496,7 +496,7 @@ function bizMap() {
             esc(biz.track) +
             " · +" +
             num(bizDailyIncome(biz)) +
-            " KU¥/วัน</small></span></button>"
+            " K$/วัน</small></span></button>"
           );
         })
         .join("")
@@ -516,7 +516,7 @@ function bizMap() {
     "</div>" +
     '<div class="bizHudLine">เงินสด: ' +
     num(p.cash) +
-    " KU¥ · ธุรกิจมืด: " +
+    " K$ · ธุรกิจมืด: " +
     (b.heat || 0) +
     "% · สิทธิ์วันนี้: " +
     (b.rouletteDay === p.day ? b.rouletteLeft + " ครั้ง" : "ยังไม่เสี่ยงโชค") +
@@ -549,7 +549,7 @@ function bizMap() {
         '" alt=""><span><b>' +
         esc(biz.name) +
         "</b><small>" +
-        (owned ? "เป็นเจ้าของ Lv." + bizLevel(biz.id) : num(bizPrice(biz)) + " KU¥ · " + esc(biz.track) + " +" + biz.reqPartnerLv) +
+        (owned ? "เป็นเจ้าของ Lv." + bizLevel(biz.id) : num(bizPrice(biz)) + " K$ · " + esc(biz.track) + " +" + biz.reqPartnerLv) +
         "</small></span></button>"
       );
     })
@@ -611,7 +611,7 @@ function bizDetail(bizId) {
       name: "💰 ซื้อตรง",
       npc: "assets/items/helper_accountant.png",
       desc: "ซื้อราคาตลาด ปลอดภัย ไม่เพิ่ม ⚠️",
-      costLbl: num(price) + " KU¥",
+      costLbl: num(price) + " K$",
       disabled: !canDeal || p.cash < price,
       gold: true,
     },
@@ -629,7 +629,7 @@ function bizDetail(bizId) {
       name: "🕵️ บ่อนทำลาย",
       npc: "assets/pvp/npc_mole.jpg",
       desc: "ลดราคา 25% · Connection " + esc(biz.track) + " ≥ 2",
-      costLbl: "3,000 KU¥",
+      costLbl: "3,000 K$",
       disabled: !hasSpin || fullSlots || owned || !hasTwoTrackPartners || p.cash < 3000,
     },
     {
@@ -637,7 +637,7 @@ function bizDetail(bizId) {
       name: "💼 จ่ายส่วย",
       npc: "assets/pvp/npc_bribe.jpg",
       desc: "ลด 25% · 😈 +12 · Connection ≥ 2",
-      costLbl: num(Math.round(price * 0.75)) + " KU¥",
+      costLbl: num(Math.round(price * 0.75)) + " K$",
       disabled: !canDeal || !hasTwoTrackPartners || p.cash < Math.round(price * 0.75),
     },
     {
@@ -645,7 +645,7 @@ function bizDetail(bizId) {
       name: "🏛️ ดีลลับวงใน",
       npc: "assets/pvp/npc_lawsuit.jpg",
       desc: "รัฐ ≥ 10% · Connection ≥ 2",
-      costLbl: num(Math.round(price * 0.8)) + " KU¥",
+      costLbl: num(Math.round(price * 0.8)) + " K$",
       disabled: !canDeal || !hasTwoTrackPartners || b.govFavor < 10 || p.cash < Math.round(price * 0.8),
     },
     {
@@ -653,7 +653,7 @@ function bizDetail(bizId) {
       name: "💋 เอาตัวเข้าแลก",
       npc: "assets/pvp/npc_seduce.jpg",
       desc: "✨ ≥ 70 · ❤️ −20 · Connection ≥ 2",
-      costLbl: num(Math.round(price * 0.7)) + " KU¥",
+      costLbl: num(Math.round(price * 0.7)) + " K$",
       disabled: !hasSpin || fullSlots || owned || !hasTwoTrackPartners || p.beauty < 70 || p.energy <= 20 || p.cash < Math.round(price * 0.7),
     },
     {
@@ -661,7 +661,7 @@ function bizDetail(bizId) {
       name: "📱 แบล็กเมล์",
       npc: "assets/pvp/npc_blackmail.jpg",
       desc: "ลด 45% · 😈 +18 · Connection ≥ 2",
-      costLbl: num(Math.round(price * 0.55)) + " KU¥",
+      costLbl: num(Math.round(price * 0.55)) + " K$",
       disabled: !canDeal || !hasTwoTrackPartners || p.cash < Math.round(price * 0.55),
     },
     {
@@ -669,7 +669,7 @@ function bizDetail(bizId) {
       name: "☠️ ยึดขั้นเด็ดขาด",
       npc: "assets/pvp/npc_eliminate.jpg",
       desc: "⚠️ 90–98% · ต้องมีคนวงในขั้นสุด",
-      costLbl: "0 KU¥",
+      costLbl: "0 K$",
       disabled: !hasSpin || fullSlots || owned || !hasPoliceMax,
     },
   ];
@@ -692,11 +692,11 @@ function bizDetail(bizId) {
       esc(biz.track) +
       "</b><br>💰 +" +
       num(curIncome) +
-      " KU¥/วัน" +
+      " K$/วัน" +
       (owned ? " (Lv." + lvl + "/5)" : "") +
       " · ตลาด " +
       num(price) +
-      " KU¥" +
+      " K$" +
       (b.discounts?.[biz.id] ? " (-" + b.discounts[biz.id] + "%)" : "") +
       "<br>🤝 Connection " +
       esc(biz.track) +
@@ -709,10 +709,10 @@ function bizDetail(bizId) {
       (b.rouletteDay === p.day ? b.rouletteLeft + " ครั้ง" : "ยังไม่เสี่ยงโชค") +
       "</div></div></div>" +
       (owned
-        ? "<p>คุณเป็นเจ้าของกิจการนี้ (Lv." + lvl + "/5 · +" + num(curIncome) + " KU¥/วัน)</p>" +
+        ? "<p>คุณเป็นเจ้าของกิจการนี้ (Lv." + lvl + "/5 · +" + num(curIncome) + " K$/วัน)</p>" +
           (lvl < 5
             ? (!canUpgrade ? "<p>⚠ ต้องมี Connection ตีบวกอย่างน้อย +" + reqUpLv + " จึงจะอัปเกรดกิจการนี้ได้</p>" : "") +
-              button("อัปเกรดเป็น Lv." + (lvl + 1) + " (" + num(upCost) + " KU¥ · รายได้ +35%)", "upgradeBiz('" + biz.id + "')", !canUpgrade || p.cash < upCost, "gold")
+              button("อัปเกรดเป็น Lv." + (lvl + 1) + " (" + num(upCost) + " K$ · รายได้ +35%)", "upgradeBiz('" + biz.id + "')", !canUpgrade || p.cash < upCost, "gold")
             : "<p>อัปเกรดถึงระดับสูงสุด (Lv.5) แล้ว</p>") +
           '<div class="bizSectionHead" style="margin-top:10px;"><strong>ของแต่งกิจการ (เพิ่มระดับ +0 ถึง +5)</strong></div><div class="shelf">' +
           (cfg.kalalandBusinessUpgrades || []).filter(u => u && u.enabled !== false).map(u => {
@@ -721,11 +721,11 @@ function bizDetail(bizId) {
             const isInst = bMap[u.id] !== undefined;
             const uLv = isInst ? Math.max(0, Math.min(5, Number(bMap[u.id]))) : 0;
             const uCost = isInst ? Math.round((u.price || 8000) * (0.6 + uLv * 0.4)) : Number(u.price || 8000);
-            const uLbl = !isInst ? ("🛒 " + num(uCost) + " KU¥") : (uLv >= 5 ? "เพิ่มระดับ +5/5 เต็ม" : "⬆ เพิ่มระดับ +" + (uLv + 1) + " (" + num(uCost) + " KU¥)");
+            const uLbl = !isInst ? ("🛒 " + num(uCost) + " K$") : (uLv >= 5 ? "เพิ่มระดับ +5/5 เต็ม" : "⬆ เพิ่มระดับ +" + (uLv + 1) + " (" + num(uCost) + " K$)");
             return button('<img class="tile itemCustomImg" src="' + esc(u.img) + '" alt=""><strong>' + esc(u.name) + (isInst ? ' (+' + uLv + '/5)' : '') + '</strong><small>💰 +' + num(u.incomeBonus || 0) + ' · ⚡ +' + (u.powerBonus || 0) + ' · 💎 +' + num(u.wealthBonus || 0) + ' · ⚠️ ' + (u.riskDelta || 0) + '%</small><b>' + uLbl + '</b>', "buyOrUpgradeBizItem('" + biz.id + "','" + u.id + "')", (isInst && uLv >= 5) || p.cash < uCost, "product");
           }).join("") +
           '</div>' +
-          button("ขายกิจการทิ้ง (รับเงินคืน " + num(sellVal) + " KU¥)", "sellBiz('" + biz.id + "')")
+          button("ขายกิจการทิ้ง (รับเงินคืน " + num(sellVal) + " K$)", "sellBiz('" + biz.id + "')")
         : (fullSlots ? "<p>ถือครองครบ " + MAX_OWNED_BIZ + " กิจการแล้ว (ต้องขายกิจการเดิมออกก่อนจึงจะซื้อเพิ่มได้)</p>" : "") +
           (b.rouletteDay !== p.day ? button("🎲 เสี่ยงโชคเปิดสิทธิ์ซื้อกิจการวันนี้", "spinBizRoulette(true)", false, "gold") : "") +
           acquireGridHtml) +
@@ -768,7 +768,7 @@ function upgradeBiz(bizId) {
   if (lvl >= 5 || !gp.ok || p.cash < cost) return;
   p.cash -= cost;
   b.levels[bizId] = lvl + 1;
-  p.note = "อัปเกรด " + biz.name + " เป็น Lv." + (lvl + 1) + " (+" + num(bizDailyIncome(biz)) + " KU¥/วัน)";
+  p.note = "อัปเกรด " + biz.name + " เป็น Lv." + (lvl + 1) + " (+" + num(bizDailyIncome(biz)) + " K$/วัน)";
   sound("coin");
   render();
   bizDetail(bizId);
@@ -783,7 +783,7 @@ function sellBiz(bizId) {
   p.cash += val;
   b.owned = b.owned.filter((id) => id !== bizId);
   delete b.levels[bizId];
-  p.note = "ขาย " + biz.name + " ได้รับเงิน " + num(val) + " KU¥";
+  p.note = "ขาย " + biz.name + " ได้รับเงิน " + num(val) + " K$";
   sound("coin");
   render();
   bizMap();
@@ -873,7 +873,7 @@ function acquireBiz(bizId, method) {
   if (method === "body") { p.energy = clamp(p.energy - 20); p.risk = clamp(p.risk + 8); }
   if (method === "blackmail") { b.heat = clamp(b.heat + 18); p.risk = clamp(p.risk + 12); }
   b.owned.push(biz.id);
-  p.note = "เข้าซื้อ " + biz.name + " สำเร็จ! (+" + num(biz.income) + " KU¥/วัน)";
+  p.note = "เข้าซื้อ " + biz.name + " สำเร็จ! (+" + num(biz.income) + " K$/วัน)";
   sound("coin");
   check();
   if (typeof maybeTriggerBizEvent === "function" && maybeTriggerBizEvent("buy", biz)) {
@@ -896,5 +896,5 @@ function bizDay(locked) {
   }
   p.cash += income;
   b.heat = clamp(b.heat + heatAdd - 2);
-  if (income > 0) p.note += (p.note ? " · " : "") + "รายได้กิจการ +" + num(income) + " KU¥";
+  if (income > 0) p.note += (p.note ? " · " : "") + "รายได้กิจการ +" + num(income) + " K$";
 }

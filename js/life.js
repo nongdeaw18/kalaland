@@ -34,7 +34,7 @@ function lifeMorning(locked){
  if(s.lastStudy<p.day-1)s.streak=0
  if(s.house&&!locked)p.energy=clamp(p.energy+3)
  if(s.wage&&!locked&&!noWork()&&!p.fainted){
-  p.cash+=s.wage;s.worked++;p.note+=' • งานประจำ +'+num(s.wage)+' KU¥'
+  p.cash+=s.wage;s.worked++;p.note+=' • งานประจำ +'+num(s.wage)+' K$'
   if(s.worked%5===0)changeK(3)
   if(s.worked===3)plan(45,1)
   if(s.worked===5)plan(60,1)
@@ -140,7 +140,7 @@ function lifeAct(n,i){
  if(action==='degree')s.degree=true
  if(['shop','job','raise','brand','degree'].includes(action)){
   s.wage=Math.min(3000,Math.max(600,s.wage+({shop:300,job:300,raise:450,brand:700,degree:600})[action]))
-  msg='รายได้ประจำ '+num(s.wage)+' KU¥/วัน'
+  msg='รายได้ประจำ '+num(s.wage)+' K$/วัน'
  }
  if(action==='retire'){
   if(p.day>=90){p.done=100;p.note='คุณได้พบกับชีวิตใหม่ บทเรียนนี้จะสอนให้คุณรู้ว่าชีวิตต้องใช้อย่างมีคุณค่า';s.retired=true}
@@ -231,12 +231,12 @@ function journal(){
   const desc=isVol
    ?'💎 มั่งคั่ง +1.5% · ช่วยสังคม'
    :(ok
-    ?('🧠 +'+(i===3?6:4)+(i===5?' · ⚠️ −6%':'')+(dailyTuition[i]?' · รายวัน '+num(dailyTuition[i])+' KU¥':''))
+    ?('🧠 +'+(i===3?6:4)+(i===5?' · ⚠️ −6%':'')+(dailyTuition[i]?' · รายวัน '+num(dailyTuition[i])+' K$':''))
     :('🔒 '+why))
   const disabled=p.done||doneToday||p.energy<=6||p.cash<cost||!ok
   return '<button type="button" class="pvpFloatBubble '+(isVol?'buffBubble':'actionBubble')+'" style="animation-delay:'+(i*0.16).toFixed(2)+'s" onclick="learn('+i+')" '+(disabled?'disabled':'')+'>'+
    '<img src="'+esc(npcImg)+'" alt="">'+
-   '<span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small><em>'+(cost?num(cost)+' KU¥':'ฟรี · ❤️ −6')+'</em></span></button>'
+   '<span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small><em>'+(cost?num(cost)+' K$':'ฟรี · ❤️ −6')+'</em></span></button>'
  }).join('')
  const customCards=(cfg?.customCourses||[]).filter(c=>c&&c.enabled!==false).map((c,idx)=>{
   const fee=Number(c.fee||0),eCost=Number(c.energyCost??6)
@@ -250,7 +250,7 @@ function journal(){
   const disabled=p.done||doneToday||p.energy<=eCost||p.cash<fee||!ok
   return '<button type="button" class="pvpFloatBubble actionBubble" onclick="learnCustomCourse(\''+esc(c.id)+'\')" '+(disabled?'disabled':'')+'>'+
    '<img src="'+esc(npcImg)+'" alt="">'+
-   '<span><b>'+(c.icon||'📚')+' '+esc(c.name)+'</b><small>'+esc(ok?(stats||'เพิ่มความรู้'):('🔒 ต้อง '+reqs.join(', ')))+'</small><em>'+(fee?num(fee)+' KU¥':'ฟรี')+'</em></span></button>'
+   '<span><b>'+(c.icon||'📚')+' '+esc(c.name)+'</b><small>'+esc(ok?(stats||'เพิ่มความรู้'):('🔒 ต้อง '+reqs.join(', ')))+'</small><em>'+(fee?num(fee)+' K$':'ฟรี')+'</em></span></button>'
  }).join('')
  show(
   '📚 เรียนหนังสือ & การศึกษา',
@@ -259,7 +259,7 @@ function journal(){
     '<strong>🎓 หมวดการศึกษาทั้งหมด · วันที่ '+p.day+'</strong>'+
     '<div style="font-size:12px;color:#cbd5e1;margin-top:4px;line-height:1.45;">'+
      '🧠 ฉลาด <b>'+p.iq+'</b> · เรียนแล้ว <b>'+s.classes+'</b> ครั้ง · ภาษา <b>'+s.lang+'/10</b> · ต่อเนื่อง <b>'+s.streak+'/7</b> วัน'+
-     (studyCost?'<br>📚 ค่าเรียนรายวัน '+num(studyCost)+' KU¥/วัน':'')+
+     (studyCost?'<br>📚 ค่าเรียนรายวัน '+num(studyCost)+' K$/วัน':'')+
      (p.communityWealth?'<br>🤝 อาสาช่วยชุมชน: 💎 มั่งคั่งสะสม <b>+'+Number(p.communityWealth).toFixed(1)+'%</b>':'')+
     '</div>'+
     '<div style="font-size:11.5px;color:#fde68a;margin-top:4px;">'+(doneToday?'✅ วันนี้เรียน/ทำกิจกรรมแล้ว (รอวันพรุ่งนี้)':p.energy<=6?'⚠️ พักเพิ่ม ❤️ ก่อน (ต้องใช้ ❤️ −6)':'เลือกเรียนหรืออาสาได้วันละ 1 กิจกรรม · ❤️ −6')+'</div>'+
@@ -331,7 +331,7 @@ function roseTick(){
 function roseMenu(){
  const day=roseDay()
  return '<div class="lifeSummary"><b>🥀 กุหลาบดำ • โรคสมมุติในเกม</b><br>'+(day?'วันที่ '+day+'/20 · '+(day>=15?'งดงาน':day>=7?'ลูกค้าลดลง':day>=4?'เริ่มมีผื่น':'ยังไม่มีผื่น'):'ยังไม่พบกุหลาบดำ')+'<br>ต้องมีคนวงในหมอหรือพยาบาล +8 และยาสารพัดนึก 1 ชิ้นก่อนถึงวันที่ 20</div>'+
- button(p.panacea?'มียาสารพัดนึกแล้ว':'ยาสารพัดนึก · 150,000 KU¥','roseCare(false)',!!p.panacea||p.cash<150000)+
+ button(p.panacea?'มียาสารพัดนึกแล้ว':'ยาสารพัดนึก · 150,000 K$','roseCare(false)',!!p.panacea||p.cash<150000)+
  (day?button('รักษากุหลาบดำ '+(healer()!=null?'• มีคนวงในที่ช่วยรักษาได้':'• ขาดคนวงในสายแพทย์ +8'),'roseCare(true)',!p.panacea||healer()==null,'gold'):'')
 }
 function roseCare(cure){
