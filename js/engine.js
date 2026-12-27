@@ -593,13 +593,31 @@ function advance(awake = false, locked = false) {
     p.ofForgottenCutscene = true;
   }
   if (typeof maybeScheduleLifeEventOnAdvance === "function") maybeScheduleLifeEventOnAdvance();
+  if (!locked && p.corruptionPopup && typeof openCorruptionCaseModal === "function") {
+    const cp = p.corruptionPopup;
+    delete p.corruptionPopup;
+    setTimeout(() => openCorruptionCaseModal(cp.j, cp.cost), 650);
+  }
   if (p.loan && !locked) {
     const lender = p.loan.lender || "แก๊งทวงหนี้";
     if (p.day >= p.loan.dueDay) {
-      if (p.cash >= p.loan.debt) {
+      const hasAutoClear = (typeof hasHighMafiaPartner === "function" && hasHighMafiaPartner()) || (typeof specialAuthorityLinks === "function" && specialAuthorityLinks().some((x) => x.isLover));
+      if (hasAutoClear) {
+        p.note += (p.note ? " · " : "") + "🛡️ เส้นสายระดับสูง/มาเฟียเคลียร์หนี้" + lender + " ครบกำหนดให้ฟรี 100%! (แบนกู้ 15 วัน)";
+        p.loanBanUntil = p.day + 15;
+        delete p.loan;
+      } else if (p.cash >= p.loan.debt) {
         p.cash -= p.loan.debt;
         p.note += (p.note ? " · " : "") + lender + " หักหนี้ครบ " + num(p.loan.debt) + " K$";
         delete p.loan;
+      } else if (typeof hasDarkPartner === "function" && hasDarkPartner()) {
+        const missed = (p.loan.missed || 0) + 1;
+        const rate = missed === 1 ? 1.2 : missed === 2 ? 1.35 : 1.5;
+        p.loan.missed = missed;
+        p.loan.debt = Math.round((p.loan.debt * rate) / 100) * 100;
+        p.loan.dueDay = p.day + 5;
+        p.risk = clamp((p.risk || 0) + 8);
+        p.note += (p.note ? " · " : "") + "🕶️ สายโลกมืดช่วยกันไม่ให้โดนขายไต! หนี้ทบขั้น " + missed + " เป็น " + num(p.loan.debt) + " K$ (ขยายเวลา 5 วัน · ⚠️ +8%)";
       } else if (p.day > 20) {
         p.done = 8;
         p.note = "🚨 คืนหนี้" + lender + " ไม่ทันภายใน 7 วัน · โดนจับไปขายไต!";

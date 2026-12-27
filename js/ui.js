@@ -769,6 +769,90 @@ function currentLenderObj(){
 function currentLender(){
   return currentLenderObj().name;
 }
+function getLoanClearOption(){
+  if (!p?.loan) return null;
+  const auths = typeof specialAuthorityLinks === "function" ? specialAuthorityLinks() : [];
+  const authLover = auths.find((x) => x.isLover);
+  if (authLover) return { mode: "free", cost: 0, label: "🛡️ " + authLover.l.name + " (" + authLover.c.name + ") เคลียร์หนี้ฟรี 100%" };
+  if (typeof hasHighMafiaPartner === "function" && hasHighMafiaPartner()) {
+    return { mode: "free", cost: 0, label: "🕶️ มาเฟียระดับสูงเคลียร์หนี้ฟรี 100%" };
+  }
+  const authFling = auths.find((x) => !x.isLover);
+  if (authFling) {
+    const half = Math.round((p.loan.debt || 0) * 0.5);
+    return { mode: "half", cost: half, label: "🤝 " + authFling.l.name + " ลดหนี้ 50% (จ่าย " + num(half) + " K$)" };
+  }
+  return null;
+}
+function clearDebtWithConnection(){
+  if (catchUp()) return render();
+  const opt = getLoanClearOption();
+  if (!p?.loan || !opt || p.done) return;
+  const lender = p.loan.lender || "เจ้าหนี้นอกระบบ";
+  if (opt.mode === "free") {
+    delete p.loan;
+    p.loanBanUntil = p.day + 15;
+    p.note = "🛡️ " + opt.label + " สำเร็จ! (แก๊งนอกระบบแบนคุณ 15 วัน)";
+    sound("coin");
+    modal.close();
+    render();
+    return;
+  }
+  if (p.cash < opt.cost) return gameNotice("💰 เงินสดไม่พอ (ต้องใช้ " + num(opt.cost) + " K$)");
+  p.cash -= opt.cost;
+  delete p.loan;
+  p.note = "🤝 ใช้เส้นสายลดหนี้" + lender + " 50% · จ่าย " + num(opt.cost) + " K$ ปิดหนี้เรียบร้อย!";
+  sound("coin");
+  modal.close();
+  render();
+}
+function openCorruptionCaseModal(j, cost){
+  if (!p || p.done || !p.lovers?.includes(j)) return;
+  const l = p.links?.[j], c = career(j);
+  if (!l || !c) return;
+  const img = (l.avatar && !l.avatar.startsWith("blob:")) ? l.avatar : (c.avatarImage || "assets/npcs/vip_police.jpg");
+  const canPay = (p.cash || 0) >= cost;
+  show(
+    "⚖️ คดีทุจริตเข้าตัว!",
+    '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(28,10,16,.58),rgba(8,12,26,.94)),url(\'assets/pvp/room_gov_state.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:12px;border:1.5px solid #f87171;">' +
+      '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">' +
+        '<img src="' + esc(img) + '" alt="" style="width:74px;height:74px;border-radius:50%;object-fit:cover;border:2.5px solid #fde047;flex-shrink:0;">' +
+        '<div style="text-align:left;">' +
+          '<strong style="color:#fde68a;font-size:15px;">' + esc(l.name) + ' · ' + esc(c.name) + '</strong>' +
+          '<div style="font-size:12px;color:#fecaca;margin-top:3px;line-height:1.45;">"งานเข้าแล้ว! ป.ป.ช. กับชุดสืบกำลังไล่เช็กเส้นทางเงินของเรา ถ้าไม่มีเงินอุดเรื่องด่วน พี่คงต้องหายตัวไปก่อนนะ!"</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pvpInfoCard" style="margin-bottom:10px;border-color:rgba(248,113,113,.5);">' +
+        '<b>💰 ค่าเคลียร์คดีทุจริต: <span style="color:#fca5a5;">' + num(cost) + ' K$</span></b>' +
+        '<div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;">เงินสดของคุณตอนนี้: <b>' + num(p.cash) + ' K$</b> · หากไม่จ่าย ' + esc(l.name) + ' จะถูกสั่งย้ายและหายไปทันที</div>' +
+      '</div>' +
+      '<div class="pvpTwoBtn">' +
+        button("✂️ ปล่อยหายตัว (+6% เสี่ยง)", "resolveCorruptionCase(" + j + "," + cost + ",false)", false, "danger") +
+        button("💰 จ่ายเคลียร์ " + num(cost) + " K$", "resolveCorruptionCase(" + j + "," + cost + ",true)", !canPay, "gold") +
+      '</div>' +
+    '</div>'
+  );
+}
+function resolveCorruptionCase(j, cost, pay){
+  if (!p || p.done) return;
+  const l = p.links?.[j], c = career(j);
+  const nm = l?.name || "สายอำนาจ";
+  if (pay) {
+    if ((p.cash || 0) < cost) return gameNotice("💰 เงินสดไม่พอเคลียร์คดี!");
+    p.cash -= cost;
+    p.risk = clamp((p.risk || 0) - 4);
+    p.note = "⚖️ จ่ายเงินอุดคดีทุจริตให้ " + nm + " (−" + num(cost) + " K$) ยังคงคบต่อได้!";
+    sound("coin");
+  } else {
+    if (typeof removePartner === "function") removePartner(j);
+    p.risk = clamp((p.risk || 0) + 6);
+    p.note = "⚖️ เงินไม่ถึงเคลียร์คดีทุจริต · " + nm + " (" + (c?.name || "") + ") ถูกสั่งย้ายและหายไปทันที! (⚠️ +6%)";
+    sound("alert");
+  }
+  modal.close();
+  save();
+  render();
+}
 function loanBubble(){
   const box = $("dmAnswer");
   if (!box) return loanMenu(true);
@@ -782,20 +866,29 @@ function loanBubble(){
   if (p.loan) {
     const daysLeft = Math.max(0, p.loan.dueDay - p.day);
     const lines = getLoanGangLines(lender, daysLeft, p.loan.dueDay);
+    const clr = getLoanClearOption();
+    const darkSafe = typeof hasDarkPartner === "function" && hasDarkPartner();
     html("dmAnswer",
       circleHtml +
       '<div class="dm-title"><b>' + esc(lender) + ' · ทวงหนี้ ' + num(p.loan.debt) + ' K$</b><br>"' + esc(lines.collect) + '"</div>' +
-      '<small>ระหว่างเป็นหนี้: ทำงานหนักขึ้น 2 เท่า • คืนไม่ทันอาจโดนขายไต!</small>' +
-      '<div>' + button("ยังไม่คืน", "focusedLoan=false;drawDM()") + button("💳 คืนหนี้ " + num(p.loan.debt) + " K$", "focusedLoan=false;repayLoan()", p.cash < p.loan.debt) + '</div>'
+      '<small>ระหว่างเป็นหนี้: ทำงานหนักขึ้น 2 เท่า • ' + (darkSafe ? '🕶️ มีสายโลกมืดช่วยกันไม่ให้โดนขายไต (ทบดอกแทน)' : 'คืนไม่ทันอาจโดนขายไต!') + '</small>' +
+      '<div>' +
+        button("ยังไม่คืน", "focusedLoan=false;drawDM()") +
+        button("💳 คืนหนี้ " + num(p.loan.debt) + " K$", "focusedLoan=false;repayLoan()", p.cash < p.loan.debt) +
+        (clr ? button(clr.label, "focusedLoan=false;clearDebtWithConnection()", clr.cost > 0 && p.cash < clr.cost, "gold") : "") +
+      '</div>'
     );
     return;
   }
+  const banned = p.loanBanUntil && p.day < p.loanBanUntil;
   const offerLines = getLoanGangLines(lender, lc.days || 7, (p.day || 1) + (lc.days || 7));
+  const darkDisc = typeof hasDarkPartner === "function" && hasDarkPartner();
+  const effRepay = darkDisc ? Math.round((lc.repay || 28000) * 0.8) : (lc.repay || 28000);
   html("dmAnswer",
     circleHtml +
-    '<div class="dm-title"><b>' + esc(lender) + ' · กู้นอกระบบ +' + num(lc.amount) + ' K$</b><br>"' + esc(offerLines.offer) + '"</div>' +
-    '<small>เงินสดตอนนี้ ' + num(p.cash) + ' K$ · คืน ' + num(lc.repay) + ' K$ ภายใน ' + lc.days + ' วัน · ทำงานหนักขึ้น 2 เท่า</small>' +
-    '<div>' + button("ไม่เอา", "focusedLoan=false;drawDM()") + button("💸 เอาเงิน +" + num(lc.amount) + " K$", "focusedLoan=false;takeLoan()") + '</div>'
+    '<div class="dm-title"><b>' + esc(lender) + ' · กู้นอกระบบ +' + num(lc.amount) + ' K$</b><br>"' + (banned ? 'แกรู้จักคนใหญ่คนโตมาเบี้ยวพวกฉัน! แบนไม่ให้กู้จนถึงวันที่ ' + p.loanBanUntil : esc(offerLines.offer)) + '"</div>' +
+    '<small>เงินสดตอนนี้ ' + num(p.cash) + ' K$ · คืน ' + num(effRepay) + ' K$' + (darkDisc ? ' (สายมืดลด −20%)' : '') + ' ภายใน ' + lc.days + ' วัน</small>' +
+    '<div>' + button("ไม่เอา", "focusedLoan=false;drawDM()") + button(banned ? "⛔ โดนแบนถึงวันที่ " + p.loanBanUntil : "💸 เอาเงิน +" + num(lc.amount) + " K$", "focusedLoan=false;takeLoan()", !!banned) + '</div>'
   );
 }
 function loanMenu(fromWarn = false){
@@ -805,6 +898,10 @@ function loanMenu(fromWarn = false){
   const gObj = currentLenderObj();
   const lender = gObj.name;
   const daysLeft = l ? Math.max(0, l.dueDay - p.day) : 0;
+  const clr = getLoanClearOption();
+  const banned = !l && p.loanBanUntil && p.day < p.loanBanUntil;
+  const darkDisc = typeof hasDarkPartner === "function" && hasDarkPartner();
+  const effRepay = darkDisc ? Math.round((lc.repay || 28000) * 0.8) : (lc.repay || 28000);
   const banner = (lc.bg || gObj.img)
     ? '<div class="activityBanner"' + (lc.bg ? ' style="background-image:linear-gradient(rgba(16,12,20,.58),rgba(16,12,20,.88)),url(' + esc(lc.bg) + ')"' : '') + '>' + (gObj.img ? '<img class="bannerArt" src="' + esc(gObj.img) + '" alt="">' : '') + '<div class="bannerMeta"><strong>' + esc(lender) + '</strong></div></div>'
     : '';
@@ -812,12 +909,13 @@ function loanMenu(fromWarn = false){
     l ? lender + " · ทวงหนี้" : (fromWarn ? "⚠️ เงินสดต่ำกว่า " + num(lc.triggerCash) + " K$ · " + lender : "💸 กู้นอกระบบ (" + lender + ")"),
     banner + '<div class="lifeSummary">' +
     (l
-      ? '<b>⚠ ติดหนี้' + esc(lender) + ' ' + num(l.debt) + ' K$</b><br>เหลือเวลาคืน <b>' + daysLeft + ' วัน</b> (ครบกำหนดวันที่ ' + l.dueDay + ')<br><small>ระหว่างเป็นหนี้: ทำงานหนักขึ้น 2 เท่า (❤️ −20/งาน) • ถ้าคืนไม่ทันอาจโดนจับไปขายไต!</small>'
-      : '<b>' + esc(lender) + ' · เงินสดตอนนี้ ' + num(p.cash) + ' K$</b><br><small>กู้ด่วน +' + num(lc.amount) + ' K$ (ยอดคืน ' + num(lc.repay) + ' K$ ภายใน ' + lc.days + ' วัน)<br>⚠ ระหว่างเป็นหนี้ต้องทำงานหนักขึ้น 2 เท่า และหากคืนไม่ทันอาจโดนขายไต!</small>') +
+      ? '<b>⚠ ติดหนี้' + esc(lender) + ' ' + num(l.debt) + ' K$</b><br>เหลือเวลาคืน <b>' + daysLeft + ' วัน</b> (ครบกำหนดวันที่ ' + l.dueDay + ')<br><small>ระหว่างเป็นหนี้: ทำงานหนักขึ้น 2 เท่า (❤️ −20/งาน) • ' + (darkDisc ? '🕶️ มีสายโลกมืดช่วยกันไม่ให้โดนขายไต (ทบดอกขั้นบันไดแทน)' : 'ถ้าคืนไม่ทันอาจโดนจับไปขายไต!') + '</small>'
+      : '<b>' + esc(lender) + ' · เงินสดตอนนี้ ' + num(p.cash) + ' K$</b><br><small>' + (banned ? '⛔ แก๊งนอกระบบแบนคุณจนถึงวันที่ ' + p.loanBanUntil + ' (จากการใช้เส้นสายล้างหนี้)' : 'กู้ด่วน +' + num(lc.amount) + ' K$ (ยอดคืน ' + num(effRepay) + ' K$' + (darkDisc ? ' · สายมืดลด −20%' : '') + ' ภายใน ' + lc.days + ' วัน)<br>⚠ ระหว่างเป็นหนี้ต้องทำงานหนักขึ้น 2 เท่า') + '</small>') +
     '</div>' +
     (l
-      ? button("💳 คืนหนี้ทั้งหมด · " + num(l.debt) + " K$", "repayLoan()", p.done || p.cash < l.debt, "gold")
-      : button("💸 กู้กับ" + esc(lender) + " +" + num(lc.amount) + " K$", "takeLoan()", p.done || p.ev === "jail", "gold") +
+      ? button("💳 คืนหนี้ทั้งหมด · " + num(l.debt) + " K$", "repayLoan()", p.done || p.cash < l.debt, "gold") +
+        (clr ? button(clr.label, "clearDebtWithConnection()", p.done || (clr.cost > 0 && p.cash < clr.cost), "gold") : "")
+      : button(banned ? "⛔ โดนแบนถึงวันที่ " + p.loanBanUntil : "💸 กู้กับ" + esc(lender) + " +" + num(lc.amount) + " K$", "takeLoan()", p.done || p.ev === "jail" || !!banned, "gold") +
         button(fromWarn ? "ไม่เอา (หาเงินเอง)" : "ปิด", "modal.close()"))
   );
 }
@@ -825,11 +923,14 @@ function takeLoan(){
   if (catchUp()) return render();
   const lc = typeof defaultLoanConfig === "function" ? defaultLoanConfig(cfg) : { enabled: true, amount: 20000, repay: 28000, days: 7 };
   if (lc.enabled === false || p.done || p.ev === "jail" || p.loan) return;
+  if (p.loanBanUntil && p.day < p.loanBanUntil) return gameNotice("⛔ แก๊งนอกระบบแบนคุณถึงวันที่ " + p.loanBanUntil);
   const lender = currentLender();
+  const darkDisc = typeof hasDarkPartner === "function" && hasDarkPartner();
+  const debtAmt = darkDisc ? Math.round(Number(lc.repay || 28000) * 0.8) : Number(lc.repay || 28000);
   p.cash += Number(lc.amount || 20000);
-  p.loan = { lender, debt: Number(lc.repay || 28000), dueDay: p.day + Math.max(1, Number(lc.days || 7)) };
+  p.loan = { lender, debt: debtAmt, dueDay: p.day + Math.max(1, Number(lc.days || 7)), missed: 0 };
   delete p.loanOfferName;
-  p.note = lender + " โอนแล้ว +" + num(lc.amount) + " K$ (คืน " + num(p.loan.debt) + " K$ ภายในวันที่ " + p.loan.dueDay + " · ทำงานหนักขึ้น 2 เท่า)";
+  p.note = lender + " โอนแล้ว +" + num(lc.amount) + " K$ (คืน " + num(p.loan.debt) + " K$" + (darkDisc ? " · สายมืดลด −20%" : "") + " ภายในวันที่ " + p.loan.dueDay + " · ทำงานหนักขึ้น 2 เท่า)";
   sound("coin");
   render();
 }
@@ -1084,6 +1185,15 @@ function buildKalalandConfig(tracksArr, careersArr, eventsArr, adminBg = "", pla
       photo: c.avatarImage || "",
       portrait: "",
     };
+  });
+  const specialAuthorityCareers = [
+    { id: 851, numericId: 851, rawId: "vip_police", name: "👮 ตำรวจสายอำนาจ", track: "gov_state", trackLogo: "🛡️", tier: 4, age: 34, danger: 4, income: { lover: 1850, fling: 1150 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_police.jpg", photo: "assets/npcs/vip_police.jpg", portrait: "" },
+    { id: 852, numericId: 852, rawId: "vip_military", name: "🎖️ นายทหารสายคุมพื้นที่", track: "gov_state", trackLogo: "🛡️", tier: 4, age: 32, danger: 4, income: { lover: 1900, fling: 1200 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_military.jpg", photo: "assets/npcs/vip_military.jpg", portrait: "" },
+    { id: 853, numericId: 853, rawId: "vip_lawyer", name: "⚖️ ทนายความมือทอง", track: "gov_state", trackLogo: "🛡️", tier: 4, age: 31, danger: 3, income: { lover: 1950, fling: 1200 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_lawyer.jpg", photo: "assets/npcs/vip_lawyer.jpg", portrait: "" },
+    { id: 854, numericId: 854, rawId: "vip_official", name: "🏛️ เจ้าหน้าที่รัฐระดับสูง", track: "gov_state", trackLogo: "🛡️", tier: 5, age: 44, danger: 5, income: { lover: 2100, fling: 1300 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_official.jpg", photo: "assets/npcs/vip_official.jpg", portrait: "" },
+  ];
+  specialAuthorityCareers.forEach((sc) => {
+    if (!normalizedCareers.some((x) => x.id === sc.id)) normalizedCareers.push(sc);
   });
 
   const eventsDict = {

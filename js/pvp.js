@@ -497,6 +497,9 @@ const duels = (() => {
       const dfLv = Math.max(0, Math.min(5, Number(rival.defLevels?.[d.id] || 0)));
       chance -= Math.round(((d.defBonus || 10) + dfLv * 3) * 0.85);
     }
+    if (rival.authDefPct > 0) {
+      chance -= Math.min(20, Number(rival.authDefPct || 0));
+    }
 
     return {
       chance: Math.max(8, Math.min(94, Math.round(chance))),
@@ -562,6 +565,11 @@ const duels = (() => {
           connPower: 24 + (Array.isArray(d.lovers) ? d.lovers.length * 10 : 0),
           defBuffs: Array.isArray(d.pvp?.defBuffs) ? d.pvp.defBuffs : [],
           defLevels: (d.pvp?.defLevels && typeof d.pvp.defLevels === "object") ? d.pvp.defLevels : {},
+          authDefPct: Math.min(20, (Array.isArray(d.lovers) ? d.lovers : []).reduce((s, lid) => {
+            if (![951, 952, 953, 954].includes(Number(lid) % 1000)) return s;
+            if (d.links?.[lid]?.away) return s;
+            return s + Math.max(1, Math.min(5, Number(d.levels?.[lid] || 0))) * 4;
+          }, 0)),
           shieldUntil: Number(d.pvpShieldUntil || 0),
           businesses: bizObjs,
         });

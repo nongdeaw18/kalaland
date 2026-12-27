@@ -88,10 +88,38 @@ function partnerItemBuff(track){
  });
  return bonusPct;
 }
+function isSpecialAuthority(c){
+ return !!c&&(!!c.specialAuthority||[851,852,853,854].includes(Number(c.id)));
+}
+function specialAuthorityLinks(){
+ return (p?.lovers||[]).map(j=>{
+  const c=career(j), l=p.links?.[j];
+  if(!c||!l||l.away||!isSpecialAuthority(c))return null;
+  return {j,c,l,lv:Math.min(5,lv(j)),isLover:l.kind==='lover'};
+ }).filter(Boolean);
+}
+function specialAuthorityPvpDefense(){
+ const list=specialAuthorityLinks();
+ if(!list.length)return 0;
+ return Math.min(20,list.reduce((s,x)=>s+Math.max(1,x.lv)*4,0));
+}
+function hasDarkPartner(){
+ return (p?.lovers||[]).some(j=>{
+  const c=career(j), l=p.links?.[j];
+  return c&&l&&!l.away&&(c.track==='grey_under'||c.grey);
+ });
+}
+function hasHighMafiaPartner(){
+ return (p?.lovers||[]).some(j=>{
+  const c=career(j), l=p.links?.[j];
+  return c&&l&&!l.away&&(c.track==='grey_under'||c.grey)&&((c.tier||1)>=4||lv(j)>=4);
+ });
+}
 function partnerIncome(j){
  const l=p.links[j],c=career(j)
  const itemBuff=c?partnerItemBuff(c.track):0
- return l.away?0:Math.floor(c.income[l.kind]*(1+(B().plus[lv(j)]+itemBuff)/100))
+ const authMult=isSpecialAuthority(c)?1.25:1
+ return l.away?0:Math.floor(c.income[l.kind]*(1+(B().plus[lv(j)]+itemBuff)/100)*authMult)
 }
 function matchRow(rows,a,b){return rows.find(([x,y])=>x===a&&y===b||x===b&&y===a)}
 function duo(j,k,kind=p.links[k]?.kind){
@@ -272,6 +300,26 @@ function partnerDay(){
   delta[2]+=Math.max(1,Math.floor(synHoldBonus*0.8));
   delta[3]+=synHoldBonus;
  }
+ const authList=specialAuthorityLinks();
+ if(authList.length){
+  let eDrain=0;
+  for(const a of authList){
+   eDrain+=(a.isLover?6:3);
+   delta[2]+=(a.isLover?3:2);
+   delta[3]+=(a.isLover?4:2);
+  }
+  delta[0]-=Math.min(12,eDrain);
+  const loverAuthCount=authList.filter(a=>a.isLover).length;
+  const corrCooldown=!p.lastCorruptionDay||(p.day-p.lastCorruptionDay>=3);
+  const corrChance=Math.min(45,authList.length*10+(loverAuthCount>=2?15:0));
+  if(corrCooldown&&rand(100)<corrChance){
+   const target=authList[rand(authList.length)];
+   const tLv=target.lv;
+   const cost=(tLv<=2&&(p.day||1)<30)?(30000+tLv*15000):(100000+Math.max(0,tLv-2)*16000);
+   p.lastCorruptionDay=p.day;
+   p.corruptionPopup={j:target.j,cost};
+  }
+ }
  ;['energy','iq','luck','beauty'].forEach((k,i)=>p[k]=clamp(p[k]+delta[i]))
  p.lastBuff=delta
  const buffSummary=['❤️','🧠','🎲','✨'].map((lbl,i)=>delta[i]?lbl+(delta[i]>0?' +':' ')+delta[i]:'').filter(Boolean).join(' · ')
@@ -311,14 +359,16 @@ function rollNPC(slot){
  let list=[...pool]
  const old=r.cards[slot]
  if(list.length>1)list=list.filter(c=>c.id!==old?.id)
+ const specialAuthPool=(cfg.careers||[]).filter(c=>c&&c.enabled&&isSpecialAuthority(c)&&c.id!==old?.id);
+ const rollSpecialAuth=specialAuthPool.length&&rand(100)<12;
  const trackPull=typeof partnerTrackCounts==='function'?partnerTrackCounts():{}
  const acadBonus=academicPull()
  const weightedList=list.flatMap(c=>Array(1+Math.min(3,p.venueTracks?.[c.track]||0)+(trackPull[c.track]||0)*2+(c.track===circles[3]?acadBonus:0)).fill(c))
- const c=weightedList[rand(weightedList.length)]
+ const c=rollSpecialAuth?specialAuthPool[rand(specialAuthPool.length)]:weightedList[rand(weightedList.length)]
  let id=c.id+100
  while(p.lovers.includes(id))id+=1000
  const femaleChance=["male","tomboy","lesbian"].includes(p?.gender)?60:45
- const gender=rand(100)<femaleChance?"female":"male"
+ const gender=isSpecialAuthority(c)?"male":(rand(100)<femaleChance?"female":"male")
  const rawPool=gender==="female"
   ? (cfg?.npcNamesFemale?.length?cfg.npcNamesFemale:(typeof FEMALE_NPC_NAMES!=="undefined"?FEMALE_NPC_NAMES:["แพรวา","ใบเฟิร์น","น้ำหวาน","พลอย"]))
   : (cfg?.npcNamesMale?.length?cfg.npcNamesMale:nicknames)
@@ -402,6 +452,7 @@ function showLink(j){
    '<h3 style="margin:0 0 2px;">'+esc(l.name)+' '+gMark+' · '+(l.kind==="lover"?"คนวงใน":"เส้นสาย")+' +'+(relLv)+'/5</h3>'+
    '<div style="font-weight:700;color:#fde68a;margin-bottom:4px;">'+esc(c?.name||cfg.jobs[j])+'</div>'+
    '<div style="font-size:.92em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'+trackIconHtml(c?.track,34)+'<span><b>Lv.'+(c?.tier||1)+'</b>'+(l.away?" · ไม่มาวันนี้":" · "+num(incomeDM(j))+" K$/วัน")+(influence(j)?' · ⚡ '+influence(j)+'%':'')+' · 🔒 '+holdVal+'%</span></div>'+
+   (isSpecialAuthority(c)?'<div style="font-size:11px;color:#93c5fd;margin-top:4px;">🛡️ สายอำนาจพิเศษ · รายได้ +25% · กัน PvP −'+(Math.max(1,relLv)*4)+'% · '+(l.kind==='lover'?'ล้างหนี้ 100%':'ลดหนี้ 50%')+'</div>':'')+
   '</div>'+
   '<img class="bigNpcArt" src="'+esc(bigImg)+'" alt="" onerror="this.onerror=null;this.src=\'assets/npcs/face_01.png\'">'+
  '</div><div class="matchActions">'+
