@@ -68,7 +68,9 @@ function rank() {
 }
 function save() {
   if(typeof previewMode!=="undefined"&&previewMode)return;
-  localStorage.setItem(key, JSON.stringify(p));
+  const raw = JSON.stringify(p);
+  localStorage.setItem(key, raw);
+  if (typeof queueCloud === "function") queueCloud(raw);
   const entry = { name: p.name, points: score(), rank: rank(), updatedAt: Date.now() };
   let list = JSON.parse(localStorage.dmBoard || "[]").filter(
     (x) => x.name !== p.name,
