@@ -233,6 +233,21 @@ function partnerDay(){
   if(rand(100)<(l.kind==='lover'?55:25)+(lv(j)>=2?10:0))p.contacts=(p.contacts||0)+c.tier
   if(lv(j)&&rand(100)<15){p.cash+=100*lv(j);if(lv(j)>=7)p.charges=(p.charges||0)+1}
   if(lv(j)>=5&&rand(100)<12)book().referral=rand(3)
+  if(l.holdCashAuto){
+   const lastB=Number(l.holdCashLastBill||p.day);
+   if(p.day-lastB>=3){
+    const cFee=Number(l.holdCashCost||(1500+(c.tier||1)*800));
+    if(p.cash>=cFee){
+     p.cash-=cFee;
+     l.holdCashLastBill=p.day;
+     l.hold=Math.min(100,(l.hold||0)+28);
+     p.note=(p.note?p.note+' · ':'')+'💰 หักออโต้ค่าบังคับอยู่ '+l.name+' −'+num(cFee)+' K$ (รอบ 3 วัน)';
+    }else{
+     l.holdCashAuto=false;
+     p.note=(p.note?p.note+' · ':'')+'⚠️ เงินไม่พอหักค่าบังคับอยู่ '+l.name+' (หยุดหักออโต้)';
+    }
+   }
+  }
   if(l.hold>0){
    const tierLv=Math.max(1,Number(c.tier||1))+Math.floor(Math.min(5,lv(j))/2);
    const decay=l.kind==='lover'?(5+tierLv*2):(3+tierLv);
@@ -396,10 +411,10 @@ function showLink(j){
  (canBaby?button("👶 ขอมีลูกด้วย","haveBaby("+j+")",false,"gold"):"")+
  button("เลิกคบ","unlinkNPC("+j+")",false,"nextNPC")+
  '<div class="pvpInfoCard" style="margin-top:8px;">'+
-  '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;"><strong>🔒 บังคับอยู่ ('+holdVal+'%)</strong><small style="color:#94a3b8;">กันหลุดตอนคู่ขัดแย้ง · ลดทุกวัน</small></div>'+
-  '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;"><strong>🔒 บังคับอยู่ ('+holdVal+'%)</strong><small style="color:#94a3b8;">'+(l.holdCashAuto?'💰 หักออโต้ทุก 3 วัน':'กันหลุดตอนคู่ขัดแย้ง')+'</small></div>'+
+  '<div class="holdBtnRow">'+
    button("🧠<small>−4 · +24%</small>","holdConnection("+j+",'iq')",holdVal>=100||(p.iq||0)<15)+
-   button("💰<small>"+num(holdCostCash)+" K$</small>","holdConnection("+j+",'cash')",holdVal>=100||p.cash<holdCostCash,"gold")+
+   button("💰<small>"+(l.holdCashAuto?"ออโต้ 3 วัน ✓":num(holdCostCash)+" K$/3วัน")+"</small>","holdConnection("+j+",'cash')",!l.holdCashAuto&&p.cash<holdCostCash,"gold")+
    button("✨<small>−4 · +24%</small>","holdConnection("+j+",'beauty')",holdVal>=100||(p.beauty||0)<15)+
   '</div>'+
  '</div>')
@@ -409,18 +424,28 @@ function holdConnection(j,mode){
  const l=p.links?.[j], c=career(j);
  if(!l||!c||p.done||p.ev==='jail')return;
  const cur=Number(l.hold||0);
- if(cur>=100)return;
  const cashCost=1500+(c.tier||1)*800;
+ if(mode==='cash'){
+  if(l.holdCashAuto){
+   l.holdCashAuto=false;
+   p.note="💰 ยกเลิกหักเงินออโต้ค่าบังคับอยู่ของ "+l.name+" แล้ว";
+   save();render();showLink(j);return;
+  }
+  if(p.cash<cashCost)return gameNotice("💰 เงินสด K$ ไม่พอ");
+  p.cash-=cashCost;
+  l.hold=Math.min(100,cur+28);
+  l.holdCashAuto=true;
+  l.holdCashLastBill=p.day;
+  l.holdCashCost=cashCost;
+  p.note="🔒 ใช้ 💰 บังคับอยู่กับ "+l.name+" ("+l.hold+"% · หักออโต้ "+num(cashCost)+" K$ ทุก 3 วัน)";
+  sound("coin");save();render();showLink(j);return;
+ }
+ if(cur>=100)return;
  if(mode==='iq'){
   if((p.iq||0)<15)return gameNotice("🧠 ฉลาดไม่พอ");
   p.iq=clamp(p.iq-4);
   l.hold=Math.min(100,cur+24);
   p.note="🔒 ใช้ 🧠 บังคับอยู่กับ "+l.name+" ("+l.hold+"%)";
- }else if(mode==='cash'){
-  if(p.cash<cashCost)return gameNotice("💰 เงินสด K$ ไม่พอ");
-  p.cash-=cashCost;
-  l.hold=Math.min(100,cur+28);
-  p.note="🔒 ใช้ 💰 บังคับอยู่กับ "+l.name+" ("+l.hold+"% · −"+num(cashCost)+" K$)";
  }else if(mode==='beauty'){
   if((p.beauty||0)<15)return gameNotice("✨ เสน่ห์ไม่พอ");
   p.beauty=clamp(p.beauty-4);
