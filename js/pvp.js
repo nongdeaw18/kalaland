@@ -491,6 +491,15 @@ const duels = (() => {
     if (helpers.some((h) => h.id === "shop_bodyguard")) chance += 6;
     if (helpers.some((h) => h.id === "shop_lawyer") && action.id === "lawsuit") chance += 5;
 
+    // Held Authority Gift Items PvP Attack Buffs (up to +14%)
+    const ag = p?.authGifts || {};
+    let giftAtk = 0;
+    if (ag.auth_dossier > 0) giftAtk += 4;
+    if (ag.auth_envelope > 0) giftAtk += 5;
+    if (ag.auth_vipcard > 0) giftAtk += 4;
+    if (ag.auth_emblem > 0) giftAtk += 4;
+    if (giftAtk > 0) chance += Math.min(14, giftAtk);
+
     // Rival Defense Buffs (including +0..+5 defense upgrade levels!)
     const rvDefs = (rival.defBuffs || []).map((id) => PVP_BUFFS.find((b) => b.id === id)).filter(Boolean);
     for (const d of rvDefs) {
@@ -565,11 +574,11 @@ const duels = (() => {
           connPower: 24 + (Array.isArray(d.lovers) ? d.lovers.length * 10 : 0),
           defBuffs: Array.isArray(d.pvp?.defBuffs) ? d.pvp.defBuffs : [],
           defLevels: (d.pvp?.defLevels && typeof d.pvp.defLevels === "object") ? d.pvp.defLevels : {},
-          authDefPct: Math.min(20, (Array.isArray(d.lovers) ? d.lovers : []).reduce((s, lid) => {
+          authDefPct: Math.min(25, (Array.isArray(d.lovers) ? d.lovers : []).reduce((s, lid) => {
             if (![951, 952, 953, 954].includes(Number(lid) % 1000)) return s;
-            if (d.links?.[lid]?.away) return s;
+            if (d.links?.[lid]?.away || !d.links?.[lid]?.giftVerified) return s;
             return s + Math.max(1, Math.min(5, Number(d.levels?.[lid] || 0))) * 4;
-          }, 0)),
+          }, 0) + (Number(d.authGifts?.auth_emblem || 0) > 0 ? 5 : 0)),
           shieldUntil: Number(d.pvpShieldUntil || 0),
           businesses: bizObjs,
         });
@@ -1262,7 +1271,8 @@ const duels = (() => {
       st.points = (st.points || 0) + 120 + (targetBiz.level || 1) * 55;
       st.styleCounts[ac.id] = (st.styleCounts[ac.id] || 0) + 1;
 
-      const lootBonus = ev.hired.reduce((m, b) => m + (b.lootBonus || 0), 0);
+      const vipLootBonus = Number(p?.authGifts?.auth_vipcard || 0) > 0 ? 0.12 : 0;
+      const lootBonus = ev.hired.reduce((m, b) => m + (b.lootBonus || 0), 0) + vipLootBonus;
       const cashLoot = Math.round((targetBiz.value * 0.22 + 2500) * (1 + lootBonus));
       p.cash += cashLoot;
       p.risk = clamp((p.risk || 0) + ac.riskOnWin);
@@ -1303,9 +1313,11 @@ const duels = (() => {
       let wealthDrop = ac.wealthDropPct || 0.08;
       if (ev.hired.some((b) => b.fineMitigate)) fineMult *= 0.5;
       if (ev.helpers.some((h) => h.id === "shop_lawyer")) fineMult *= 0.8;
+      if (Number(p?.authGifts?.auth_envelope || 0) > 0) fineMult *= 0.85;
       if (ev.hired.some((b) => b.riskMitigate)) riskAdd = Math.round(riskAdd * 0.6);
       if (ev.helpers.some((h) => h.id === "shop_bodyguard")) riskAdd = Math.round(riskAdd * 0.75);
       if (ev.helpers.some((h) => h.id === "shop_broker")) riskAdd = Math.round(riskAdd * 0.8);
+      if (Number(p?.authGifts?.auth_dossier || 0) > 0) riskAdd = Math.round(riskAdd * 0.85);
       if (ev.helpers.some((h) => h.id === "shop_accountant")) wealthDrop *= 0.7;
 
       const fine = Math.round(ac.cost * fineMult + Math.min(25000, p.cash * wealthDrop));

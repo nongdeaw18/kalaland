@@ -266,6 +266,7 @@ function services(){
  return '<div class="services">'+
  button("📚 เรียนหนังสือ","journal()",false,"gold")+
  button("🕶️ Connection ลับถาวร","openSecretConnections()",p.ev==="jail","gold")+
+ button("🎖️ ของกำนัลสายอำนาจ","openAuthorityGiftShop()",p.ev==="jail","gold")+
  button("🩺 สุขภาพ • "+(p.rose?"กุหลาบดำ":healthNames[p.health||0]),"healthShop()")+
  button("✨ ปรับลุค","creator()")+
  button("🏥 ศัลยกรรมและความงาม","openClinicModal()",p.ev==="jail")+

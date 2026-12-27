@@ -88,20 +88,93 @@ function partnerItemBuff(track){
  });
  return bonusPct;
 }
+const AUTH_GIFT_ITEMS=[
+ {id:'auth_dossier',name:'📜 แฟ้มรับรองตำแหน่ง',price:9500,img:'assets/items/auth_dossier.jpg',pvpAtk:4,pvpNote:'+4% โอกาสชนะ PvP · ลดเสี่ยงแพ้ศึก −15%'},
+ {id:'auth_envelope',name:'💵 ซองเงินใต้โต๊ะ',price:11000,img:'assets/items/auth_envelope.jpg',pvpAtk:5,pvpNote:'+5% โอกาสชนะ PvP · ลดค่าปรับแพ้ศึก −15%'},
+ {id:'auth_vipcard',name:'🎫 บัตรเชิญเลานจ์ VIP',price:8500,img:'assets/items/auth_vipcard.jpg',pvpAtk:4,pvpNote:'+4% โอกาสชนะ PvP · แย่ง K$ เพิ่ม +12%'},
+ {id:'auth_emblem',name:'🎖️ ตรายศและเหรียญอำนาจ',price:12000,img:'assets/items/auth_emblem.jpg',pvpAtk:4,pvpDef:5,pvpNote:'+4% โอกาสชนะ PvP · กันบ้าน PvP −5%'}
+];
+function getAuthGiftItem(id){return AUTH_GIFT_ITEMS.find(x=>x.id===id)||AUTH_GIFT_ITEMS[0];}
+function authGiftCount(id){return Math.max(0,Number(p?.authGifts?.[id]||0));}
+function buyAuthorityGift(id){
+ if(catchUp())return render();
+ const it=getAuthGiftItem(id);
+ if(!it||p.done||p.ev==='jail'||p.cash<it.price)return gameNotice('💰 เงินสด K$ ไม่พอ');
+ p.cash-=it.price;
+ p.authGifts??={};
+ p.authGifts[id]=(p.authGifts[id]||0)+1;
+ p.note='🎖️ ซื้อ '+it.name+' (−'+num(it.price)+' K$ · มี '+p.authGifts[id]+' ชิ้น)';
+ sound('coin');save();render();openAuthorityGiftShop();
+}
+function openAuthorityGiftShop(){
+ if(p.done||p.ev==='jail')return;
+ const pending=(p.lovers||[]).filter(j=>isSpecialAuthority(career(j))&&p.links?.[j]&&!p.links[j].giftVerified);
+ const pendingHtml=pending.length
+  ? '<div class="pvpInfoCard" style="margin-bottom:8px;border-color:rgba(253,224,71,.65);"><strong style="color:#fde68a;">⏳ รายการที่สายอำนาจขอไว้ (ต้องซื้อก่อนพักผ่อนข้ามวัน):</strong>'+
+    pending.map(j=>{
+     const l=p.links[j], reqs=l.reqGifts||[];
+     const reqTxt=reqs.map(rid=>{const gi=getAuthGiftItem(rid);return gi.name+(authGiftCount(rid)>0?' ✅':' ❌');}).join(' + ');
+     return '<div style="font-size:12px;color:#f8fafc;margin-top:4px;">• <b>'+esc(l.name)+'</b>: '+reqTxt+'</div>';
+    }).join('')+'</div>'
+  : '';
+ const cards=AUTH_GIFT_ITEMS.map((it,idx)=>{
+  const cnt=authGiftCount(it.id);
+  const dis=p.cash<it.price;
+  return '<button type="button" class="pvpFloatBubble '+(cnt>0?'buffBubble':'actionBubble')+'" style="animation-delay:'+(idx*0.14).toFixed(2)+'s" onclick="buyAuthorityGift(\''+it.id+'\')" '+(dis?'disabled':'')+'>'+
+   '<img src="'+esc(it.img)+'" alt="">'+
+   '<span><b>'+esc(it.name)+(cnt>0?' (มี '+cnt+')':'')+'</b><small>'+esc(it.pvpNote)+'</small><em>'+num(it.price)+' K$</em></span></button>';
+ }).join('');
+ show(
+  '🎖️ ของกำนัลสายอำนาจ',
+  '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(10,16,34,.52),rgba(8,12,26,.94)),url(\'assets/pvp/room_gov_state.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(253,224,71,.45);">'+
+   '<div class="pvpInfoCard" style="margin-bottom:8px;"><strong>🎖️ ของกำนัล 4 ชิ้น (ใช้คบ 4 สายอำนาจ & บัฟ PvP)</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px;">• ใช้ส่งมอบ 2 ชิ้นตามที่ NPC สายอำนาจขอ (ใช้หมดต่อ 1 คนเมื่อข้ามวัน)<br>• หากพกติดตัวไว้จะช่วยเพิ่มบัฟในโหมด PvP ทันที!</div></div>'+
+   pendingHtml+
+   '<div class="pvpSectionLbl" style="margin:6px 0;">🔵 เลือกซื้อของกำนัล (4 ชิ้น)</div>'+
+   '<div class="pvpBubbleGrid">'+cards+'</div>'+
+  '</div>'
+ );
+}
+function openAuthorityRequestModal(j){
+ const l=p.links?.[j], c=career(j);
+ if(!l||!c||!Array.isArray(l.reqGifts))return;
+ const img=(l.avatar&&!l.avatar.startsWith('blob:'))?l.avatar:(c.avatarImage||'assets/npcs/vip_police.jpg');
+ const itemBoxes=l.reqGifts.map(rid=>{
+  const gi=getAuthGiftItem(rid), has=authGiftCount(rid)>0;
+  return '<div style="display:flex;align-items:center;gap:8px;background:rgba(15,23,42,.88);padding:8px;border-radius:12px;border:1.5px solid '+(has?'#4ade80':'#fde047')+';">'+
+   '<img src="'+esc(gi.img)+'" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;">'+
+   '<div style="text-align:left;min-width:0;"><strong style="font-size:12.5px;color:#fde68a;display:block;">'+esc(gi.name)+'</strong><small style="font-size:11px;color:'+(has?'#86efac':'#fca5a5')+';">'+(has?'✅ มีในคลังแล้ว ('+authGiftCount(rid)+' ชิ้น)':'❌ ยังไม่มี · '+num(gi.price)+' K$')+'</small></div>'+
+  '</div>';
+ }).join('');
+ show(
+  '💬 คำขอจาก '+esc(l.name),
+  '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(10,16,34,.58),rgba(8,12,26,.94)),url(\'assets/pvp/room_gov_state.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:12px;border:1.5px solid #fde047;">'+
+   '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">'+
+    '<img src="'+esc(img)+'" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2.5px solid #fde047;flex-shrink:0;">'+
+    '<div style="text-align:left;"><strong style="color:#fde68a;font-size:15px;">'+esc(l.name)+' · '+esc(c.name)+'</strong><div style="font-size:12px;color:#f1f5f9;margin-top:3px;line-height:1.45;">"ถ้าอยากให้พี่ดูแลจริงจัง เอาของ 2 ชิ้นนี้จากร้านค้ามาให้พี่ก่อนพักผ่อนวันพรุ่งนี้นะ! วันนี้ยังไม่เปิดสิทธิ์ล้างหนี้ให้ ต้องผ่านไป 1 วันและได้ของครบก่อน ถ้าไม่มีของพรุ่งนี้พี่ไปเลยนะ"</div></div>'+
+   '</div>'+
+   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">'+itemBoxes+'</div>'+
+   '<div class="pvpTwoBtn">'+
+    button('รับทราบ (ไปเตรียมทีหลัง)','modal.close()',false,'')+
+    button('🛒 ไปร้านค้าซื้อของเลย','openAuthorityGiftShop()',false,'gold')+
+   '</div>'+
+  '</div>'
+ );
+}
 function isSpecialAuthority(c){
  return !!c&&(!!c.specialAuthority||[851,852,853,854].includes(Number(c.id)));
 }
 function specialAuthorityLinks(){
  return (p?.lovers||[]).map(j=>{
   const c=career(j), l=p.links?.[j];
-  if(!c||!l||l.away||!isSpecialAuthority(c))return null;
+  if(!c||!l||l.away||!isSpecialAuthority(c)||!l.giftVerified)return null;
   return {j,c,l,lv:Math.min(5,lv(j)),isLover:l.kind==='lover'};
  }).filter(Boolean);
 }
 function specialAuthorityPvpDefense(){
  const list=specialAuthorityLinks();
- if(!list.length)return 0;
- return Math.min(20,list.reduce((s,x)=>s+Math.max(1,x.lv)*4,0));
+ const fromAuth=list.length?list.reduce((s,x)=>s+Math.max(1,x.lv)*4,0):0;
+ const fromEmblem=authGiftCount('auth_emblem')>0?5:0;
+ return Math.min(25,fromAuth+fromEmblem);
 }
 function hasDarkPartner(){
  return (p?.lovers||[]).some(j=>{
@@ -118,7 +191,7 @@ function hasHighMafiaPartner(){
 function partnerIncome(j){
  const l=p.links[j],c=career(j)
  const itemBuff=c?partnerItemBuff(c.track):0
- const authMult=isSpecialAuthority(c)?1.25:1
+ const authMult=(isSpecialAuthority(c)&&l?.giftVerified)?1.25:1
  return l.away?0:Math.floor(c.income[l.kind]*(1+(B().plus[lv(j)]+itemBuff)/100)*authMult)
 }
 function matchRow(rows,a,b){return rows.find(([x,y])=>x===a&&y===b||x===b&&y===a)}
@@ -223,6 +296,21 @@ function partnerDay(){
  for(const j of [...p.lovers]){
   const l=p.links[j],c=career(j)
   if(!c||!l)continue
+  if(isSpecialAuthority(c)&&!l.giftVerified&&p.day>=(l.giftDueDay||0)){
+   const reqs=Array.isArray(l.reqGifts)?l.reqGifts:[];
+   const hasAll=reqs.length===2&&reqs.every(rid=>authGiftCount(rid)>=1);
+   if(hasAll){
+    p.authGifts??={};
+    reqs.forEach(rid=>{p.authGifts[rid]=Math.max(0,(p.authGifts[rid]||0)-1);});
+    l.giftVerified=true;
+    p.note=(p.note?p.note+' · ':'')+'🎖️ ส่งมอบของกำนัลครบ 2 ชิ้นให้ '+l.name+' แล้ว! ปลดล็อกสิทธิ์ล้างหนี้และบัฟสายอำนาจสมบูรณ์';
+   }else{
+    const nm=l.name, rn=c.name;
+    removePartner(j);
+    p.note=(p.note?p.note+' · ':'')+'💔 ไม่ได้ซื้อของกำนัลครบ 2 ชิ้นให้ '+nm+' ('+rn+') · หายออกจากช่อง Connection ทันที!';
+    continue;
+   }
+  }
   l.start??=p.day-1
   l.away=l.kind==='fling'&&rand(100)<40
   if(l.away)continue
@@ -435,6 +523,18 @@ function bindNPC(slot,kind){
  const a=rollState().cards[slot]
  if(!a||a.place!==p.venue||p.date||p.done||slot>=slots()||!career(a.j)?.enabled||onlyFansBlocked(a.j,kind)||p.lovers.some(j=>p.links[j].slot===slot||duo(j,a.j,kind).blocked))return
  p.lovers.push(a.j);p.links[a.j]={slot,kind,name:a.name,gender:a.gender||'male',avatar:a.avatar||'',start:p.day,place:p.venue}
+ const cObj=career(a.j);
+ if(isSpecialAuthority(cObj)){
+  const pool=[...AUTH_GIFT_ITEMS];
+  const pick1=pool.splice(rand(pool.length),1)[0].id;
+  const pick2=pool.splice(rand(pool.length),1)[0].id;
+  p.links[a.j].reqGifts=[pick1,pick2];
+  p.links[a.j].giftVerified=false;
+  p.links[a.j].giftDueDay=p.day+1;
+  p.date=true;p.rolls.cards={};save();render();
+  setTimeout(()=>openAuthorityRequestModal(a.j),80);
+  return;
+ }
  p.date=true;p.rolls.cards={};save();relationships(slot)
 }
 function showLink(j){
@@ -452,7 +552,7 @@ function showLink(j){
    '<h3 style="margin:0 0 2px;">'+esc(l.name)+' '+gMark+' · '+(l.kind==="lover"?"คนวงใน":"เส้นสาย")+' +'+(relLv)+'/5</h3>'+
    '<div style="font-weight:700;color:#fde68a;margin-bottom:4px;">'+esc(c?.name||cfg.jobs[j])+'</div>'+
    '<div style="font-size:.92em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'+trackIconHtml(c?.track,34)+'<span><b>Lv.'+(c?.tier||1)+'</b>'+(l.away?" · ไม่มาวันนี้":" · "+num(incomeDM(j))+" K$/วัน")+(influence(j)?' · ⚡ '+influence(j)+'%':'')+' · 🔒 '+holdVal+'%</span></div>'+
-   (isSpecialAuthority(c)?'<div style="font-size:11px;color:#93c5fd;margin-top:4px;">🛡️ สายอำนาจพิเศษ · รายได้ +25% · กัน PvP −'+(Math.max(1,relLv)*4)+'% · '+(l.kind==='lover'?'ล้างหนี้ 100%':'ลดหนี้ 50%')+'</div>':'')+
+   (isSpecialAuthority(c)?(l.giftVerified?'<div style="font-size:11px;color:#93c5fd;margin-top:4px;">🛡️ สายอำนาจพิเศษ (ยืนยันแล้ว) · รายได้ +25% · กัน PvP −'+(Math.max(1,relLv)*4)+'% · '+(l.kind==='lover'?'ล้างหนี้ 100%':'ลดหนี้ 50%')+'</div>':'<div style="font-size:11px;color:#fde047;margin-top:4px;">⏳ รอส่งมอบของกำนัล 2 ชิ้นก่อนพรุ่งนี้ (ยังไม่เปิดสิทธิ์ล้างหนี้) · <a href="#" style="color:#93c5fd;text-decoration:underline;" onclick="openAuthorityRequestModal('+j+');return false;">ดูรายการของ</a></div>'):'')+
   '</div>'+
   '<img class="bigNpcArt" src="'+esc(bigImg)+'" alt="" onerror="this.onerror=null;this.src=\'assets/npcs/face_01.png\'">'+
  '</div><div class="matchActions">'+
