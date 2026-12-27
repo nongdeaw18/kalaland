@@ -2314,7 +2314,7 @@ function openBudgetOfferEvent() {
         '<div style="background:rgba(15,23,42,.88);border:1px solid rgba(253,224,71,.4);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;color:#f8fafc;">"' + esc(quote) + '"</div>' +
         '<div style="font-size:18px;font-weight:900;color:#4ade80;">💰 +' + num(pay) + ' ' + esc(getGameCurrencyUnit()) + '</div>' +
       '</div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">' +
+      '<div class="eqTwoBtns">' +
         button("✕ ปฏิเสธ", "resolveBudgetOffer(false)") +
         button("✓ รับข้อเสนอ", "resolveBudgetOffer(true)", false, "gold") +
       '</div>' +

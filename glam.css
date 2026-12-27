@@ -523,6 +523,8 @@ button.danger{background:linear-gradient(#c53348,#932c42);border-color:#e06878;c
 #dock button{min-height:44px}
 #modal{padding-bottom:max(14px,env(safe-area-inset-bottom))}
 #modal #panel>button:not(.close){margin-top:8px;min-height:44px}
+.eqTwoBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin-top:12px}
+.eqTwoBtns button{width:100%!important;height:48px!important;min-height:48px!important;margin:0!important;padding:0 10px!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap;box-sizing:border-box!important}
 .holdBtnRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
 .holdBtnRow button{width:100%!important;min-width:0!important;min-height:50px!important;margin:0!important;padding:6px 4px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px;line-height:1.2!important;font-size:15px!important}
 .holdBtnRow button small{display:block!important;font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
