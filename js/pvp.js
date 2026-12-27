@@ -500,7 +500,7 @@ const duels = (() => {
   }
 
   let _curRivalId = "", _curBizId = "", _hiredBuffs = [], _selectedActionId = "", _battleTimer = null, _onlineRivals = [];
-  let _mapFilter = "all", _mapPage = 0, _mapSearch = "", _pvpDiscounts = {};
+  let _mapFilter = "all", _mapPage = 0, _mapSearch = "", _pvpDiscounts = {}, _rivalStep = 1;
 
   const SLOT_COORDS = [
     { x: 24, y: 16 },
@@ -803,7 +803,13 @@ const duels = (() => {
     _curRivalId = rv.id;
     _hiredBuffs = [];
     _selectedActionId = "";
+    _rivalStep = 1;
     _curBizId = rv.businesses?.[0]?.id || "";
+    renderRivalRoom();
+  }
+
+  function setRivalStep(step) {
+    _rivalStep = Math.max(1, Math.min(3, Number(step || 1)));
     renderRivalRoom();
   }
 
@@ -828,6 +834,7 @@ const duels = (() => {
 
   function previewAction(actionId) {
     _selectedActionId = actionId;
+    if (actionId && actionId !== "_direct") _rivalStep = 3;
     renderRivalRoom();
   }
 
@@ -942,35 +949,95 @@ const duels = (() => {
       }
     }
 
+    let stepBodyHtml = "";
+    if (!targetBiz) {
+      stepBodyHtml = `<div class="pvpInfoCard" style="text-align:center;">ผู้เล่นคนนี้โดนยึดกิจการไปหมดแล้ว!</div>`;
+    } else if (_rivalStep === 1) {
+      stepBodyHtml = `
+        <div class="pvpInfoCard">
+          <div class="pvpRivalRow">
+            <img class="pvpRivalAv" src="${esc(rv.avatar)}" alt="">
+            <div style="flex:1;min-width:0;">
+              <strong>1. เลือกกิจการเป้าหมาย</strong>
+              <div class="pvpBizList">${bizCards}</div>
+            </div>
+          </div>
+        </div>
+        <div class="pvpSectionLbl">💰 ซื้อตรง & โชคชะตานำพา</div>
+        <div class="pvpBubbleGrid">${dealRowHtml}</div>
+        <div class="pvpSectionLbl">🟡 2. เลือกตัวช่วยเสริมศึก (0–2 ตัว · เลือกแล้ว ${_hiredBuffs.length}/2)</div>
+        <div class="pvpBubbleGrid buffsRow">${buffRowHtml}</div>
+        <div class="pvpConfirmBtns" style="margin-top:8px;">
+          <button type="button" onclick="duels.renderMap()">‹ กลับแผนที่</button>
+          <button type="button" class="gold" onclick="duels.setRivalStep(2)">ถัดไป: เลือกแผนบุก ›</button>
+        </div>`;
+    } else if (_rivalStep === 2) {
+      const hiredBadges = _hiredBuffs.map((id) => PVP_BUFFS.find((x) => x.id === id)).filter(Boolean)
+        .map((b) => `<span class="pvpMiniHelper"><img src="${esc(b.icon)}" alt="">${esc(b.name)} (+${b.atkBonus}%)</span>`).join("")
+        || '<span class="pvpChip muted">ไม่ได้เลือกตัวช่วยเสริม (บุกเดี่ยว)</span>';
+      stepBodyHtml = `
+        <div class="pvpInfoCard">
+          <div><strong>🎯 เป้าหมาย: ${esc(targetBiz.name)} Lv.${targetBiz.level}</strong></div>
+          <div class="pvpChipRow" style="margin-top:6px;">${hiredBadges}</div>
+        </div>
+        <div class="pvpSectionLbl">🔵 3. เลือกแผนปฏิบัติการ (7 แผน) เพื่อดูเปอร์เซ็นต์รวมก่อนยึด</div>
+        <div class="pvpBubbleGrid actionsRow">${actionBubblesHtml}</div>
+        <div class="pvpConfirmBtns" style="margin-top:8px;">
+          <button type="button" onclick="duels.setRivalStep(1)">‹ แก้ตัวช่วยเสริม</button>
+          <button type="button" onclick="duels.renderMap()">🗺️ กลับแผนที่</button>
+        </div>`;
+    } else {
+      const ac = PVP_ACTIONS.find((x) => x.id === _selectedActionId) || PVP_ACTIONS[0];
+      const ev = evaluateChance(rv, targetBiz, ac, _hiredBuffs);
+      const totCost = ac.cost + buffTotalCost;
+      const canAfford = p.cash >= totCost;
+      const buffSumPct = ev.hired.reduce((s, b) => s + (b.atkBonus || 0), 0);
+      const hiredListHtml = ev.hired.length
+        ? ev.hired.map((b) => `<span class="pvpMiniHelper"><img src="${esc(b.icon)}" alt="">${esc(b.name)} (+${b.atkBonus}%)</span>`).join("")
+        : '<span class="pvpChip muted">ไม่มีตัวช่วยเสริม</span>';
+      stepBodyHtml = `
+        <div class="pvpInfoCard" style="text-align:center;border-color:#fde047;">
+          <div style="font-size:12px;color:#cbd5e1;">โอกาสยึดกิจการรวม (แผน + ตัวช่วยเสริม)</div>
+          <div style="font-size:38px;font-weight:900;line-height:1.15;color:${ev.chance >= 55 ? "#4ade80" : ev.chance >= 38 ? "#fde047" : "#f87171"};">${ev.chance}%</div>
+          <div style="font-size:11.5px;color:#94a3b8;">รวมโบนัสจากตัวช่วยเสริม +${buffSumPct}%${ev.counterNote ? " · " + ev.counterNote : ""}</div>
+        </div>
+        <div class="pvpInfoCard">
+          <div class="pvpConfirmHead">
+            <img src="${esc(ac.npc)}" alt="">
+            <div>
+              <strong>${ac.icon} ${esc(ac.name)}</strong>
+              <p>"${esc(ac.bubbleText)}"</p>
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <div style="font-size:11.5px;color:#fde68a;font-weight:700;margin-bottom:4px;">🟡 ตัวช่วยเสริมที่เลือก (${ev.hired.length}/2)</div>
+            <div class="pvpChipRow">${hiredListHtml}</div>
+          </div>
+          <div class="pvpConfirmStats" style="margin-top:8px;">
+            <span>🎯 เป้าหมาย: <b>${esc(targetBiz.name)} Lv.${targetBiz.level}</b></span>
+            <span>💰 ค่าใช้จ่ายรวมทั้งหมด: <b>${num(totCost)} K$</b></span>
+            <span style="color:#fca5a5;">⚖️ หากแพ้: ${esc(ac.legalTag)} · ⚠️ +${ac.riskOnLose}% · มั่งคั่งลด</span>
+          </div>
+        </div>
+        <div class="pvpConfirmBtns" style="margin-top:8px;">
+          <button type="button" onclick="duels.setRivalStep(2)">‹ เปลี่ยนแผน</button>
+          <button type="button" class="gold" onclick="duels.launchTakeover('${ac.id}')" ${canAfford ? "" : "disabled"}>⚔ ยึดกิจการเลย!</button>
+        </div>`;
+    }
+
     el.innerHTML = `
       <div class="pvpWrap pvpRoomScene" style="background-image:linear-gradient(rgba(8,12,26,.42),rgba(8,12,26,.88)),url('${rm.img}')">
         <div class="pvpTopBar">
           <div>
-            <strong>${trIco} ${esc(rv.name)} · ${esc(rv.title)}</strong>
-            <small>Lv.${rv.level} · เล่นมาวันที่ ${rv.day} · 🛡️ แนวป้องกัน ${rv.defBuffs?.length || 0} ตัว</small>
+            <strong>${trIco} ${esc(rv.name)} · ขั้นตอน ${_rivalStep}/3</strong>
+            <small>Lv.${rv.level} · 🛡️ แนวป้องกัน ${rv.defBuffs?.length || 0} ตัว</small>
           </div>
           <button type="button" class="pvpCloseBtn" onclick="duels.renderMap()">‹ แผนที่</button>
         </div>
         <div class="pvpRoomBody">
-          <div class="pvpInfoCard">
-            <div class="pvpRivalRow">
-              <img class="pvpRivalAv" src="${esc(rv.avatar)}" alt="">
-              <div style="flex:1;min-width:0;">
-                <strong>เลือกกิจการเป้าหมายที่จะเทคโอเวอร์</strong>
-                <div class="pvpBizList">${bizCards}</div>
-              </div>
-            </div>
-          </div>
-          ${targetBiz ? `
-            <div class="pvpSectionLbl">💰 ซื้อตรง & โชคชะตานำพา</div>
-            <div class="pvpBubbleGrid">${dealRowHtml}</div>
-            <div class="pvpSectionLbl">🟡 ตัวช่วยเสริมศึกก่อนบุก (เลือกได้สูงสุด 2 ตัว · เลือกแล้ว ${_hiredBuffs.length}/2)</div>
-            <div class="pvpBubbleGrid buffsRow">${buffRowHtml}</div>
-            <div class="pvpSectionLbl">🔵 แตะเลือกแผนปฏิบัติการ (7 แผน) เพื่อประเมินโอกาสและเปิดศึก</div>
-            <div class="pvpBubbleGrid actionsRow">${actionBubblesHtml}</div>
-          ` : ""}
+          ${stepBodyHtml}
         </div>
-        ${confirmCardHtml}
+        ${_selectedActionId === "_direct" ? confirmCardHtml : ""}
       </div>`;
   }
 
@@ -1249,6 +1316,7 @@ const duels = (() => {
     toggleAttackBuff,
     previewAction,
     launchTakeover,
+    setRivalStep,
     rollRivalFortune,
     buyRivalDirect,
     setMapFilter,
