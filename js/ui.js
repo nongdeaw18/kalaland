@@ -699,17 +699,25 @@ const LOAN_FALLBACK_IMGS = ["assets/npcs/sugar_daddy_1.jpg", "assets/npcs/sugar_
 function activeLoanGangs(){
   const lc = typeof defaultLoanConfig === "function" ? defaultLoanConfig(cfg) : null;
   if (lc?.gangs?.length) {
-    return lc.gangs.map((g, i) => ({
-      name: g.name || loanGangs[i % loanGangs.length].name,
-      img: g.img || LOAN_FALLBACK_IMGS[i % LOAN_FALLBACK_IMGS.length],
-    }));
+    return lc.gangs.map((g, i) => {
+      const nm = g.name || loanGangs[i % loanGangs.length].name;
+      const defImg = /ทรงซ้อลายล้น/.test(nm) ? "assets/npcs/loan_songsor.jpg" : LOAN_FALLBACK_IMGS[i % LOAN_FALLBACK_IMGS.length];
+      return {
+        name: nm,
+        img: g.img || defImg,
+      };
+    });
   }
   return loanGangs;
 }
 function currentLenderObj(){
   const list = activeLoanGangs();
   const names = list.map((g) => g.name);
-  if (p.loan?.lender) return list.find((g) => g.name === p.loan.lender) || { name: p.loan.lender, img: LOAN_FALLBACK_IMGS[1] };
+  if (p.loan?.lender) {
+    const found = list.find((g) => g.name === p.loan.lender);
+    if (found) return found;
+    return { name: p.loan.lender, img: /ทรงซ้อลายล้น/.test(p.loan.lender) ? "assets/npcs/loan_songsor.jpg" : LOAN_FALLBACK_IMGS[1] };
+  }
   if (!p.loanOfferName || !names.includes(p.loanOfferName)) {
     p.loanOfferName = typeof drawFromBag === "function" ? drawFromBag("lenders", names) : names[rand(names.length)];
   }

@@ -1216,7 +1216,7 @@ function defaultLoanConfig(c = cfg) {
       { name: "🏍️ แก๊งหมวกกันน็อก", img: "" },
       { name: "🛻 กระบะเก็บหนี้", img: "" },
       { name: "🕶️ มาเฟียประจำถิ่น", img: "" },
-      { name: "💋 ทรงซ้อลายล้น", img: "" },
+      { name: "💋 ทรงซ้อลายล้น", img: "assets/npcs/loan_songsor.jpg" },
     ],
   };
   const cur = c?.loanConfig;
