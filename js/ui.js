@@ -475,35 +475,70 @@ function jailChoice(i) {
   if (p.arrests === 5) return release(10, 0);
   if (i === 2) return release(8, 0);
   if (i === 1 && p.iq >= 40) return release(2, legalFee(15000));
+  const lawyerProfiles = [
+    { title: "ทนายฝึกหัด (ระดับ 1)", img: "assets/items/helper_lawyer.png", desc: "ช่วยยื่นประกันเบื้องต้น" },
+    { title: "ทนายอาวุโส (ระดับ 2)", img: "assets/pvp/npc_lawsuit.jpg", desc: "ต่อรองลดวันคุมขัง" },
+    { title: "ทนายความดัง (ระดับ 3)", img: "assets/npcs/f_gov_state_3.png", desc: "ปิดคดีไวด้วยช่องกฎหมาย" },
+    { title: "ทีมทนาย VIP (ระดับ 4)", img: "assets/pvp/npc_bribe.jpg", desc: "เคลียร์คดีด่วนพิเศษ" },
+  ];
+  const lawyerCards = cfg.lawyers
+    .map(([c, n]) => [legalFee(c), n])
+    .map(([cost, n], j) => {
+      const prof = lawyerProfiles[j % lawyerProfiles.length];
+      const daysLeft = Math.max(0, 8 - n);
+      const dis = p.cash < cost;
+      return (
+        '<button type="button" class="pvpFloatBubble buffBubble" style="animation-delay:' +
+        (j * 0.14).toFixed(2) +
+        's" onclick="release(' +
+        daysLeft +
+        "," +
+        cost +
+        ')" ' +
+        (dis ? "disabled" : "") +
+        ">" +
+        '<img src="' +
+        esc(prof.img) +
+        '" alt="">' +
+        "<span><b>" +
+        esc(prof.title) +
+        "</b><small>" +
+        esc(prof.desc) +
+        " · เหลือ " +
+        daysLeft +
+        " วัน</small><em>" +
+        num(cost) +
+        " K$</em></span></button>"
+      );
+    })
+    .join("");
+  const escFakeDis = p.escaped || p.cash < 65000;
+  const escAbroadDis = p.escaped || p.cash < 95000;
+  const emergencyCards =
+    '<button type="button" class="pvpFloatBubble actionBubble" style="animation-delay:0.12s" onclick="escapeCase(true)" ' +
+    (escFakeDis ? "disabled" : "") +
+    '><img src="assets/pvp/npc_blackmail.jpg" alt=""><span><b>📜 ใบมรณบัตรปลอม</b><small>เสียคู่ 60% · ล้างเสี่ยง 0%</small><em>65,000 K$</em></span></button>' +
+    '<button type="button" class="pvpFloatBubble actionBubble" style="animation-delay:0.26s" onclick="escapeCase(false)" ' +
+    (escAbroadDis ? "disabled" : "") +
+    '><img src="assets/pvp/npc_eliminate.jpg" alt=""><span><b>✈️ หนีออกนอกประเทศ</b><small>เสียคู่ทั้งหมด · คะแนน −35%</small><em>95,000 K$</em></span></button>';
   show(
     "⚖️ เลือกทนาย",
-    cfg.lawyers
-      .map(([c,n])=>[legalFee(c),n]).map(([cost, n], j) =>
-        button(
-          "ระดับ " +
-            (j + 1) +
-            " · " +
-            cost +
-            " K$ · เหลือ " +
-            Math.max(0, 8 - n) +
-            " วัน",
-          "release(" + Math.max(0, 8 - n) + "," + cost + ")",
-          p.cash < cost,
-          "gold",
-        ),
-      )
-      .join("") +
-      "<p>ทางเลือกฉุกเฉินในเกม" + (p.escaped ? " (ใช้สิทธิ์แล้ว)" : " (ใช้ได้ 1 ครั้งตลอดเกม)") + "</p>" +
-      button(
-        "ใบมรณบัตรปลอม · 65,000 K$ เสียคู่ 60%",
-        "escapeCase(true)",
-        p.escaped || p.cash < 65000,
-      ) +
-      button(
-        "หนีออกนอกประเทศ · 95,000 K$ เสียคู่ทั้งหมด คะแนน −35%",
-        "escapeCase(false)",
-        p.escaped || p.cash < 95000,
-      ),
+    '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(10,16,34,.52),rgba(8,12,26,.94)),url(\'assets/pvp/room_gov_state.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(253,224,71,.45);">' +
+      '<div class="pvpInfoCard" style="margin-bottom:8px;">' +
+        '<strong>⚖️ จัดการคดีความ · โดนจับครั้งที่ ' + (p.arrests || 1) + '</strong>' +
+        '<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">💰 เงินสดปัจจุบัน: <b>' + num(p.cash) + ' K$</b> · เลือกทนายหรือทางเลือกฉุกเฉินเพื่อพ้นการควบคุม</div>' +
+      "</div>" +
+      '<div class="pvpSectionLbl" style="margin:6px 0;">🔵 เลือกทีมทนายว่าความ (4 ระดับ)</div>' +
+      '<div class="pvpBubbleGrid">' +
+      lawyerCards +
+      "</div>" +
+      '<div class="pvpSectionLbl" style="margin:10px 0 6px;">🔴 ทางเลือกฉุกเฉินในเกม' +
+      (p.escaped ? " (ใช้สิทธิ์แล้ว)" : " (ใช้ได้ 1 ครั้งตลอดเกม)") +
+      "</div>" +
+      '<div class="pvpBubbleGrid">' +
+      emergencyCards +
+      "</div>" +
+    "</div>",
   );
 }
 function restPreview() {
