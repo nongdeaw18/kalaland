@@ -361,11 +361,14 @@ function pickVenueCareerEvent(specials) {
   let picked;
   if (typeof EventDirector !== "undefined" && cfg?.eventDirector?.enabled !== false) {
     picked = EventDirector.pickEventKey(specials, cfg, p);
-  } else if (roughMode || p.luck > 95) {
+  } else if (roughMode || p.luck > 95 || (typeof studyLadderTier === "function" && studyLadderTier().tier >= 1)) {
+    const st = typeof studyLadderTier === "function" ? studyLadderTier() : { goodEvBonus: 0, badEvReduce: 0 };
     const weighted = pickPool.map((k) => {
       const bad = !!cfg.events[k]?.[4];
       let w = bad ? (roughMode ? 6 + (typeof roughPartnerCount === "function" ? roughPartnerCount() * 3 : 0) + Math.min(6, (p.roughJobs || 0)) + (p.onlyfans ? 6 : 0) : 2) : (p.luck > 95 ? 8 : 2);
       if (bad && p.iq >= 90) w = Math.max(1, Math.round(w * 0.8));
+      if (bad && st.badEvReduce > 0) w = Math.max(1, Math.round(w * (1 - st.badEvReduce / 100)));
+      if (!bad && st.goodEvBonus > 0) w = Math.max(1, Math.round(w * (1 + st.goodEvBonus / 100)));
       if (["danger", "bar_fight", "mule", "storm", "scam", "gossip", "audit"].includes(k) && roughMode) w += 4;
       if (!bad && p.luck > 95) w += 4;
       return [k, w];
@@ -450,13 +453,16 @@ function triggerWorkEvent(offer) {
     const roughMode = (typeof hasRoughPartner === "function" && hasRoughPartner()) || (p.roughJobs || 0) >= 2 || !!p.onlyfans;
     if (typeof EventDirector !== "undefined" && cfg?.eventDirector?.enabled !== false) {
       picked = EventDirector.pickEventKey(pool, cfg, p);
-    } else if (roughMode || p.luck > 95) {
+    } else if (roughMode || p.luck > 95 || (typeof studyLadderTier === "function" && studyLadderTier().tier >= 1)) {
+      const st = typeof studyLadderTier === "function" ? studyLadderTier() : { goodEvBonus: 0, badEvReduce: 0 };
       const bagPool = pool.filter((k) => k !== p.lastPickedEv);
       const activePool = bagPool.length ? bagPool : pool;
       const weighted = activePool.map((k) => {
         const bad = !!cfg.events[k]?.[4];
         let w = bad ? (roughMode ? Math.max(2, Math.round(6 * s.badWeightMult)) + (typeof roughPartnerCount === "function" ? roughPartnerCount() * 3 : 0) + (p.onlyfans ? 5 : 0) : 2) : (p.luck > 95 ? 8 : (s.retreating ? 4 : 2));
         if (bad && p.iq >= 90) w = Math.max(1, Math.round(w * 0.8));
+        if (bad && st.badEvReduce > 0) w = Math.max(1, Math.round(w * (1 - st.badEvReduce / 100)));
+        if (!bad && st.goodEvBonus > 0) w = Math.max(1, Math.round(w * (1 + st.goodEvBonus / 100)));
         if (offer?.kind === "danger" && bad) w += 4;
         if (!bad && p.luck > 95) w += 4;
         return [k, w];

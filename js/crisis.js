@@ -14,11 +14,11 @@ function applyRepeatPrisonPenalty() {
   p.prisonDebtActive = true;
   p.wealthFreezeUntil = p.day + 10;
   p.riskDoubleUntil = p.day + 15;
-  p.risk = clamp(Math.max(45, Math.min(85, Math.round((p.risk || 50) * 0.6))));
+  p.risk = 25;
   p.ev = "dm";
   p.played = true;
   p.next = Date.now() + period();
-  p.note = "⛓️ เข้าเรือนจำ (โดนจับครั้งที่ " + p.arrests + ") · +20 วัน · เงินติดลบ " + num(p.cash) + " K$ · แช่แข็งมั่งคั่ง 10 วัน · เสี่ยง ×2 นาน 15 วัน";
+  p.note = "⛓️ เข้าเรือนจำ (โดนจับครั้งที่ " + p.arrests + ") · +20 วัน · เงินติดลบ " + num(p.cash) + " K$ · แช่แข็งมั่งคั่ง 10 วัน · เสี่ยงรีเซ็ต 25% (×2 นาน 15 วัน)";
   if (typeof save === "function") save();
   if (typeof openRepeatPrisonModal === "function") {
     setTimeout(() => openRepeatPrisonModal(peak, p.cash), 120);
@@ -49,7 +49,8 @@ function check() {
         return;
       }
       if (p.arrests >= 10 && p.day <= 20) p.arrests = 9;
-      if (p.arrests >= 3) {
+      const prisonThreshold = (p.day || 1) <= 30 ? 7 : 5;
+      if (p.arrests >= prisonThreshold) {
         applyRepeatPrisonPenalty();
         return;
       }

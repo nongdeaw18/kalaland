@@ -2003,16 +2003,16 @@ function openRepeatPrisonModal(peak, negCash) {
   const freezeDays = p.wealthFreezeUntil ? Math.max(0, p.wealthFreezeUntil - p.day) : 10;
   const doubleDays = p.riskDoubleUntil ? Math.max(0, p.riskDoubleUntil - p.day) : 15;
   show(
-    "⛓️ เข้าเรือนจำ · โดนจับเกิน 3 ครั้ง!",
+    "⛓️ เข้าเรือนจำ · โดนจับครบ " + (p.arrests || 5) + " ครั้ง!",
     '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(28,6,10,.55),rgba(8,10,20,.94)),url(\'assets/backgrounds/prison_repeat.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:12px;border:2px solid #ef4444;">' +
       '<img src="assets/backgrounds/prison_repeat.jpg" alt="เรือนจำ" style="width:100%;max-height:190px;object-fit:cover;border-radius:10px;border:1.5px solid #f87171;margin-bottom:10px;">' +
       '<div class="pvpInfoCard" style="border-color:rgba(248,113,113,.55);margin-bottom:10px;">' +
-        '<strong style="color:#fca5a5;font-size:15px;">🚨 โทษผู้กระทำผิดซ้ำ (โดนจับครั้งที่ ' + (p.arrests || 3) + ')</strong>' +
+        '<strong style="color:#fca5a5;font-size:15px;">🚨 โทษผู้กระทำผิดซ้ำ (โดนจับครั้งที่ ' + (p.arrests || 5) + ')</strong>' +
         '<div style="font-size:12.5px;color:#f1f5f9;margin-top:6px;line-height:1.55;">' +
           '• <b>⛓️ จำคุกเพิ่มวัน:</b> +20 วัน (ข้ามมาวันที่ <b>' + p.day + '</b>)<br>' +
           '• <b>💸 ยึดทรัพย์ติดลบ:</b> เงินสดติดลบ <b style="color:#f87171;">' + num(negCash) + ' K$</b> (50% จากเงินสูงสุดที่เคยหาได้ ' + num(peak) + ' K$)<br>' +
           '• <b>💎 แช่แข็งมั่งคั่ง:</b> ค่ามั่งคั่งไม่ขึ้นเลยเป็นเวลา <b>' + freezeDays + ' วัน</b> (ถึงวันที่ ' + (p.wealthFreezeUntil || p.day + 10) + ')<br>' +
-          '• <b>⚠️ เสี่ยงพุ่ง ×2 เท่า:</b> ค่าเสี่ยงเพิ่มขึ้น 1 เท่าเป็นระยะเวลาอย่างน้อย <b>' + doubleDays + ' วัน</b> (ถึงวันที่ ' + (p.riskDoubleUntil || p.day + 15) + ')' +
+          '• <b>⚠️ เสี่ยงรีเซ็ตเป็น 25% (แต่พุ่ง ×2 เท่า):</b> นาน <b>' + doubleDays + ' วัน</b> (ถึงวันที่ ' + (p.riskDoubleUntil || p.day + 15) + ')' +
         '</div>' +
       '</div>' +
       button("รับทราบโทษและเริ่มสู้ต่อ", "modal.close();render()", false, "danger") +
@@ -2024,7 +2024,7 @@ function runAdminTestCase(id) {
     case "prison":
       p.cash = 100000;
       p.peakCash = 100000;
-      p.arrests = 2;
+      p.arrests = (p.day || 1) <= 30 ? 6 : 4;
       p.risk = 100;
       check();
       render();

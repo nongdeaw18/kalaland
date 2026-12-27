@@ -29,6 +29,26 @@ function workStory(o){
  else if(o.kind==='gold')plan(50,3)
  else if(s.actions===1)plan(2,1)
 }
+function studyLadderTier(){
+ const s=life();
+ const cls=Number(s.classes||0), iq=Number(p?.iq||0), hasDeg=!!s.degree;
+ if((cls>=20||hasDeg)&&iq>=98){
+  return {tier:5,name:'ขั้น 5 · ปัญญาชนระดับท็อป',nextText:'ถึงระดับสูงสุดแล้ว!',payBonusPct:25,goldChanceBonus:40,scamReducePct:50,goodEvBonus:40,badEvReduce:25,dailyRiskDrop:4,consultChance:30,consultMin:2500,consultMax:5500,summary:'ค่าจ้าง +25% · งานทอง +40% · ลดบิด -50% · ลดเสี่ยง -4%/วัน · งานที่ปรึกษา +2,500–5,500 K$'};
+ }
+ if(cls>=14&&iq>=92){
+  return {tier:4,name:'ขั้น 4 · ผู้เชี่ยวชาญระดับสูง',nextText:'ขั้นต่อไป: เรียน 20 ครั้ง (หรือจบ ป.ตรี) + 🧠 ≥ 98',payBonusPct:18,goldChanceBonus:30,scamReducePct:45,goodEvBonus:30,badEvReduce:20,dailyRiskDrop:3,consultChance:25,consultMin:1600,consultMax:3600,summary:'ค่าจ้าง +18% · งานทอง +30% · ลดบิด -45% · ลดเสี่ยง -3%/วัน · มีสิทธิ์รับคูปองเคลียร์เสี่ยงฟรี'};
+ }
+ if(cls>=9&&iq>=80){
+  return {tier:3,name:'ขั้น 3 · มืออาชีพสายความรู้',nextText:'ขั้นต่อไป: เรียน 14 ครั้ง + 🧠 ≥ 92',payBonusPct:12,goldChanceBonus:25,scamReducePct:30,goodEvBonus:24,badEvReduce:15,dailyRiskDrop:2,consultChance:22,consultMin:1200,consultMax:2800,summary:'ค่าจ้าง +12% · งานทอง +25% · ลดเสี่ยง -2%/วัน · งานที่ปรึกษา +1,200–2,800 K$'};
+ }
+ if(cls>=5&&iq>=65){
+  return {tier:2,name:'ขั้น 2 · เด็กทุนเฉพาะทาง',nextText:'ขั้นต่อไป: เรียน 9 ครั้ง + 🧠 ≥ 80',payBonusPct:6,goldChanceBonus:18,scamReducePct:25,goodEvBonus:18,badEvReduce:12,dailyRiskDrop:0,consultChance:0,consultMin:0,consultMax:0,summary:'ค่าจ้าง +6% · อีเวนต์ดี +18% · อีเวนต์ร้าย -12% · ลุ้นรับของขวัญ/ไอเทมเสริมฟรี'};
+ }
+ if(cls>=2||iq>=50){
+  return {tier:1,name:'ขั้น 1 · ผู้ใฝ่รู้',nextText:'ขั้นต่อไป: เรียน 5 ครั้ง + 🧠 ≥ 65',payBonusPct:0,goldChanceBonus:15,scamReducePct:20,goodEvBonus:10,badEvReduce:8,dailyRiskDrop:0,consultChance:0,consultMin:0,consultMax:0,summary:'งานทอง/สายขาว +15% · ลดโดนบิด -20% · ลุ้นทุนคืน/โบนัสดวงตอนเรียน'};
+ }
+ return {tier:0,name:'ขั้น 0 · เริ่มต้น',nextText:'ขั้นต่อไป: เรียน 2 ครั้ง หรือ 🧠 ≥ 50',payBonusPct:0,goldChanceBonus:0,scamReducePct:0,goodEvBonus:0,badEvReduce:0,dailyRiskDrop:0,consultChance:0,consultMin:0,consultMax:0,summary:'เริ่มเรียนหนังสือเพื่อสะสม 🧠 และปลดล็อกงานดี/ของดีเป็นขั้นบันได'};
+}
 function lifeMorning(locked){
  const s=life()
  if(s.lastStudy<p.day-1)s.streak=0
@@ -38,6 +58,18 @@ function lifeMorning(locked){
   if(s.worked%5===0)changeK(3)
   if(s.worked===3)plan(45,1)
   if(s.worked===5)plan(60,1)
+ }
+ if(!locked&&!p.done&&!p.fainted){
+  const st=studyLadderTier();
+  if(st.dailyRiskDrop>0&&(p.risk||0)>0){
+   p.risk=clamp(p.risk-st.dailyRiskDrop);
+   p.note=(p.note?p.note+' · ':'')+'🎓 '+st.name+' · ⚠️ −'+st.dailyRiskDrop+'%';
+  }
+  if(st.consultChance>0&&!noWork()&&rand(100)<st.consultChance){
+   const bonus=Math.round((st.consultMin+rand(Math.max(100,st.consultMax-st.consultMin)))/100)*100;
+   p.cash+=bonus;
+   p.note=(p.note?p.note+' · ':'')+'🎓 งานที่ปรึกษา ('+st.name+') +'+num(bonus)+' K$';
+  }
  }
 }
 function greyLink(){return p.lovers.find(j=>career(j)?.grey)}
@@ -104,8 +136,11 @@ function pickLife(){
  for(let n=1;n<=60;n++){
   if(!eligible(n)||!open(n)||s.seen[n]&&(n>=37||p.day-s.seen[n]<12))continue
   const bad=!!cfg.events[pathKey(n)]?.[4]
+  const st=studyLadderTier()
   let weight=bad?(roughMode?12:4):(p.luck>95?9:4)
   if(bad&&p.iq>=90)weight*=0.8
+  if(bad&&st.badEvReduce>0)weight*=Math.max(0.65,1-st.badEvReduce/100)
+  if(!bad&&st.goodEvBonus>0)weight*=1+(st.goodEvBonus/100)
   if(bad&&p.armor)weight*=Math.max(0,1-cfg.armor/100)
   if(n>=25&&n<=32&&(roughMode||greyLink()!=null))weight*=3
   if([8,20,23,24].includes(n)&&roughMode)weight*=3
@@ -197,7 +232,30 @@ function learn(j){
   const riskDrop=j===5?6:3
   p.risk=clamp((p.risk||0)-riskDrop)
   if(j===1||j===2)s.lang++
-  p.note='เรียน'+(nameList[j]||courses[j])+' • ครั้งที่ '+s.school[j]+' · ⚠️ −'+riskDrop+'%'
+  let perkNote=''
+  const st=studyLadderTier()
+  if(st.tier>=1&&rand(100)<28){
+   if(rand(100)<50){
+    const refund=Math.min(1500,Math.round(cost*0.15/50)*50);
+    if(refund>0){p.cash+=refund;perkNote=' · 🎓 ทุนคืน +'+num(refund)+' K$'}
+   }else{
+    p.luck=clamp((p.luck||0)+2);perkNote=' · 🎓 โบนัสตั้งใจเรียน 🎲 +2'
+   }
+  }
+  if(st.tier>=2&&rand(100)<18){
+   p.protection=(p.protection||0)+1;
+   perkNote+=' · 🎁 รับของขวัญสุขภาพ +1'
+  }
+  if(st.tier>=4&&rand(100)<18){
+   p.riskCoupons??=[0,0,0,0];
+   p.riskCoupons[0]=Number(p.riskCoupons[0]||0)+1;
+   perkNote+=' · 🕶️ รับคูปองเคลียร์เสี่ยงฟรี +1 ใบ'
+  }
+  if(st.tier>=5){
+   p.communityWealth=Math.min(35,Number(p.communityWealth||0)+0.5);
+   perkNote+=' · 💎 มั่งคั่ง +0.5%'
+  }
+  p.note='เรียน'+(nameList[j]||courses[j])+' • ครั้งที่ '+s.school[j]+' · ⚠️ −'+riskDrop+'%'+perkNote
   if(s.lang===3)plan(39,1)
   if(s.lang===10)plan(43,1)
   if(s.streak===7)plan(42,1)
@@ -253,9 +311,15 @@ function journal(){
    '<img src="'+esc(npcImg)+'" alt="">'+
    '<span><b>'+(c.icon||'📚')+' '+esc(c.name)+'</b><small>'+esc(ok?(stats||'เพิ่มความรู้'):('🔒 ต้อง '+reqs.join(', ')))+'</small><em>'+(fee?num(fee)+' K$':'ฟรี')+'</em></span></button>'
  }).join('')
+ const st=studyLadderTier()
  show(
   '📚 เรียนหนังสือ & การศึกษา',
   '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(8,12,26,.48),rgba(8,12,26,.92)),url(\''+esc(roomBg)+'\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(253,224,71,.45);">'+
+   '<div class="pvpInfoCard" style="margin-bottom:8px;border-color:rgba(96,165,250,.55);">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><strong>🎓 '+esc(st.name)+'</strong><span style="font-size:11.5px;color:#93c5fd;">ขั้น '+st.tier+'/5</span></div>'+
+    '<div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;line-height:1.45;">✦ '+esc(st.summary)+'</div>'+
+    '<div style="font-size:11px;color:#fde68a;margin-top:3px;">'+esc(st.nextText)+'</div>'+
+   '</div>'+
    '<div class="pvpInfoCard" style="margin-bottom:8px;">'+
     '<strong>🎓 หมวดการศึกษาทั้งหมด · วันที่ '+p.day+'</strong>'+
     '<div style="font-size:12px;color:#cbd5e1;margin-top:4px;line-height:1.45;">'+
@@ -263,7 +327,7 @@ function journal(){
      (studyCost?'<br>📚 ค่าเรียนรายวัน '+num(studyCost)+' K$/วัน':'')+
      (p.communityWealth?'<br>🤝 อาสาช่วยชุมชน: 💎 มั่งคั่งสะสม <b>+'+Number(p.communityWealth).toFixed(1)+'%</b>':'')+
     '</div>'+
-    '<div style="font-size:11.5px;color:#fde68a;margin-top:4px;">'+(doneToday?'✅ วันนี้เรียน/ทำกิจกรรมแล้ว (รอวันพรุ่งนี้)':p.energy<=6?'⚠️ พักเพิ่ม ❤️ ก่อน (ต้องใช้ ❤️ −6)':'เลือกเรียนหรืออาสาได้วันละ 1 กิจกรรม · ❤️ −6')+'</div>'+
+    '<div style="font-size:11.5px;color:#fde68a;margin-top:4px;">'+(doneToday?'✅ วันนี้เรียน/ทำกิจกรรมแล้ว (รอวันพรุ่งนี้)':p.energy<=4?'⚠️ พักเพิ่ม ❤️ ก่อน (ต้องใช้ ❤️ −4)':'เลือกเรียนหรืออาสาได้วันละ 1 กิจกรรม · ❤️ −4')+'</div>'+
    '</div>'+
    '<div class="pvpSectionLbl" style="margin:6px 0;">🔵 เลือกวิชาเรียนและกิจกรรมอาสา (2 คอลัมน์)</div>'+
    '<div class="pvpBubbleGrid">'+studyCards+customCards+'</div>'+

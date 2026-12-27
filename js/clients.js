@@ -196,6 +196,15 @@ function makeKalalandOffers(count = 5) {
   const tiered = allPool.filter((c) => (c.rankTier || 1) <= maxRank);
   const pool = tiered.length >= count ? tiered : allPool;
   const shuffled = typeof shuffleArray === "function" ? shuffleArray([...pool]) : [...pool];
+  const st = typeof studyLadderTier === "function" ? studyLadderTier() : { tier: 0, goldChanceBonus: 0 };
+  const whiteTracks = ["gov_state", "corp", "media_trend"];
+  if (st.tier >= 1) {
+    shuffled.sort((a, b) => {
+      const aw = whiteTracks.includes(a.category) ? 1 : 0;
+      const bw = whiteTracks.includes(b.category) ? 1 : 0;
+      return rand(100) < (st.goldChanceBonus || 15) ? (bw - aw) : 0;
+    });
+  }
   const usedNames = new Set();
   const femaleChance = ["male", "tomboy", "lesbian"].includes(p?.gender) ? 60 : 50;
   return shuffled.slice(0, count).map((c, idx) => {
@@ -210,9 +219,10 @@ function makeKalalandOffers(count = 5) {
     const baseRate = Number(c.cash || 1000);
     // Smooth anti-inflation curve for very high cash offers
     const balancedRate = baseRate > 4500 ? Math.round((4500 + (baseRate - 4500) * 0.55) / 50) * 50 : baseRate;
+    const isStudyGold = st.tier >= 1 && whiteTracks.includes(c.category) && Number(c.riskDelta || 0) < 8 && rand(100) < (st.goldChanceBonus || 0);
     return {
       id: 50000 + idx,
-      kind: c.rankTier >= 4 ? "gold" : (Number(c.riskDelta || 0) >= 8 ? "danger" : "normal"),
+      kind: (c.rankTier >= 4 || isStudyGold) ? "gold" : (Number(c.riskDelta || 0) >= 8 ? "danger" : "normal"),
       npcGender: isFemale ? "female" : "male",
       personName,
       roleName: cleanRole,
@@ -286,6 +296,12 @@ function clientName(id) {
     (id === 2 && cfg.jobs[id] === "หมอ" ? "หมอ" : cfg.jobs[id])
   );
 }
+function effectiveOfferRisk(offer) {
+ if (!offer) return 0;
+ const themeRiskMult = typeof currentTheme === "function" ? currentTheme().riskMult : 1;
+ const prisonRiskMult = (p.riskDoubleUntil && p.day < p.riskDoubleUntil) ? 2 : 1;
+ return Math.max(1, Math.round(Number(offer.risk || 0) * themeRiskMult * prisonRiskMult));
+}
 function workPay(o){
  const themeMult=typeof currentTheme==="function"?currentTheme().payMult:1;
  const statType=p?.statType||(p?.gender==="male"?"male":"female");
@@ -294,7 +310,9 @@ function workPay(o){
  const genderMult=Math.max(0.5,1+bonusPct/100);
  const trackSynergy=p?.startTrack&&o?.track===p.startTrack?1.08:1.0;
  const earlyBoost=(p?.day||1)<=10?1.45:((p?.day||1)<=15?1.25:1.0);
- return Math.floor(o.rate*(1+(p.lovers?.length?hasPair(5):0)/100)*themeMult*genderMult*trackSynergy*earlyBoost)
+ const st=typeof studyLadderTier==="function"?studyLadderTier():{payBonusPct:0};
+ const studyMult=1+(Number(st.payBonusPct||0)/100);
+ return Math.floor(o.rate*(1+(p.lovers?.length?hasPair(5):0)/100)*themeMult*genderMult*trackSynergy*earlyBoost*studyMult)
 }
 function currentOffers() {
   if (noWork() || p.done || p.ev === "jail") return [];
@@ -357,7 +375,8 @@ function drawDM() {
     selected = offers.find((o) => o.id === focusedDM);
   const invite=privateInvite(selected);
   $("scene").dataset.invite=invite;
-  drawGauge(selected?.risk || 0);
+  const selEffRisk = selected ? effectiveOfferRisk(selected) : 0;
+  drawGauge(selEffRisk);
   const lc = typeof defaultLoanConfig === "function" ? defaultLoanConfig(cfg) : { enabled: true, amount: 20000, triggerCash: 5000 };
   const nextDayEst = (typeof dailyDormCost === "function" ? dailyDormCost() : 800) + (typeof dailyPersonalCost === "function" ? dailyPersonalCost() : 600) + (typeof dailyChildCost === "function" ? dailyChildCost() : 0) + (typeof dailyStudyCost === "function" ? dailyStudyCost() : 0);
   const lowCashLimit = Math.max(Number(lc.triggerCash ?? 5000), Math.round(nextDayEst * 1.6));
@@ -435,9 +454,9 @@ function drawDM() {
         (selected.bizHint ? esc(selected.bizHint) + "<br>" : "") +
         (p.energy <= energyCost
           ? "❤️ ไม่พอ"
-          : p.risk + selected.risk >= 100
-            ? "⚠️ เต็มเกจ"
-            : (kindLabel(selected) ? kindLabel(selected) + " · " : "") + "❤️ −" + energyCost + " · ⚠️ +" + selected.risk + "%" + extraStat) +
+          : p.risk + selEffRisk >= 100
+            ? "⚠️ เต็มเกจ (+" + selEffRisk + "%)"
+            : (kindLabel(selected) ? kindLabel(selected) + " · " : "") + "❤️ −" + energyCost + " · ⚠️ +" + selEffRisk + "%" + extraStat) +
         "</small><div>" +
         (invite?button("พักไว้","clientNotice()"):"")+
         button("🏃 ถอยหนี", "clientNotice()") +
@@ -521,17 +540,18 @@ function decideDM(offer,accept) {
   if (accept) {
     if(offer.kind!=="venue"&&typeof workStory==="function")workStory(offer);
     const baseScamChance = (offer.kind === "gold" || offer.kind === "referral") ? 0 : (offer.kind === "danger" ? 24 : offer.kind === "venue" ? 18 : 15);
-    const scamChance = p.iq >= 90 ? Math.round(baseScamChance * 0.6) : baseScamChance;
+    const st = typeof studyLadderTier === "function" ? studyLadderTier() : { scamReducePct: 0 };
+    const iqScamMult = p.iq >= 90 ? 0.6 : 1;
+    const studyScamMult = Math.max(0.45, 1 - (Number(st.scamReducePct || 0) / 100));
+    const scamChance = Math.round(baseScamChance * Math.min(iqScamMult, studyScamMult));
     const cheated = scamChance > 0 && rand(100) < scamChance;
     const basePay = cheated ? 0 : workPay(offer);
     const betrayal = !cheated && typeof rollHiddenDealBetrayal === "function" ? rollHiddenDealBetrayal(offer.track, basePay) : null;
     const payAmount = betrayal ? Math.max(0, basePay - betrayal.lost) : basePay;
     p.contacts=(p.contacts||0)+rule("connect");p.cash += payAmount;
     p.energy -= offerEnergyCost(offer);
-    const themeRiskMult = typeof currentTheme === "function" ? currentTheme().riskMult : 1;
     const prisonRiskMult = (p.riskDoubleUntil && p.day < p.riskDoubleUntil) ? 2 : 1;
-    const baseOfferRisk = Number(offer.risk || 0) + (offer.kind === "normal" || offer.kind === "venue" ? 10 : 0);
-    p.risk = clamp(p.risk + Math.max(1, Math.round(baseOfferRisk * themeRiskMult * prisonRiskMult)) + (betrayal ? betrayal.riskAdd * prisonRiskMult : 0));
+    p.risk = clamp(p.risk + effectiveOfferRisk(offer) + (betrayal ? betrayal.riskAdd * prisonRiskMult : 0));
     if (offer.kind === "venue") {
       ledger.venuePaid ??= [];
       ledger.venuePaid.push({ day: p.day, id, amount: payAmount, careerId: offer.careerId, track: offer.track });
