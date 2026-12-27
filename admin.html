@@ -539,7 +539,7 @@
   <div class="backdrop">
     <header>
       <div>
-        <h1>🎮 กะลาแลนด์ — Admin Dashboard (แนวนอน)</h1>
+        <h1>🎮 กะลาแลนด์ — Admin Dashboard (แนวนอน) <span class="badge info" style="vertical-align:middle;">V.1.05 Beta · KU¥</span></h1>
         <div style="font-size:11px;color:var(--muted);">แยกหมวดหมู่ชัดเจน: คอลัมน์ 1 เลือกหมวด · คอลัมน์ 2 เลือกรายการ · คอลัมน์ 3 แก้ไขสถานะ/สไลด์/สุ่มค่า</div>
       </div>
       <div class="toolbar">
@@ -584,6 +584,7 @@
       <button class="tab-btn" data-tab="characterPacks">👗 ชุดตัวละคร & แฟชั่น</button>
       <button class="tab-btn" data-tab="identities">🪪 เลือกตัวละคร</button>
       <button class="tab-btn" data-tab="tracks">🧭 6 หมวดหลัก (แพ้ทาง / เกื้อหนุน)</button>
+      <button class="tab-btn" data-tab="testLab">🧪 ทดสอบระบบ</button>
     </div>
 
     <main class="workspace">
@@ -649,7 +650,7 @@
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:13px;" id="previewTitle">เลือกรายการทางซ้าย</div>
               <div style="font-size:11px;color:#475569;margin:2px 0;" id="previewSpeech">เพื่อดูตัวอย่างการแสดงผลในเกมจริง</div>
-              <div style="font-weight:700;font-size:12px;color:#15803d;" id="previewCash">+0 บาท</div>
+              <div style="font-weight:700;font-size:12px;color:#15803d;" id="previewCash">+0 KU¥</div>
             </div>
           </div>
 
@@ -1267,7 +1268,7 @@
         avatar.innerHTML = avSrc ? `<img src="${avSrc}" alt="" />` : getTrackLogo(item.category);
         title.textContent = (item.speechNames && item.speechNames[0]) || 'ไม่มีชื่อ';
         speech.textContent = item.speech || '';
-        cash.textContent = `+${Number(item.cash || 0).toLocaleString()} บาท`;
+        cash.textContent = `+${Number(item.cash || 0).toLocaleString()} KU¥`;
         cash.style.color = '#15803d';
         meta.textContent = `สังกัดหลังบ้าน: ${getTrackAdminLabel(item.category)} | ด่านขั้นต่ำ: T${item.minVenueTier || 1} | เสี่ยง: ${item.riskDelta || 0}%`;
       } else if (type === 'events') {
@@ -1288,8 +1289,8 @@
         const src = resolveImg(item.img);
         avatar.innerHTML = src ? `<img src="${src}" alt="" />` : getTrackLogo(item.category);
         title.textContent = item.name || '';
-        speech.textContent = `อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} ฿ · เสี่ยง ${item.riskDelta || 0}%`;
-        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} บาท`;
+        speech.textContent = `อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} KU¥ · เสี่ยง ${item.riskDelta || 0}%`;
+        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} KU¥`;
         cash.style.color = '#15803d';
         meta.textContent = `หมวด: ${getTrackAdminLabel(item.category)} | ตีบวกสูงสุด +${item.maxUpgrade || 5}`;
       } else if (type === 'businessUpgrades') {
@@ -1297,8 +1298,8 @@
         const src = resolveImg(item.img);
         avatar.innerHTML = src ? `<img src="${src}" alt="" />` : '🏢';
         title.textContent = item.name || '';
-        speech.textContent = `รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} ฿ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%`;
-        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} บาท`;
+        speech.textContent = `รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} KU¥ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%`;
+        cash.textContent = `ราคา ${Number(item.price || 0).toLocaleString()} KU¥`;
         cash.style.color = '#15803d';
         meta.textContent = `หมวดที่เกื้อหนุน: ${(item.synergyTracks || []).map(getTrackAdminLabel).join(', ') || '-'} | สูงสุด +${item.maxUpgrade || 5}`;
       } else if (type === 'characterPacks') {
@@ -1325,7 +1326,7 @@
         if (item.incomeBonusPct) parts.push(`💰 ${item.incomeBonusPct > 0 ? '+' : ''}${item.incomeBonusPct}%`);
         if (item.riskDelta) parts.push(`⚠️ ${item.riskDelta > 0 ? '+' : ''}${item.riskDelta}%`);
         speech.textContent = parts.join(' · ');
-        cash.textContent = item.cashDelta ? `💵 เงินสดเริ่มต้น ${item.cashDelta > 0 ? '+' : ''}${Number(item.cashDelta).toLocaleString()} บาท` : 'ใช้ในการ์ดหน้าเลือกตัวละคร';
+        cash.textContent = item.cashDelta ? `💵 เงินสดเริ่มต้น ${item.cashDelta > 0 ? '+' : ''}${Number(item.cashDelta).toLocaleString()} KU¥` : 'ใช้ในการ์ดหน้าเลือกตัวละคร';
         cash.style.color = '#0369a1';
         meta.textContent = `รหัส: ${item.id} | เปลี่ยนรูปไอคอน ชื่อ รูปร่าง และสถานะเริ่มต้นได้ทั้งหมด`;
       } else {
@@ -1433,6 +1434,14 @@
           renderAll();
         });
         return;
+      } else if (tab === 'testLab') {
+        catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
+        categories = [
+          { key: '', label: '🌐 ทดสอบทั้งหมด (17 ระบบ)', count: 17 },
+          { key: 'events', label: '⛓️ เรือนจำ / อีเวนต์ / โนติ', count: 5 },
+          { key: 'pvp_biz', label: '⚔️ PvP & ธุรกิจ & ลับ', count: 4 },
+          { key: 'shop', label: '🏥 ร้านค้า / เรียน / OnlyFans', count: 8 }
+        ];
       } else if (tab === 'identities') {
         catTitle.textContent = '📂 1. รูปร่างตัวละคร';
         const fCount = (state.identities || []).filter(x => x.bodyType === 'female').length;
@@ -1483,6 +1492,56 @@
       const listControls = document.getElementById('listControls');
       const levelFilter = document.getElementById('levelFilter');
       container.innerHTML = '';
+
+      if (tab === 'testLab') {
+        listControls.classList.add('hidden');
+        listTitle.textContent = '🧪 2. เลือกระบบที่ต้องการทดสอบทันที';
+        const TEST_CASES = [
+          { id: 'prison', cat: 'events', icon: '⛓️', name: 'ระบบเรือนจำ (โดนจับเกิน 3 ครั้ง)', desc: 'จำลอง peak 100,000 KU¥ → เพิ่ม +20 วัน · ติดลบ -50,000 KU¥ · แช่แข็งมั่งคั่ง 10 วัน · เสี่ยง ×2 นาน 15 วัน' },
+          { id: 'sugar', cat: 'events', icon: '💎', name: 'อีเวนต์ Sugar Daddy (ต้นเกม)', desc: 'ป๋าเสนอส่งเสีย +4,000 KU¥ ทันที และ +3,500 KU¥/วัน 5 วัน พร้อมรูป NPC 3 แบบ' },
+          { id: 'crunch', cat: 'events', icon: '🚨', name: 'อีเวนต์วิกฤตเงินร่อยหรอ', desc: 'เงินสดลดฮวบจนเกือบไม่พอวันพรุ่งนี้ พร้อมทางลัดคุยแก๊งเงินกู้นอกระบบ' },
+          { id: 'loan', cat: 'events', icon: '💸', name: 'แก๊งเงินกู้นอกระบบ', desc: 'เปิดหน้าต่างกู้นอกระบบพร้อมรูป NPC ใหม่' },
+          { id: 'notice', cat: 'events', icon: '📢', name: 'ป้ายโนติรายวัน (700 เหตุการณ์)', desc: 'เด้งโนติอากาศ/DSI/หมวดอาชีพ 5 วินาทีใต้แถบเมนู พร้อมผลสเตตัสจริง' },
+          { id: 'pvp', cat: 'pvp_biz', icon: '⚔️', name: 'โหมด PvP แผนที่ยึดกิจการ', desc: 'เข้าแผนที่ PvP พร้อมเงิน 120,000 KU¥ · เมืองของเรา + 6 คู่แข่ง + คัตซีน 7 แผน' },
+          { id: 'biz', cat: 'pvp_biz', icon: '🏢', name: 'หน้าซื้อกิจการ (2 คอลัมน์แบบ PvP)', desc: 'เปิดหน้ารายละเอียดกิจการพร้อมฉากห้องและ 8 วิธีเข้าซื้อ' },
+          { id: 'secret', cat: 'pvp_biz', icon: '🕶️', name: 'คอนเนคชั่นลับ (6 หมวดถาวร)', desc: 'ปลดล็อกถาวร · ค่าดูแล 7 วัน (+8% ทุก 15 วัน) · บอดี้การ์ด MAX+ โลกมืด' },
+          { id: 'sever', cat: 'pvp_biz', icon: '🏛️', name: 'ใบสั่งตัดขาดพันธะลับ', desc: 'ลบคอนเนคชั่นถาวร · ราคาขึ้นตาม OnlyFans / ⚠️ / ×2 หมวดโลกมืด' },
+          { id: 'study', cat: 'shop', icon: '📚', name: 'เรียนหนังสือ & อาสาช่วยชุมชน', desc: '2 คอลัมน์พร้อมรูป NPC + อาสาช่วยชุมชนเพิ่มความมั่งคั่ง +1.5%' },
+          { id: 'helpers', cat: 'shop', icon: '🛡', name: 'ตัวช่วยลดความเสี่ยง (ซื้อล่วงหน้า)', desc: 'ทนาย 4 ระดับ, สำนักงานบัญชี, บอดี้การ์ด, นายหน้าเคลียร์เสี่ยง, ใบสั่งตัดขาด' },
+          { id: 'risk', cat: 'shop', icon: '🕶️', name: 'หน้าเคลียร์ความเสี่ยง (4 ระดับ)', desc: 'เคลียร์ทันทีหรือซื้อเก็บเป็นคูปองล่วงหน้า' },
+          { id: 'onlyfans', cat: 'shop', icon: '📸', name: 'ดาว OnlyFans (แพ็กเกจ 7-180 วัน)', desc: 'เลือก 7 / 15 / 30 / 90 / 180 วัน + ยกเลิกกลางคันได้' },
+          { id: 'onlyfans_renew', cat: 'shop', icon: '⏰', name: 'OnlyFans ครบกำหนด (ถามต่ออายุ)', desc: 'จำลองหมดอายุแพ็กเกจ เด้งหน้าต่างถามต่ออายุทันที' },
+          { id: 'health', cat: 'shop', icon: '🩺', name: 'สุขภาพและการป้องกัน (2 คอลัมน์)', desc: 'การ์ด 2 คอลัมน์พร้อมรูป NPC และปุ่มรักษา' },
+          { id: 'clinic', cat: 'shop', icon: '🏥', name: 'ศัลยกรรมความงาม + ออกกำลังกาย', desc: 'รวมศัลยกรรม ความงาม ออกกำลังกายพื้นฐาน และเทรนเนอร์' },
+          { id: 'lotto', cat: 'shop', icon: '🎟️', name: 'มินิเกมหวยลุ้นโชคกะลาแลนด์', desc: 'เปิดหวยลุ้นโชคโดยตรง (อิงตาม 🎲 ดวง · ไม่มีบาคาร่า)' }
+        ];
+        const catFilter = state.activeCategory.testLab || '';
+        const filtered = catFilter ? TEST_CASES.filter(t => t.cat === catFilter) : TEST_CASES;
+        countBadge.textContent = filtered.length;
+        if (!state.selected || state.selected.type !== 'testLab') {
+          state.selected = { item: filtered[0] || TEST_CASES[0], type: 'testLab' };
+        }
+        filtered.forEach(tc => {
+          const isSel = state.selected?.type === 'testLab' && state.selected?.item?.id === tc.id;
+          const row = document.createElement('div');
+          row.className = 'list-item' + (isSel ? ' selected' : '');
+          row.style.alignItems = 'flex-start';
+          row.innerHTML = `
+            <div class="list-thumb" style="font-size:20px;flex-shrink:0;">${tc.icon}</div>
+            <div class="list-meta" style="white-space:normal;">
+              <div class="list-title" style="white-space:normal;line-height:1.25;">${escapeAttr(tc.name)}</div>
+              <div class="list-sub" style="white-space:normal;line-height:1.3;margin-top:2px;">${escapeAttr(tc.desc)}</div>
+            </div>
+            <span class="badge ${isSel ? 'good' : ''}" style="flex-shrink:0;">${isSel ? '▶ เปิดอยู่' : 'ทดสอบ'}</span>
+          `;
+          row.addEventListener('click', () => {
+            state.selected = { item: tc, type: 'testLab' };
+            renderAll();
+          });
+          container.appendChild(row);
+        });
+        return;
+      }
 
       if (tab === 'eventDirector') {
         listControls.classList.add('hidden');
@@ -1596,6 +1655,14 @@
         listTitle.textContent = catKey ? `💍 2. ${getTrackAdminLabel(catKey)}` : '💍 2. ไอเทมเสริมทั้งหมด';
       } else if (tab === 'characterPacks') {
         listTitle.textContent = catKey === 'male' ? '👨 2. ชุดตัวละครชาย' : (catKey === 'female' ? '👩 2. ชุดตัวละครหญิง' : '👗 2. ชุดตัวละครทั้งหมด');
+      } else if (tab === 'testLab') {
+        catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
+        categories = [
+          { key: '', label: '🌐 ทดสอบทั้งหมด (17 ระบบ)', count: 17 },
+          { key: 'events', label: '⛓️ เรือนจำ / อีเวนต์ / โนติ', count: 5 },
+          { key: 'pvp_biz', label: '⚔️ PvP & ธุรกิจ & ลับ', count: 4 },
+          { key: 'shop', label: '🏥 ร้านค้า / เรียน / OnlyFans', count: 8 }
+        ];
       } else if (tab === 'identities') {
         listTitle.textContent = catKey === 'male' ? '👨 2. ตัวละครร่างชาย' : (catKey === 'female' ? '👩 2. ตัวละครร่างหญิง' : '🪪 2. ตัวละครหน้าเลือกทั้งหมด');
       } else {
@@ -1625,7 +1692,7 @@
           const av = resolveImg(item.avatarImage);
           thumbHtml = av ? `<img class="list-thumb" src="${av}" alt="" />` : `<div class="list-thumb">${getTrackLogo(item.category)}</div>`;
           titleText = (item.speechNames && item.speechNames[0]) || 'ไม่มีชื่อ';
-          subText = `Lv.${item.rankTier || 1} · +${Number(item.cash || 0).toLocaleString()} ฿ · เสี่ยง ${item.riskDelta || 0}%`;
+          subText = `Lv.${item.rankTier || 1} · +${Number(item.cash || 0).toLocaleString()} KU¥ · เสี่ยง ${item.riskDelta || 0}%`;
         } else if (tab === 'events') {
           const evCat = getEventCategoryKey(item);
           const av = resolveImg(item.avatarImage || item.bgImage);
@@ -1637,7 +1704,7 @@
           const img = resolveImg(item.img);
           thumbHtml = img ? `<img class="list-thumb" src="${img}" alt="" />` : `<div class="list-thumb">${getTrackLogo(item.category)}</div>`;
           titleText = item.name || 'ไม่มีชื่อ';
-          subText = `+${item.upgradeLevel || 0}/5 · ${Number(item.price || 0).toLocaleString()} ฿`;
+          subText = `+${item.upgradeLevel || 0}/5 · ${Number(item.price || 0).toLocaleString()} KU¥`;
         } else if (tab === 'characterPacks') {
           const bImg = resolveImg(item.normalImg || item.slimImg || item.headsImg);
           thumbHtml = bImg
@@ -1645,6 +1712,14 @@
             : `<div class="list-thumb">${item.gender === 'male' ? '👨' : '👩'}</div>`;
           titleText = `ชุดที่ ${item.setNo || 1} · ${item.name || ''}`;
           subText = `${item.gender === 'male' ? '👨 ชาย' : '👩 หญิง'} · ${(item.outfits || []).length} เสื้อผ้า · ${item.syncToShop !== false && !item.isBuiltin ? '🛒 ซิงก์ร้านค้า' : 'พื้นฐาน'}`;
+      } else if (tab === 'testLab') {
+        catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
+        categories = [
+          { key: '', label: '🌐 ทดสอบทั้งหมด (17 ระบบ)', count: 17 },
+          { key: 'events', label: '⛓️ เรือนจำ / อีเวนต์ / โนติ', count: 5 },
+          { key: 'pvp_biz', label: '⚔️ PvP & ธุรกิจ & ลับ', count: 4 },
+          { key: 'shop', label: '🏥 ร้านค้า / เรียน / OnlyFans', count: 8 }
+        ];
       } else if (tab === 'identities') {
           const ic = resolveImg(item.icon);
           thumbHtml = ic ? `<img class="list-thumb" src="${ic}" alt="" style="border-radius:50%;" />` : `<div class="list-thumb">${item.bodyType === 'male' ? '👨' : '👩'}</div>`;
@@ -1662,7 +1737,7 @@
           const img = resolveImg(item.img);
           thumbHtml = img ? `<img class="list-thumb" src="${img}" alt="" />` : `<div class="list-thumb">🏢</div>`;
           titleText = item.name || 'ไม่มีชื่อ';
-          subText = `+${item.upgradeLevel || 0}/5 · รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} ฿`;
+          subText = `+${item.upgradeLevel || 0}/5 · รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} KU¥`;
         }
 
         row.innerHTML = `
@@ -1746,7 +1821,7 @@
               </select>
             </div>
             <div>
-              <label>💰 เงิน (บาท)</label>
+              <label>💰 เงิน (KU¥)</label>
               <input type="number" class="inp-cash" value="${item.cash || 0}" />
             </div>
           </div>
@@ -1918,7 +1993,7 @@
                     <input type="text" class="ch-label" value="${escapeAttr(ch.label || '')}" placeholder="ข้อความปุ่มทางเลือก" />
                     <button type="button" class="danger btn-del-choice" data-ci="${ci}" style="padding:3px 8px;font-size:11px;">✕</button>
                   </div>
-                  <div><label>💰 เงิน (+/- บาท)</label><input type="number" class="ch-cash" value="${ch.cashDelta || 0}" /></div>
+                  <div><label>💰 เงิน (+/- KU¥)</label><input type="number" class="ch-cash" value="${ch.cashDelta || 0}" /></div>
                   <div class="grid2">
                     ${renderSlider('ch-risk', '⚠️ เสี่ยง', -25, 35, 1, ch.riskDelta || 0, '%')}
                     ${renderSlider('ch-end', '❤️ อดทน', -20, 20, 1, ch.stats?.endurance || 0)}
@@ -2038,7 +2113,7 @@
             ${thumbHtml}
             <div style="flex:1;min-width:0;">
               <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(item.name || 'ไม่มีชื่อ')}</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:3px;">อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} ฿ · เสี่ยง ${item.riskDelta || 0}%</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">อำนาจ +${item.powerBonus || 0} · มั่งคั่ง +${Number(item.wealthBonus || 0).toLocaleString()} KU¥ · เสี่ยง ${item.riskDelta || 0}%</div>
             </div>
             <button type="button" class="warn btn-rand-card" title="สุ่มค่าไอเทม (คงรูปเดิมไว้)">🎲 สุ่มค่า</button>
           </div>
@@ -2057,7 +2132,7 @@
               </select>
             </div>
             <div>
-              <label>💰 ราคา (บาท)</label>
+              <label>💰 ราคา (KU¥)</label>
               <input type="number" class="inp-price" value="${item.price || 0}" />
             </div>
           </div>
@@ -2073,7 +2148,7 @@
             <div class="grid2">
               ${renderSlider('inp-upglv', '⭐ ระดับตีบวก', 0, 5, 1, item.upgradeLevel || 0, '', '+')}
               ${renderSlider('inp-pow', '⚡ อำนาจ', -10, 30, 1, item.powerBonus || 0)}
-              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' ฿')}
+              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' KU¥')}
               ${renderSlider('inp-risk', '⚠️ เสี่ยง', -15, 15, 1, item.riskDelta || 0, '%')}
               ${renderSlider('inp-st-end', '❤️ อดทน', -15, 20, 1, item.stats?.endurance || 0)}
               ${renderSlider('inp-st-int', '🧠 ฉลาด', -15, 20, 1, item.stats?.intelligence || 0)}
@@ -2150,7 +2225,7 @@
             ${thumbHtml}
             <div style="flex:1;min-width:0;">
               <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(item.name || 'ไม่มีชื่อ')}</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:3px;">รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} ฿ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">รายได้ +${Number(item.incomeBonus || 0).toLocaleString()} KU¥ · อำนาจ +${item.powerBonus || 0} · เสี่ยง ${item.riskDelta || 0}%</div>
             </div>
             <button type="button" class="warn btn-rand-card" title="สุ่มค่าของแต่งกิจการ (คงรูปเดิมไว้)">🎲 สุ่มค่า</button>
           </div>
@@ -2166,8 +2241,8 @@
             <input type="text" class="inp-name" value="${escapeAttr(item.name || '')}" />
           </div>
           <div class="grid2">
-            <div><label>💰 ราคา (บาท)</label><input type="number" class="inp-price" value="${item.price || 0}" /></div>
-            <div><label>💵 รายได้ (+/- บาท)</label><input type="number" class="inp-inc" value="${item.incomeBonus || 0}" /></div>
+            <div><label>💰 ราคา (KU¥)</label><input type="number" class="inp-price" value="${item.price || 0}" /></div>
+            <div><label>💵 รายได้ (+/- KU¥)</label><input type="number" class="inp-inc" value="${item.incomeBonus || 0}" /></div>
           </div>
           <div>
             <label>หมวดที่เกื้อหนุน (เปิด/ปิดได้หลายหมวด)</label>
@@ -2189,7 +2264,7 @@
             <div class="grid2">
               ${renderSlider('inp-upglv', '⭐ ระดับตีบวก', 0, 5, 1, item.upgradeLevel || 0, '', '+')}
               ${renderSlider('inp-pow', '⚡ อำนาจ', -10, 30, 1, item.powerBonus || 0)}
-              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' ฿')}
+              ${renderSlider('inp-wealth', '💎 มั่งคั่ง', 0, 10000, 100, item.wealthBonus || 0, ' KU¥')}
               ${renderSlider('inp-risk', '⚠️ เสี่ยง', -20, 20, 1, item.riskDelta || 0, '%')}
             </div>
           </div>
@@ -2329,7 +2404,7 @@
                     ${thumb}
                     <div class="grid2" style="flex:1;">
                       <div><label>ช่องที่ ${oi + 1} · ชื่อชุด</label><input type="text" class="po-name" value="${escapeAttr(o.name || '')}" /></div>
-                      <div><label>💰 ราคา (บาท)</label><input type="number" class="po-price" value="${o.price || 0}" /></div>
+                      <div><label>💰 ราคา (KU¥)</label><input type="number" class="po-price" value="${o.price || 0}" /></div>
                     </div>
                   </div>
                   <div class="grid2">
@@ -2463,7 +2538,7 @@
               ${renderSlider('id-risk', '⚠️ ความเสี่ยงเริ่มต้น (%)', -20, 30, 1, item.riskDelta || 0, '%')}
             </div>
             <div>
-              <label>💵 เงินสดเริ่มต้นเพิ่ม / ลด (บาท)</label>
+              <label>💵 เงินสดเริ่มต้นเพิ่ม / ลด (KU¥)</label>
               <input type="number" class="id-cash" step="500" value="${Number(item.cashDelta || 0)}" />
             </div>
           </div>
@@ -2521,6 +2596,31 @@
           state.selected = null;
           persistAdminState(); renderAll();
         });
+      } else if (type === 'testLab') {
+        const tc = item;
+        const testUrl = 'index.html?test=' + encodeURIComponent(tc.id) + '&ts=' + Date.now();
+        container.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;font-size:15px;">${tc.icon} ทดสอบสด: ${escapeAttr(tc.name)}</h3>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeAttr(tc.desc)}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="warn" id="reloadTestFrameBtn">🔄 รีรันทดสอบนี้</button>
+              <a href="${testUrl}" target="_blank" class="btn primary" style="text-decoration:none;display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;font-weight:700;">↗ เปิดแท็บใหม่</a>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;background:#050b18;border:1.5px solid var(--border);border-radius:14px;padding:10px;min-height:660px;">
+            <iframe id="testLabFrame" src="${testUrl}" style="width:410px;height:740px;border:2px solid #f59e0b;border-radius:16px;background:#0f172a;box-shadow:0 10px 30px #000a;"></iframe>
+          </div>
+        `;
+        const reloadBtn = container.querySelector('#reloadTestFrameBtn');
+        const frame = container.querySelector('#testLabFrame');
+        if (reloadBtn && frame) {
+          reloadBtn.addEventListener('click', () => {
+            frame.src = 'index.html?test=' + encodeURIComponent(tc.id) + '&ts=' + Date.now();
+          });
+        }
       } else if (type === 'eventDirector') {
         const d = EventDirector.normalizeConfig(state.eventDirector);
         state.eventDirector = d;
@@ -2550,6 +2650,7 @@
               ${renderToggle('dir-ap-bad', d.applyTo.bad, '⚠️ Event ไม่ดี')}
               ${renderToggle('dir-ap-unexp', d.applyTo.unexpected, '🚨 เหนือความคาดหมาย')}
               ${renderToggle('dir-ap-bg', d.applyTo.backgrounds, '🖼️ สุ่มพื้นหลัง Gemini ก่อน')}
+              ${renderToggle('dir-conn-en', d.connectionDriven !== false, '🤝 สุ่มตามเงื่อนไข Connection')}
               ${renderToggle('dir-defer', d.deferMidEvent, '🛑 ไม่เปลี่ยนกลางคันขณะเปิดอ่าน')}
             </div>
           </div>
@@ -2591,6 +2692,7 @@
             ${renderSlider('dir-pity-unexp', '🚨 การันตีเหนือความคาดหมายทุก', 1, 15, 1, d.pityUnexpectedGap, ' ครั้ง')}
             ${renderSlider('dir-norepeat', '🃏 ห้ามซ้ำย้อนหลัง', 0, 30, 1, d.noRepeatWindow, ' อีเวนต์')}
             ${renderSlider('dir-adaptive', '🎭 ความแรง Adaptive Director', 0, 100, 5, d.adaptiveStrength, '%')}
+            ${renderSlider('dir-conn-w', '🤝 ความแรงอิง Connection', 0, 100, 5, d.connectionWeight ?? 80, '%')}
           </div>
           <div style="background:rgba(15,23,42,0.78);border:1px solid var(--border);border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:5px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2632,6 +2734,7 @@
         card.querySelector('.dir-ap-bad').addEventListener('change', (e) => { d.applyTo.bad = e.target.checked; persistAdminState(); });
         card.querySelector('.dir-ap-unexp').addEventListener('change', (e) => { d.applyTo.unexpected = e.target.checked; persistAdminState(); });
         card.querySelector('.dir-ap-bg').addEventListener('change', (e) => { d.applyTo.backgrounds = e.target.checked; persistAdminState(); });
+        card.querySelector('.dir-conn-en').addEventListener('change', (e) => { d.connectionDriven = e.target.checked; persistAdminState(); renderAll(); });
         card.querySelector('.dir-defer').addEventListener('change', (e) => { d.deferMidEvent = e.target.checked; persistAdminState(); });
         card.querySelectorAll('.dir-rot-pool').forEach(chk => {
           chk.addEventListener('change', (e) => {
@@ -2654,7 +2757,8 @@
         bindSlider(card, 'dir-pity-unexp', (v) => { d.pityUnexpectedGap = v; d.template = 'custom'; persistAdminState(); });
         bindSlider(card, 'dir-norepeat', (v) => { d.noRepeatWindow = v; d.template = 'custom'; persistAdminState(); });
         bindSlider(card, 'dir-adaptive', (v) => { d.adaptiveStrength = v; d.template = 'custom'; persistAdminState(); });
-        ['dir-w-good','dir-w-bad','dir-w-unexp','dir-pity-bad','dir-pity-unexp','dir-norepeat','dir-adaptive','dir-interval','dir-rot-min'].forEach(cls => {
+        bindSlider(card, 'dir-conn-w', (v) => { d.connectionWeight = v; d.template = 'custom'; persistAdminState(); });
+        ['dir-w-good','dir-w-bad','dir-w-unexp','dir-pity-bad','dir-pity-unexp','dir-norepeat','dir-adaptive','dir-conn-w','dir-interval','dir-rot-min'].forEach(cls => {
           card.querySelector('.' + cls)?.addEventListener('change', markCustomAndRefresh);
         });
         card.querySelectorAll('.sim-ev-row').forEach(r => {
@@ -2918,6 +3022,14 @@
         state.characterPacks.push(newPk);
         state.selected = { item: newPk, type: 'characterPacks' };
         persistAdminState(); renderAll();
+      } else if (tab === 'testLab') {
+        catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
+        categories = [
+          { key: '', label: '🌐 ทดสอบทั้งหมด (17 ระบบ)', count: 17 },
+          { key: 'events', label: '⛓️ เรือนจำ / อีเวนต์ / โนติ', count: 5 },
+          { key: 'pvp_biz', label: '⚔️ PvP & ธุรกิจ & ลับ', count: 4 },
+          { key: 'shop', label: '🏥 ร้านค้า / เรียน / OnlyFans', count: 8 }
+        ];
       } else if (tab === 'identities') {
         const bt = cat || 'female';
         const newId = {
@@ -2988,6 +3100,14 @@
       } else if (tab === 'eventDirector') {
         state.eventDirector.manualNonce = (state.eventDirector.manualNonce || 0) + 1;
         persistAdminState(); renderAll();
+      } else if (tab === 'testLab') {
+        catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
+        categories = [
+          { key: '', label: '🌐 ทดสอบทั้งหมด (17 ระบบ)', count: 17 },
+          { key: 'events', label: '⛓️ เรือนจำ / อีเวนต์ / โนติ', count: 5 },
+          { key: 'pvp_biz', label: '⚔️ PvP & ธุรกิจ & ลับ', count: 4 },
+          { key: 'shop', label: '🏥 ร้านค้า / เรียน / OnlyFans', count: 8 }
+        ];
       } else if (tab === 'identities') {
         const bt = cat || pickOne(['female', 'male']);
         const newId = {

@@ -37,7 +37,7 @@ function venueRules(){
  [jobs>=3||p.tier>=2,'รับงาน/ดูแลลูกค้า '+Math.min(jobs,3)+'/3 ครั้ง หรือคลาส 2'],
  [p.beauty>=45&&p.tier>=2,'✨ 45 • คลาส 2'],
  [p.beauty>=55&&p.iq>=35&&[0,1].includes(p.dress),'✨ 55 • 🧠 35 • สูทชมพูหรือชุดปาร์ตี้'],
- [p.beauty>=65&&p.energy>=50&&p.cash>=5000,'✨ 65 • ❤️ 50 • 💰 5,000 ฿'],
+ [p.beauty>=65&&p.energy>=50&&p.cash>=5000,'✨ 65 • ❤️ 50 • 💰 5,000 KU¥'],
  [p.beauty>=75&&p.iq>=55&&p.dress===2,'✨ 75 • 🧠 55 • ชุดเจ้าหญิง'],
  [p.beauty>=85&&p.iq>=70&&[2,4].includes(p.dress)&&p.acc===8,'✨ 85 • 🧠 70 • ชุดผู้บริหารหรือเจ้าหญิง • สร้อยไข่มุก']
  ];
@@ -47,7 +47,7 @@ function venueRules(){
   if(v.reqBeauty)parts.push('✨ '+v.reqBeauty);
   if(v.reqIq)parts.push('🧠 '+v.reqIq);
   if(v.reqEnergy)parts.push('❤️ '+v.reqEnergy);
-  if(v.reqCash)parts.push('💰 '+num(v.reqCash)+' ฿');
+  if(v.reqCash)parts.push('💰 '+num(v.reqCash)+' KU¥');
   if((v.reqTier||1)>1)parts.push('คลาส '+v.reqTier);
   base.push([ok,parts.join(' • ')||'เข้าได้ทันที']);
  });
@@ -68,7 +68,7 @@ function seatStatus(){
  const stayHint=p.venue&&stayed<1?' • ⏳ ต้องอยู่ร้านอย่างน้อย 1 วันถึงจะเจอเรื่องดีๆ':' • ✦ อยู่ครบ '+stayed+' วันแล้ว'
  if(hasDMIncome())return (p.day===100?'วันนี้รับเงิน DM แล้ว':'เริ่มรับเงินร้านวันพรุ่งนี้')+stayHint
  if(p.fainted)return 'พักฟื้น • งดรายได้ร้านวันนี้'+stayHint
- return 'เมื่อเปลี่ยนวัน +'+num(seatIncome(p.venue))+' ฿'+stayHint
+ return 'เมื่อเปลี่ยนวัน +'+num(seatIncome(p.venue))+' KU¥'+stayHint
 }
 function settleSeat(locked){
  if(noWork()||locked||!p.venue||p.ev==='jail'||p.fainted||p.energy<=0||hasDMIncome()||p.seatPaidDay===p.day)return 0
@@ -114,13 +114,13 @@ function chooseSeat(i){
  }
  const fare=travelCost(i)
  if(fare>0&&p.cash<fare){
-  if(typeof gameNotice==='function')gameNotice('ค่าเดินทางไม่พอ (ต้องใช้ '+num(fare)+' ฿)')
+  if(typeof gameNotice==='function')gameNotice('ค่าเดินทางไม่พอ (ต้องใช้ '+num(fare)+' KU¥)')
   return
  }
  if(fare>0)p.cash-=fare
  if(p.venue!==i){p.streak=0;p.venueDay=p.day;if(p.rolls)p.rolls.cards={}}
  p.venue=i
- p.note=(i?'นั่งประจำ'+venueName(i)+' • ต้องอยู่ร้านอย่างน้อย 1 วันถึงจะเจอเรื่องดีๆ':'เลือกงานจาก DM ได้แล้ว')+(fare>0?' · ค่าเดินทาง −'+num(fare)+' ฿':'')
+ p.note=(i?'นั่งประจำ'+venueName(i)+' • ต้องอยู่ร้านอย่างน้อย 1 วันถึงจะเจอเรื่องดีๆ':'เลือกงานจาก DM ได้แล้ว')+(fare>0?' · ค่าเดินทาง −'+num(fare)+' KU¥':'')
  render()
 }
 function workBar(){
@@ -154,7 +154,7 @@ function queuePreview(){
  drawGauge(risk)
  $('dmAnswer').hidden=false
  $('dmAnswer').dataset.kind=jobs.some(o=>o.kind==='danger')?'danger':'normal'
- html('dmAnswer','<div class="dm-title">'+(invite.length?'✦ '+esc([...new Set(invite)].join(' • '))+'<br>':'')+'ตามคิว '+jobs.length+'/'+currentOffers().length+' งาน • +'+num(sum)+' ฿ • ❤️ −'+jobs.length*(p.loan?20:10)+'</div><small>'+
+ html('dmAnswer','<div class="dm-title">'+(invite.length?'✦ '+esc([...new Set(invite)].join(' • '))+'<br>':'')+'ตามคิว '+jobs.length+'/'+currentOffers().length+' งาน • +'+num(sum)+' KU¥ • ❤️ −'+jobs.length*(p.loan?20:10)+'</div><small>'+
  (!jobs.length?'❤️ ไม่พอหรือ ⚠️ เต็ม':p.risk+risk>=100?'⚠️ เต็ม • หยุดคิวทันทีที่เต็ม':jobs.length<currentOffers().length?'หยุดเมื่อ ❤️ ไม่พอ':jobs.some(o=>o.kind==='danger')?'⚠️ รวมงานขอบแดงด้วย • ดูเงาบนเกจ':'ตรวจเงา ⚠️ บนเกจก่อนยืนยัน')+
  '</small><div>'+button('ยกเลิก','clientNotice()')+button('ยืนยันรับงาน','takeQueue('+p.day+')',!jobs.length)+'</div>')
 }
@@ -171,7 +171,7 @@ function takeQueue(day){
   count++
   if(p.ev!=='dm'&&!p.played)break
  }
- if(count&&!p.done&&p.ev==='dm'){p.note='รับตามคิว '+count+' งาน • +'+num(total)+' ฿'+(scams.length?' (โดนบิด '+scams.length+' งาน)':'')+(book().referral!=null?' • ได้งานแนะนำพรุ่งนี้':'');sound(scams.length?'alert':'coin')}
+ if(count&&!p.done&&p.ev==='dm'){p.note='รับตามคิว '+count+' งาน • +'+num(total)+' KU¥'+(scams.length?' (โดนบิด '+scams.length+' งาน)':'')+(book().referral!=null?' • ได้งานแนะนำพรุ่งนี้':'');sound(scams.length?'alert':'coin')}
  render()
  if(scams.length&&p.ev==='dm'&&typeof gameNotice==='function'){
   gameNotice('💸 โดนลูกค้าบิดระหว่างรับคิว '+scams.length+' งาน!\n'+scams.map(s=>s.client+': '+s.msg).join('\n'))

@@ -8,7 +8,7 @@ const BIZ_POS_EVENTS = [
     heat: -4,
     risk: -3,
     contacts: 1,
-    effectText: "เงินสด +4,500 ฿ · ความพร้อม +10% · คอนเนคชั่น +1 · ธุรกิจมืด −4%",
+    effectText: "เงินสด +4,500 KU¥ · ความพร้อม +10% · คอนเนคชั่น +1 · ธุรกิจมืด −4%",
   },
   {
     id: "pos_fasttrack",
@@ -19,7 +19,7 @@ const BIZ_POS_EVENTS = [
     heat: -3,
     risk: -5,
     contacts: 1,
-    effectText: "เงินสด +3,200 ฿ · ความพร้อม +12% · ความเสี่ยง −5%",
+    effectText: "เงินสด +3,200 KU¥ · ความพร้อม +12% · ความเสี่ยง −5%",
   },
   {
     id: "pos_techboom",
@@ -30,7 +30,7 @@ const BIZ_POS_EVENTS = [
     heat: 0,
     risk: -2,
     contacts: 2,
-    effectText: "เงินสด +5,500 ฿ · ความพร้อม +15% · คอนเนคชั่น +2",
+    effectText: "เงินสด +5,500 KU¥ · ความพร้อม +15% · คอนเนคชั่น +2",
   },
   {
     id: "pos_localfever",
@@ -41,7 +41,7 @@ const BIZ_POS_EVENTS = [
     heat: -5,
     risk: -4,
     contacts: 2,
-    effectText: "เงินสด +3,800 ฿ · คอนเนคชั่น +2 · ความเสี่ยง −4% · ธุรกิจมืด −5%",
+    effectText: "เงินสด +3,800 KU¥ · คอนเนคชั่น +2 · ความเสี่ยง −4% · ธุรกิจมืด −5%",
   },
   {
     id: "pos_regionaldeal",
@@ -52,7 +52,7 @@ const BIZ_POS_EVENTS = [
     heat: -2,
     risk: -3,
     contacts: 2,
-    effectText: "เงินสด +6,000 ฿ · ความพร้อม +15% · คอนเนคชั่น +2",
+    effectText: "เงินสด +6,000 KU¥ · ความพร้อม +15% · คอนเนคชั่น +2",
   },
 ];
 
@@ -122,56 +122,56 @@ const BIZ_METHOD_EVENTS = {
     tone: "good",
     speech: "เจ้าของกิจการเดิม · ถ้าพร้อมจ่ายเต็มจำนวน เราก็โอนสิทธิ์ให้ทันที!",
     title: "1. เจรจาซื้อกิจการตรง",
-    desc: (biz, price) => "คุณกำลังเข้าซื้อ " + biz.name + " แบบโปร่งใส ใช้เงินสด " + num(price) + " ฿ เพื่อรับรายได้ +" + num(biz.income) + " ฿/วัน",
-    sub: (biz, price) => "จ่าย " + num(price) + " ฿ · ใช้สิทธิ์เสี่ยงโชค 1 ครั้ง",
+    desc: (biz, price) => "คุณกำลังเข้าซื้อ " + biz.name + " แบบโปร่งใส ใช้เงินสด " + num(price) + " KU¥ เพื่อรับรายได้ +" + num(biz.income) + " KU¥/วัน",
+    sub: (biz, price) => "จ่าย " + num(price) + " KU¥ · ใช้สิทธิ์เสี่ยงโชค 1 ครั้ง",
   },
   roulette: {
     npcIdx: 12,
     tone: "good",
-    speech: "เจ้ามือโต๊ะเจรจา · กล้าเสี่ยงทายลด 50% ไหมล่ะ ถ้าพลาดริบมัดจำ 2,000 ฿ นะ!",
+    speech: "เจ้ามือโต๊ะเจรจา · กล้าเสี่ยงทายลด 50% ไหมล่ะ ถ้าพลาดริบมัดจำ 2,000 KU¥ นะ!",
     title: "2. จงให้โชคชะตานำพา",
-    desc: (biz, price) => "เดิมพันขอซื้อ " + biz.name + " ในราคาลด 50% (" + num(Math.round(price * 0.5)) + " ฿) หากพลาดจะเสียค่ามัดจำ 2,000 ฿",
-    sub: (biz, price) => "ลุ้นจ่าย " + num(Math.round(price * 0.5)) + " ฿ (พลาดเสีย 2,000 ฿)",
+    desc: (biz, price) => "เดิมพันขอซื้อ " + biz.name + " ในราคาลด 50% (" + num(Math.round(price * 0.5)) + " KU¥) หากพลาดจะเสียค่ามัดจำ 2,000 KU¥",
+    sub: (biz, price) => "ลุ้นจ่าย " + num(Math.round(price * 0.5)) + " KU¥ (พลาดเสีย 2,000 KU¥)",
   },
   spy: {
     npcIdx: 8,
     tone: "bad",
-    speech: "สายลับวงใน · จ่าย 3,000 ฿ เดี๋ยวปล่อยข่าวป่วนให้ราคาตก 25%!",
+    speech: "สายลับวงใน · จ่าย 3,000 KU¥ เดี๋ยวปล่อยข่าวป่วนให้ราคาตก 25%!",
     title: "3. ส่งสปาย / บ่อนทำลายคู่แข่ง",
     desc: (biz) => "ส่งสายเข้าไปปั่นป่วน " + biz.name + " เพื่อกดราคาซื้อลง 25% (ลดสูงสุด 45%) แต่ค่าธุรกิจมืดจะเพิ่ม +5%",
-    sub: () => "จ่าย 3,000 ฿ · ลดราคา 25% · ธุรกิจมืด +5%",
+    sub: () => "จ่าย 3,000 KU¥ · ลดราคา 25% · ธุรกิจมืด +5%",
   },
   bribe: {
     npcIdx: 10,
     tone: "bad",
     speech: "นายหน้าสีเทา · จ่ายค่าดำเนินการใต้โต๊ะแล้วเดินเรื่องให้เงียบๆ เลย!",
     title: "4. จ่ายส่วย / ดีลสีเทา",
-    desc: (biz, price) => "ใช้เงินสีเทาเข้าซื้อ " + biz.name + " ในราคา " + num(Math.round(price * 0.75)) + " ฿ แลกกับค่าธุรกิจมืด +12%",
-    sub: (biz, price) => "จ่าย " + num(Math.round(price * 0.75)) + " ฿ · ธุรกิจมืด +12%",
+    desc: (biz, price) => "ใช้เงินสีเทาเข้าซื้อ " + biz.name + " ในราคา " + num(Math.round(price * 0.75)) + " KU¥ แลกกับค่าธุรกิจมืด +12%",
+    sub: (biz, price) => "จ่าย " + num(Math.round(price * 0.75)) + " KU¥ · ธุรกิจมืด +12%",
   },
   gov: {
     npcIdx: 1,
     tone: "good",
     speech: "เจ้าหน้าที่รัฐ · ใช้เส้นสายเร่งอนุมัติใบอนุญาต ปิดดีลได้ไวกว่าเดิม!",
     title: "5. ใช้ดีลรัฐบาล / จ้างเจ้าหน้าที่",
-    desc: (biz, price) => "ใช้ความสัมพันธ์ภาครัฐ (ต้อง >= 10%) เข้าซื้อ " + biz.name + " ราคา " + num(Math.round(price * 0.8)) + " ฿ และช่วยลดธุรกิจมืด −8%",
-    sub: (biz, price) => "จ่าย " + num(Math.round(price * 0.8)) + " ฿ · ธุรกิจมืด −8%",
+    desc: (biz, price) => "ใช้ความสัมพันธ์ภาครัฐ (ต้อง >= 10%) เข้าซื้อ " + biz.name + " ราคา " + num(Math.round(price * 0.8)) + " KU¥ และช่วยลดธุรกิจมืด −8%",
+    sub: (biz, price) => "จ่าย " + num(Math.round(price * 0.8)) + " KU¥ · ธุรกิจมืด −8%",
   },
   body: {
     npcIdx: 7,
     tone: "bad",
     speech: "ผู้ทรงอิทธิพล · ยอมแลกด้วยเสน่ห์และความใกล้ชิด ดีลนี้ลดให้พิเศษเลย!",
     title: "6. เอาตัวเข้าแลกดีลพิเศษ",
-    desc: (biz, price) => "ใช้เสน่ห์ (สวย >= 70) เข้าแลกเพื่อซื้อ " + biz.name + " ในราคา " + num(Math.round(price * 0.7)) + " ฿ (อดทน −20, ความเสี่ยง +8%)",
-    sub: (biz, price) => "จ่าย " + num(Math.round(price * 0.7)) + " ฿ · อดทน −20 · เสี่ยง +8%",
+    desc: (biz, price) => "ใช้เสน่ห์ (สวย >= 70) เข้าแลกเพื่อซื้อ " + biz.name + " ในราคา " + num(Math.round(price * 0.7)) + " KU¥ (อดทน −20, ความเสี่ยง +8%)",
+    sub: (biz, price) => "จ่าย " + num(Math.round(price * 0.7)) + " KU¥ · อดทน −20 · เสี่ยง +8%",
   },
   blackmail: {
     npcIdx: 10,
     tone: "bad",
     speech: "มือมืด · มีหลักฐานมัดตัวเจ้าของเดิมแล้ว จะบีบให้ยอมขายราคาถูกเลยไหม?",
     title: "7. แบล็กเมล์บีบขายกิจการ",
-    desc: (biz, price) => "ใช้ข้อมูลลับบีบเจ้าของ " + biz.name + " ให้ยอมขายในราคา " + num(Math.round(price * 0.55)) + " ฿ (ธุรกิจมืด +18%, เสี่ยง +12%)",
-    sub: (biz, price) => "จ่าย " + num(Math.round(price * 0.55)) + " ฿ · ธุรกิจมืด +18% · เสี่ยง +12%",
+    desc: (biz, price) => "ใช้ข้อมูลลับบีบเจ้าของ " + biz.name + " ให้ยอมขายในราคา " + num(Math.round(price * 0.55)) + " KU¥ (ธุรกิจมืด +18%, เสี่ยง +12%)",
+    sub: (biz, price) => "จ่าย " + num(Math.round(price * 0.55)) + " KU¥ · ธุรกิจมืด +18% · เสี่ยง +12%",
   },
   takeover: {
     npcIdx: 10,
@@ -246,7 +246,30 @@ function drawBizSpecial() {
   $("later").hidden = true;
   for (const id of ["workBar", "dock", "fight"]) $(id).inert = true;
   pop.dataset.tone = kind === "pos" ? "good" : "bad";
-  if (typeof applyEventRoomBg === "function") {
+  const bizTrackRoom = {
+    "ธุรกิจมืด": "assets/pvp/room_grey_under.jpg",
+    "ธุรกิจสีเทา": "assets/pvp/room_grey_under.jpg",
+    "ธุรกิจบันเทิง": "assets/pvp/room_media_trend.jpg",
+    "ธุรกิจวิชาการ": "assets/pvp/room_gov_state.jpg",
+    "ธุรกิจความเชื่อ": "assets/pvp/room_faith.jpg",
+    "ธุรกิจบริษัท": "assets/pvp/room_corp.jpg",
+    "ธุรกิจก่อสร้าง": "assets/pvp/room_craft_contractor.jpg",
+  };
+  const dealBgMap = {
+    spy: "assets/pvp/act_mole.jpg",
+    bribe: "assets/pvp/act_bribe.jpg",
+    gov: "assets/pvp/room_gov_state.jpg",
+    body: "assets/pvp/act_seduce.jpg",
+    blackmail: "assets/pvp/act_blackmail.jpg",
+    takeover: "assets/pvp/act_eliminate.jpg",
+  };
+  const forcedBizBg = (kind === "deal" && dealBgMap[activeBizEvent.method]) || bizTrackRoom[activeBizEvent.biz?.track] || "";
+  if (forcedBizBg && $("room")) {
+    pop.style.backgroundImage = "";
+    $("room").style.backgroundImage = 'url("' + forcedBizBg + '")';
+    $("room").style.backgroundSize = "cover";
+    $("room").style.backgroundPosition = "center";
+  } else if (typeof applyEventRoomBg === "function") {
     applyEventRoomBg(pop, "biz:" + (p?.day || 1) + ":" + kind + ":" + (ev?.title || activeBizEvent.biz?.name || npcIdx));
   } else {
     pop.style.backgroundImage = "";
@@ -283,23 +306,23 @@ function drawBizSpecial() {
   let options = [];
   if (kind === "pos") {
     options = [
-      [["รับเงินสดเข้ากระเป๋าทันที", "+" + num(ev.cash) + " ฿ · ⚠️ " + ev.risk + "%"], false],
+      [["รับเงินสดเข้ากระเป๋าทันที", "+" + num(ev.cash) + " KU¥ · ⚠️ " + ev.risk + "%"], false],
       [["ต่อยอดขยายความพร้อมธุรกิจ", "📈 +" + ev.progress + "% · 🤝 +" + ev.contacts], false],
-      [["เคลียร์ภาพลักษณ์และลดธุรกิจมืด", "+" + num(Math.round(ev.cash * 0.5)) + " ฿ · 😈 −" + Math.max(4, Math.abs(ev.heat)) + "%"], false],
+      [["เคลียร์ภาพลักษณ์และลดธุรกิจมืด", "+" + num(Math.round(ev.cash * 0.5)) + " KU¥ · 😈 −" + Math.max(4, Math.abs(ev.heat)) + "%"], false],
     ];
   } else if (kind === "gen") {
     const canSmart = p.iq >= ev.reqIq && p.cash >= ev.smartCost;
     options = [
-      [["จ่ายเงินแก้ไขด่วน", "−" + num(ev.cost) + " ฿ · จบปัญหาทันที"], p.cash < ev.cost],
-      [["ใช้ไหวพริบแก้เกม", "ต้อง 🧠 ≥ " + ev.reqIq + " · −" + num(ev.smartCost) + " ฿"], !canSmart],
+      [["จ่ายเงินแก้ไขด่วน", "−" + num(ev.cost) + " KU¥ · จบปัญหาทันที"], p.cash < ev.cost],
+      [["ใช้ไหวพริบแก้เกม", "ต้อง 🧠 ≥ " + ev.reqIq + " · −" + num(ev.smartCost) + " KU¥"], !canSmart],
       [["ชะลอและแบกรับผลกระทบ", "ไม่เสียเงิน · 📈 −10% · ⚠️ +8%"], false],
     ];
   } else {
     const hasConn = (p.contacts || 0) >= 6 || hasGreyOrDarkPartner();
     const midCost = Math.round(ev.cost * 0.35);
     options = [
-      [["ก. จ่ายเงินเคลียร์ปัญหา", "−" + num(ev.cost) + " ฿ · 😈 +0%"], p.cash < ev.cost],
-      [["ข. ใช้คอนเนคชั่น / กลุ่มทุนเทา", "−" + num(midCost) + " ฿ · 😈 +4%"], !hasConn || p.cash < midCost],
+      [["ก. จ่ายเงินเคลียร์ปัญหา", "−" + num(ev.cost) + " KU¥ · 😈 +0%"], p.cash < ev.cost],
+      [["ข. ใช้คอนเนคชั่น / กลุ่มทุนเทา", "−" + num(midCost) + " KU¥ · 😈 +4%"], !hasConn || p.cash < midCost],
       [["ค. ชนตรง / ตัดหางปล่อยวัด", "ไม่เสียเงิน · 😈 +" + ev.heat + "% · ⚠️ +" + ev.risk + "%"], false],
     ];
   }
@@ -333,7 +356,7 @@ function resolveBizEvent(i) {
     if (i === 0) {
       p.cash += ev.cash;
       p.risk = clamp(p.risk + ev.risk);
-      p.note = "อีเวนต์เชิงบวก: " + ev.title + " (+" + num(ev.cash) + " ฿)";
+      p.note = "อีเวนต์เชิงบวก: " + ev.title + " (+" + num(ev.cash) + " KU¥)";
     } else if (i === 1) {
       b.progress = clamp((b.progress || 0) + ev.progress);
       p.contacts = (p.contacts || 0) + ev.contacts;
@@ -342,18 +365,18 @@ function resolveBizEvent(i) {
       const half = Math.round(ev.cash * 0.5);
       p.cash += half;
       b.heat = clamp(b.heat - Math.max(4, Math.abs(ev.heat)));
-      p.note = "เคลียร์ภาพลักษณ์: " + ev.title + " (+" + num(half) + " ฿ · ลดธุรกิจมืด)";
+      p.note = "เคลียร์ภาพลักษณ์: " + ev.title + " (+" + num(half) + " KU¥ · ลดธุรกิจมืด)";
     }
     sound("coin");
   } else if (kind === "gen") {
     if (i === 0) {
       p.cash = Math.max(0, p.cash - ev.cost);
-      p.note = "จ่ายแก้ปัญหา " + ev.title + " (−" + num(ev.cost) + " ฿)";
+      p.note = "จ่ายแก้ปัญหา " + ev.title + " (−" + num(ev.cost) + " KU¥)";
     } else if (i === 1) {
       if (p.iq < ev.reqIq || p.cash < ev.smartCost) return;
       p.cash -= ev.smartCost;
       b.progress = clamp((b.progress || 0) + 5);
-      p.note = "ใช้ความฉลาดแก้เกม " + ev.title + " (−" + num(ev.smartCost) + " ฿)";
+      p.note = "ใช้ความฉลาดแก้เกม " + ev.title + " (−" + num(ev.smartCost) + " KU¥)";
     } else {
       b.progress = clamp((b.progress || 0) - 10);
       p.risk = clamp(p.risk + 8);
@@ -362,13 +385,13 @@ function resolveBizEvent(i) {
   } else {
     if (i === 0) {
       p.cash = Math.max(0, p.cash - ev.cost);
-      p.note = "ก. จ่ายเงินเคลียร์ " + ev.title + " (−" + num(ev.cost) + " ฿)";
+      p.note = "ก. จ่ายเงินเคลียร์ " + ev.title + " (−" + num(ev.cost) + " KU¥)";
     } else if (i === 1) {
       const midCost = Math.round(ev.cost * 0.35);
       p.cash = Math.max(0, p.cash - midCost);
       b.heat = clamp(b.heat + 4);
       p.risk = clamp(p.risk + 3);
-      p.note = "ข. เจรจาผ่านสายสีเทา " + ev.title + " (−" + num(midCost) + " ฿)";
+      p.note = "ข. เจรจาผ่านสายสีเทา " + ev.title + " (−" + num(midCost) + " KU¥)";
     } else {
       b.heat = clamp(b.heat + ev.heat);
       p.risk = clamp(p.risk + ev.risk);

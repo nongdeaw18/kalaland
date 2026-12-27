@@ -14,9 +14,26 @@ function careItems(){
  ['แพ็กเกจพักฟื้นทันที',B().recovery,p.health!==4,()=>p.health=0]
  ]
 }
+const CARE_NPCS=['assets/npcs/f_gov_state_2.png','assets/npcs/f_corp_1.png','assets/items/helper_accountant.png','assets/npcs/f_gov_state_4.png','assets/npcs/f_faith_1.png']
+const CARE_DESCS=['ป้องกันความเสี่ยง ใช้ได้ 1 ชิ้น/ครั้ง','ตรวจเช็กอาการเมื่ออยู่ในสถานะรอตรวจ','ลดค่ารักษาครั้งถัดไป 50%','รักษาอาการเจ็บป่วยเข้าสู่ระยะพักฟื้น','หายดีกลับมาทำงานได้ทันที']
 function healthShop(){
- show('🩺 สุขภาพและการป้องกัน','<div class="meet">สถานะ • '+healthNames[p.health||0]+'<br>เงินสด '+num(p.cash)+' ฿<small>'+(noWork()?'งดงานและรายได้ร้านชั่วคราว':'ถุงยางใช้ได้ 1 ชิ้นต่อครั้ง')+'</small></div>'+careItems().map(([name,cost,off],i)=>button(name+' · '+num(cost)+' ฿','careBuy('+i+')',off||p.cash<cost)).join('')+
- roseMenu()+(p.health>=2&&p.cash<careItems()[3][1]&&p.health!==4?button('ใช้สิทธิ์ช่วยเหลือ • พักฟื้นฟรี','freeCare()'):'')+'<small>สถานะและโอกาสทั้งหมดเป็นกติกาสมมุติในเกม</small>')
+ const items=careItems()
+ const cards=items.map(([name,cost,off],i)=>{
+  const dis=off||p.cash<cost
+  return '<button type="button" class="pvpFloatBubble '+(i===0||i===2?'buffBubble':'actionBubble')+'" style="animation-delay:'+(i*0.16).toFixed(2)+'s" onclick="careBuy('+i+')" '+(dis?'disabled':'')+'>'+
+   '<img src="'+esc(CARE_NPCS[i%CARE_NPCS.length])+'" alt="">'+
+   '<span><b>'+esc(name)+'</b><small>'+esc(CARE_DESCS[i]||'')+'</small><em>'+num(cost)+' KU¥</em></span></button>'
+ }).join('')
+ show(
+  '🩺 สุขภาพและการป้องกัน',
+  '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(8,16,32,.48),rgba(8,14,28,.92)),url(\'assets/pvp/room_corp.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(56,189,248,.45);">'+
+   '<div class="pvpInfoCard" style="margin-bottom:8px;"><strong>🩺 สถานะสุขภาพ: '+healthNames[p.health||0]+'</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px;">'+(noWork()?'⚠️ งดงานและรายได้ร้านชั่วคราว กรุณารีบเข้ารักษา':'ถุงยางมีเก็บไว้ '+(p.protection||0)+' ชิ้น · ประกัน: '+(p.insured?'✅ มีแล้ว':'ยังไม่มี'))+'</div></div>'+
+   '<div class="pvpSectionLbl" style="margin:6px 0;">🔵 เลือกบริการสุขภาพและการป้องกัน</div>'+
+   '<div class="pvpBubbleGrid">'+cards+'</div>'+
+   roseMenu()+
+   (p.health>=2&&p.cash<items[3][1]&&p.health!==4?'<div style="margin-top:8px;">'+button('ใช้สิทธิ์ช่วยเหลือ • พักฟื้นฟรี','freeCare()',false,'gold')+'</div>':'')+
+  '</div>'
+ )
 }
 function freeCare(){if([2,3].includes(p.health)&&p.cash<careItems()[3][1]){p.health=4;p.infected=false;render();healthShop()}}
 function careBuy(i){

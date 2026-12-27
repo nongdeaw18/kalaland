@@ -14,24 +14,26 @@ assets/audio/sfx/tap.mp3, coin.mp3, alert.mp3, lottery.mp3, siren.mp3
 assets/audio/bgm/bgm_day.mp3, bgm_crisis.mp3
 -->
   <link rel="stylesheet" href="style.css?v=33" />
-  <link rel="stylesheet" href="glam.css?v=39" />
+  <link rel="stylesheet" href="glam.css?v=47" />
   <body>
     <section id="welcome" class="loading">
-<h1 class="brand" aria-label="กะลาแลนด์"><b>กะลาแลนด์</b></h1>
+<h1 class="brand" aria-label="กะลาแลนด์"><b>กะลาแลนด์</b><span class="verBadge">V.1.05 Beta</span></h1>
 <div id="board"></div>
 <div class="skel-card" aria-hidden="true"><div class="skel-line lg"></div><div class="skel-line"></div><div class="skel-line sm"></div><div class="skel-btn"></div></div>
 <form id="login">
 <canvas hidden id="cover" width="480" height="480"></canvas>
+<img id="loginAvPreview" src="assets/pvp/my_home.jpg" alt="รูปผู้เล่น">
 <input id="user" maxlength="22" placeholder="ชื่อผู้เล่น (เว้นว่างเพื่อเล่นแบบ Guest)" aria-label="ชื่อผู้เล่น" autocomplete="off">
-<input id="pass" hidden minlength="6" maxlength="128" type="password" placeholder="รหัสผ่าน" aria-label="รหัสผ่าน" autocomplete="off">
-<button type="submit" aria-label="เข้าเล่น">▶ เข้าเล่นเกม</button></form>
+<input id="pass" maxlength="128" type="password" placeholder="รหัสผ่าน (ไม่บังคับ)" aria-label="รหัสผ่าน" autocomplete="off">
+<button type="submit" aria-label="เข้าเล่น">▶ เข้าเล่นเกม</button>
+<label class="loginAvBtn" for="loginAvInput">📷 อัปโหลดรูปผู้เล่น<input id="loginAvInput" type="file" accept="image/*" hidden></label></form>
 <div class="hint" hidden></div>
 <button type="button" id="admin" data-admin-url="admin.html" title="แดชบอร์ดแอดมิน (คอมพิวเตอร์)" aria-label="แดชบอร์ดแอดมิน">⚙</button>
     </section>
     <main hidden>
 <button id="cloudState" hidden onclick="syncNow()"></button>
       <div class="top">
-        <div><div class="dateTools">วันที่<button id="soundToggle" onclick="audioToggle()" aria-label="เสียง">🔊</button><button type="button" id="exitInGame" onclick="leaveGame()" title="ออกจากเกม" aria-label="ออกจากเกม">🚪</button><button id="demoMenu" hidden data-admin-url="admin.html#demo" aria-label="โหมดทดลองในแดชบอร์ด">☰</button></div> <b id="day"></b><small id="clock"></small></div>
+        <div><div class="dateTools">วันที่<button id="soundToggle" onclick="audioToggle()" aria-label="เสียง">🔊</button><button type="button" id="exitInGame" onclick="leaveGame()" title="ออกจากเกม" aria-label="ออกจากเกม">🚪</button><button id="demoMenu" hidden data-admin-url="admin.html#demo" aria-label="โหมดทดลองในแดชบอร์ด">☰</button></div><div class="dayAvRow"><b id="day"></b><img id="hudPlayerAv" src="assets/pvp/my_home.jpg" alt="" onclick="openExitMenu()" title="รูปผู้เล่น"></div><small id="clock"></small></div>
         <div>
           💰 เงินสด <b id="cash"></b>
           <div id="wealth"></div>
@@ -43,6 +45,7 @@ assets/audio/bgm/bgm_day.mp3, bgm_crisis.mp3
       <div id="stats"></div>
       <div id="workBar"></div>
       <section id="scene">
+        <div id="dailyNoticeToast" hidden onclick="this.hidden=true" role="status"></div>
         <div id="room"></div>
         <div id="light"></div>
 
@@ -67,13 +70,13 @@ assets/audio/bgm/bgm_day.mp3, bgm_crisis.mp3
     </main>
     <dialog id="modal"><div id="panel"></div></dialog>
     <script src="js/portraits.js"></script>
-    <script src="js/firebase-config.js?v=2"></script><script src="js/cloud.js"></script>
-    <script src="js/crisis.js"></script>
-    <script src="js/event-director.js?v=1"></script>
-    <script src="js/engine.js?v=6"></script>
+    <script src="js/firebase-config.js?v=3"></script><script src="js/cloud.js?v=3"></script>
+    <script src="js/crisis.js?v=2"></script>
+    <script src="js/event-director.js?v=3"></script>
+    <script src="js/engine.js?v=12"></script>
     <script src="js/dashboard.js"></script>
-    <script src="js/clients.js?v=11"></script><script src="js/business-events.js?v=3"></script><script src="js/life-events.js?v=3"></script><script src="js/business.js?v=6"></script>
-    <link rel="stylesheet" href="arena.css"><section id="ring" hidden></section><script src="js/duel.js"></script><script src="js/pvp.js"></script>
-    <script src="data/integrity.js"></script><script src="js/venues.js?v=4"></script><script src="js/avatar.js?v=12"></script><script src="js/relationships.js?v=12"></script><script src="js/consequences.js"></script><script src="js/life.js?v=3"></script><script src="js/custom.js?v=5"></script><script src="js/ui.js?v=26"></script>
-  <script src="js/glam.js?v=21"></script></body>
+    <script src="js/clients.js?v=14"></script><script src="js/business-events.js?v=4"></script><script src="js/life-events.js?v=3"></script><script src="js/business.js?v=10"></script>
+    <link rel="stylesheet" href="arena.css?v=3"><section id="ring" hidden></section><script src="js/duel.js"></script><script src="js/pvp.js?v=8"></script>
+    <script src="data/integrity.js"></script><script src="js/venues.js?v=4"></script><script src="js/avatar.js?v=12"></script><script src="js/relationships.js?v=12"></script><script src="js/consequences.js?v=2"></script><script src="js/life.js?v=4"></script><script src="js/custom.js?v=9"></script><script src="js/ui.js?v=36"></script>
+  <script src="js/glam.js?v=29"></script></body>
 </html>

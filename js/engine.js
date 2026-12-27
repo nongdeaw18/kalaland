@@ -257,7 +257,7 @@ function eventOptions(){
   const cost=wifeHuntLawyerCost();
   out=[
    [choices[0][0], choices[0][1]+(p.armor?" (มีบอดี้การ์ด)":hasInfluencerForVenue()?" (มีผู้มีอิทธิพล)":" (ต้องมีบอดี้การ์ด/ผู้มีอิทธิพล ระดับ "+((p.venue||0)+1)+"+)"), 0, ...choices[0].slice(3)],
-   [choices[1][0], choices[1][1]+" ("+num(cost)+" ฿)", -cost, ...choices[1].slice(3)],
+   [choices[1][0], choices[1][1]+" ("+num(cost)+" KU¥)", -cost, ...choices[1].slice(3)],
    choices[2]
   ];
  }else if(p.ev==="audit"&&p.accountant){
@@ -503,27 +503,27 @@ function advance(awake = false, locked = false) {
   p.readNight = false;
   p.ofPosted = false;
   p.fainted=false;
-  p.note = salary ? "รับค่าประจำร้าน +"+num(salary)+" ฿" : "";
+  p.note = salary ? "รับค่าประจำร้าน +"+num(salary)+" KU¥" : "";
   p.lastDailyCosts = "";
   if (!locked) {
     const parts = [];
     if (!p.life?.house) {
       const dorm = dailyDormCost();
       p.cash -= dorm;
-      parts.push("🏠 ค่าหอพัก −" + num(dorm) + " ฿");
+      parts.push("🏠 ค่าหอพัก −" + num(dorm) + " KU¥");
     }
     const personal = dailyPersonalCost();
     p.cash -= personal;
-    parts.push("🍱 ค่ากินอยู่ −" + num(personal) + " ฿");
+    parts.push("🍱 ค่ากินอยู่ −" + num(personal) + " KU¥");
     const child = dailyChildCost();
     if (child > 0) {
       p.cash -= child;
-      parts.push("👶 ค่าเลี้ยงดูลูก −" + num(child) + " ฿");
+      parts.push("👶 ค่าเลี้ยงดูลูก −" + num(child) + " KU¥");
     }
     const study = typeof dailyStudyCost === "function" ? dailyStudyCost() : 0;
     if (study > 0) {
       p.cash -= study;
-      parts.push("📚 ค่าเรียนรายวัน −" + num(study) + " ฿");
+      parts.push("📚 ค่าเรียนรายวัน −" + num(study) + " KU¥");
     }
     p.lastDailyCosts = parts.join(" · ");
     p.note += (p.note ? " · " : "") + p.lastDailyCosts;
@@ -557,8 +557,19 @@ function advance(awake = false, locked = false) {
   if (p.onlyfans && !locked && !noWork() && !p.fainted && typeof ofDailyIncome === "function") {
     const ofPay = ofDailyIncome();
     p.cash += ofPay;
-    p.note += (p.note ? " · " : "") + "📸 ดาว OnlyFans +" + num(ofPay) + " ฿";
+    p.note += (p.note ? " · " : "") + "📸 ดาว OnlyFans +" + num(ofPay) + " KU¥";
   }
+  if (!locked && p.sugar && p.sugar.daysLeft > 0) {
+    const sPay = Number(p.sugar.daily || 3500);
+    p.cash += sPay;
+    p.sugar.daysLeft -= 1;
+    p.note += (p.note ? " · " : "") + "💎 " + (p.sugar.name || "Sugar Daddy") + " โอนค่าเลี้ยงดู +" + num(sPay) + " KU¥" + (p.sugar.daysLeft > 0 ? " (เหลือ " + p.sugar.daysLeft + " วัน)" : " (ครบสัญญาแล้ว)");
+    if (p.sugar.daysLeft <= 0) delete p.sugar;
+  }
+  if (!locked && typeof billSecretConnections === "function") billSecretConnections();
+  if (!locked && typeof triggerDailyNotice === "function") triggerDailyNotice();
+  if (!locked && typeof checkOnlyfansExpiry === "function") setTimeout(() => checkOnlyfansExpiry(), 550);
+  if (!locked && typeof checkEarlySugarAndCrunch === "function") setTimeout(() => checkEarlySugarAndCrunch(), 650);
   if (!p.onlyfans && p.ofPastStart && !p.ofPastDone && p.day - p.ofPastStart >= 20) {
     p.ofPastDone = true;
     p.ofForgottenCutscene = true;
@@ -569,7 +580,7 @@ function advance(awake = false, locked = false) {
     if (p.day >= p.loan.dueDay) {
       if (p.cash >= p.loan.debt) {
         p.cash -= p.loan.debt;
-        p.note += (p.note ? " · " : "") + lender + " หักหนี้ครบ " + num(p.loan.debt) + " ฿";
+        p.note += (p.note ? " · " : "") + lender + " หักหนี้ครบ " + num(p.loan.debt) + " KU¥";
         delete p.loan;
       } else if (p.day > 20) {
         p.done = 8;
@@ -609,7 +620,7 @@ function catchUp() {
     n++;
   }
   if (n && !p.done) p.note = "ผ่านไป " + n + " วัน · " + p.note;
-  if(n>1&&!p.done&&p.seatTotal>previous)p.note="ผ่านไป "+n+" วัน • ค่าประจำร้าน +"+num(p.seatTotal-previous)+" ฿";
+  if(n>1&&!p.done&&p.seatTotal>previous)p.note="ผ่านไป "+n+" วัน • ค่าประจำร้าน +"+num(p.seatTotal-previous)+" KU¥";
   return n;
 }
 function strike() {
@@ -642,7 +653,7 @@ function act(i) {
   delete p.eventTrack;
   p.cash += m;
   p.risk = clamp(p.risk + r);
-  p.note = label + " · " + (m >= 0 ? "+" : "") + num(m) + " บาท";
+  p.note = label + " · " + (m >= 0 ? "+" : "") + num(m) + " KU¥";
   [a, b, c, d].forEach((v, j) => {
     let k = ["energy", "iq", "luck", "beauty"][j];
     p[k] = clamp(p[k] + v);
@@ -657,22 +668,41 @@ function act(i) {
   sound(m > 0 ? "coin" : "alert");
 }
 function draw(i) {
-  let cost = cfg.tickets[i];
-  if (p.ticket || p.cash < cost || p.done || p.ev === "jail") return;
-  let x = Math.random() * (hasMystic()?98:100),
-    win = cfg.lottery.find(([w]) => (x -= w) < 0)?.[1] || 0;
+  let tickets = cfg.tickets || [500, 2000, 5000, 15000];
+  let cost = tickets[i];
+  if (!cost || p.ticket || p.cash < cost || p.done || p.ev === "jail") return;
+  const luckVal = Number(p.luck || 35);
+  const luckBoost = Math.min(28, Math.max(0, (luckVal - 20) * 0.32)) + (hasMystic() ? 4 : 0);
+  const baseTable = Array.isArray(cfg.lottery) && cfg.lottery.length && Array.isArray(cfg.lottery[0])
+    ? cfg.lottery
+    : [[1, 500], [5, 120], [14, 20], [25, 3], [55, 0]];
+  const scaled = baseTable.map((row) => {
+    const w = Number(row?.[0] || 0), mult = Number(row?.[1] || 0);
+    const multBoost = mult >= 10 ? 1 + luckBoost * 0.035 : (mult > 0 ? 1 + luckBoost * 0.02 : 1);
+    return [w * multBoost, mult];
+  });
+  let x = Math.random() * 100;
+  let win = 0;
+  for (const [w, mult] of scaled) {
+    if ((x -= w) < 0) {
+      win = mult;
+      break;
+    }
+  }
+  const luckBonusMult = win > 0 && luckVal >= 70 ? 1.25 : 1;
+  const prize = win ? Math.round(cost * win * luckBonusMult) : 0;
   p.ticket = true;
-  p.cash += cost * (win - 1);
+  p.cash += prize - cost;
   p.luck = clamp(p.luck + 2);
   if (p.ev === "lotto") p.played = true;
   p.note =
     "🎟️ " +
     (win
-      ? "ถูกรางวัล ×" + win + " รับ " + num(cost * win) + " บาท"
-      : "ไม่ถูกรางวัล") +
+      ? "ถูกรางวัล ×" + win + (luckBonusMult > 1 ? " (โบนัสดวงดี!)" : "") + " รับ " + num(prize) + " KU¥"
+      : "ไม่ถูกรางวัล (🎲 " + luckVal + ")") +
     " · ค่าสลาก " +
-    cost;
+    num(cost) + " KU¥";
   render();
-  sound("lottery");
+  sound(win ? "lottery" : "tap");
   show("🎟️ ผลรางวัล", "<h2>" + p.note + "</h2>");
 }

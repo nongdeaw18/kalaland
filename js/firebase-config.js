@@ -1,9 +1,8 @@
-// กะลาแลนด์ (Kalaland) • Firebase Web App Config (ขั้นตอนเสริม / Optional)
-// ค่าเริ่มต้นปิดการเชื่อมต่อ Firebase ไว้ (เล่นผ่าน LocalStorage บน GitHub Pages ได้ทันที)
-// หากต้องการเปิด Cloud Save / Leaderboard ออนไลน์ภายหลัง ให้กรอก apiKey, databaseURL และ accountsURL
+// กะลาแลนด์ (Kalaland) V.1.05 Beta • Firebase Realtime Database Config (Isolated /kalaland namespace)
 const FIREBASE = {
   apiKey: "",
-  databaseURL: "",
-  accountsURL: ""
+  databaseURL: "https://deaw-tank-game-2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+  accountsURL: "",
+  namespace: "/kalaland"
 };
 window.useCustomBackgrounds = false;

@@ -5,15 +5,36 @@ function finish(n = 0) {
   p.note = n ? cfg.ends[n - 1] : "คุณได้พบกับชีวิตใหม่ บทเรียนนี้จะสอนให้คุณรู้ว่าชีวิตต้องใช้อย่างมีคุณค่า";
   return true;
 }
+function applyRepeatPrisonPenalty() {
+  const peak = Math.max(Number(p.peakCash || 0), Number(p.cash || 0), 20000);
+  p.peakCash = peak;
+  const halfLoss = Math.round(peak * 0.5);
+  p.day += 20;
+  p.cash = Math.min(-halfLoss, Math.round((p.cash || 0) - halfLoss));
+  p.prisonDebtActive = true;
+  p.wealthFreezeUntil = p.day + 10;
+  p.riskDoubleUntil = p.day + 15;
+  p.risk = clamp(Math.max(45, Math.min(85, Math.round((p.risk || 50) * 0.6))));
+  p.ev = "dm";
+  p.played = true;
+  p.next = Date.now() + period();
+  p.note = "⛓️ เข้าเรือนจำ (โดนจับครั้งที่ " + p.arrests + ") · +20 วัน · เงินติดลบ " + num(p.cash) + " KU¥ · แช่แข็งความมั่งคั่ง 10 วัน · ความเสี่ยง ×2 นาน 15 วัน";
+  if (typeof save === "function") save();
+  if (typeof openRepeatPrisonModal === "function") {
+    setTimeout(() => openRepeatPrisonModal(peak, p.cash), 120);
+  }
+}
 function check() {
   if (p.done) return;
+  if ((p.cash || 0) > (p.peakCash || 0)) p.peakCash = p.cash;
+  if (p.prisonDebtActive && p.cash >= 0) delete p.prisonDebtActive;
   if (p.day <= 20) {
-    if (p.cash < 0) p.cash = 0;
+    if (p.cash < 0 && !p.prisonDebtActive) p.cash = 0;
     if (p.energy <= 0) p.energy = 1;
     if (p.strikes >= 3) p.strikes = 2;
   }
   if (
-    (p.cash < 0 && finish(3)) ||
+    (p.cash < 0 && !p.prisonDebtActive && finish(3)) ||
     (p.energy <= 0 && finish(1)) ||
     (p.strikes >= 3 && finish(4))
   )
@@ -28,6 +49,10 @@ function check() {
         return;
       }
       if (p.arrests >= 10 && p.day <= 20) p.arrests = 9;
+      if (p.arrests >= 3) {
+        applyRepeatPrisonPenalty();
+        return;
+      }
     }
     p.ev = "jail";
     p.played = false;

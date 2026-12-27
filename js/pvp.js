@@ -1,231 +1,970 @@
-const duels=(()=>{
-const el=$('ring'),titles=['ดาวตกประจำซอย','มือไวใจบาง','ราชินีโดนสวน','สายบวกพักก่อน','นักสู้สายมู','ตัวตึงยามค่ำ']
-let r,me=0,practice,busy=false,stage='',control={},timer,gen=0,auto=false
-const option=(x,i)=>'<option value="'+i+'">'+esc(x)+'</option>'
-const myPvpTrack=()=>((p.lovers||[]).filter(j=>!p.links?.[j]?.away).map(j=>typeof career==='function'?career(j)?.track:'').find(Boolean))||''
-function open(){
- if(p.done&&!p.match)return
- modal.close();el.hidden=false;stage='';practice=false;control={};r=null
- if(cfg?.pvpMedia?.bg){el.style.backgroundImage='linear-gradient(rgba(10,14,26,.55),rgba(10,14,26,.82)),url('+cfg.pvpMedia.bg+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center'}
- else el.style.backgroundImage=''
- if(p.match){waitRoom();poll();return}
- lobby()
-}
-function lobby(){
- stage='lobby'
- el.innerHTML=`<div class="entry"><div class="brand">⚔　DM ARENA　⚔</div>
- <h2>ดวลสับรางชิงทรัพย์</h2>
- <div>💰 ${num(p.cash)} บาท　·　${esc(p.badge||p.name)}</div>
- <div class="selects"><label>ทีม<select id="size"><option value="2">1 ต่อ 1</option><option value="4">2 ต่อ 2</option></select></label>
- <label>เวลา<select id="secs"><option>30</option><option>60</option><option>4</option></select></label>
- <label>ควบคุม<select id="mode"><option>เล่นเอง</option><option>ออโต้</option></select></label></div>
- <label>ชิงรางวัล<select id="bet"><option value="0">ฉายาเท่านั้น</option>${[500,1000,3000,10000].map(x=>option(num(x)+' บาท',x)).join('')}<option value="-1">ชุด 1 ชิ้น</option></select></label>
- <label id="gear" hidden>ชุดที่ยอมเสีย<select id="item">${p.owned.filter(i=>i>0&&i<6&&i!==p.dress).map(i=>option(cfg.items[i],i)).join('')}</select></label>
- <label>ตั้งฉายาให้คู่แข่งถ้าชนะ<select id="nick">${titles.map(option).join('')}</select></label>
- <small>ใช้เงินในเกมหรือชุดที่ไม่ได้สวม • ฉายาล็อกถึงจบ PvP ครั้งถัดไป</small>
- <div class="duorow"><button id="createRoom" class="gold">เปิดห้อง</button><button id="train">ซ้อมฟรีกับบอต</button></div>
- <div class="duorow"><input id="pin" maxlength="4" inputmode="numeric" placeholder="รหัส 4 หลัก"><button id="joinRoom">เข้าห้อง</button></div>
- <div id="warning"></div><button id="back">กลับเกม</button></div>`
- $('back').onclick=close
- $('bet').onchange=()=>{$('gear').hidden=$('bet').value!='-1'}
- $('train').onclick=()=>start('bot')
- $('createRoom').onclick=()=>start('create')
- $('joinRoom').onclick=()=>start('join')
-}
-function close(){
- gen++;clearTimeout(timer);el.hidden=true;el.innerHTML='';practice=false;stage='';catchUp();render()
-}
-async function rtdbReq(path,method='GET',body=null){
- const base=typeof rtdbOrigin==='function'?rtdbOrigin():'';
- if(!base)return null;
- const opts={method,cache:'no-store',signal:AbortSignal.timeout(6000)};
- if(body!==null){opts.headers={'Content-Type':'application/json'};opts.body=JSON.stringify(body)}
- const res=await fetch(base+path,opts);
- if(!res.ok)throw Error('เชื่อมต่อห้องไม่สำเร็จ ('+res.status+')');
- return res.json();
-}
-async function send(b){
- const base=typeof rtdbOrigin==='function'?rtdbOrigin():'';
- if(base)return sendRTDB(b);
- let res=await fetch('/api/duel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout(6000)})
- if(!res.headers.get('content-type')?.includes('json'))throw Error('ออนไลน์ต้องใช้เซิร์ฟเวอร์เกม')
- let j=await res.json();if(j.error&&!j.gone)throw Error(j.error);return j
-}
-async function sendRTDB(b){
- const expired=d=>!d||(Date.now()-(d.createdAt||0)>180000&&!d.start)||d.end!=null;
- if(b.op==='look'){
-  const d=await rtdbReq('/duels/'+b.code+'.json');
-  if(!d||(!d.start&&Date.now()-(d.createdAt||0)>180000)||d.end!=null)return {gone:true};
-  if(!Array.isArray(d.players)||d.players.length>=d.size||d.start)return {closed:true};
-  return {stake:d.stake,size:d.size,seconds:d.seconds};
- }
- if(b.op==='create'){
-  let code='';
-  for(let i=0;i<6;i++){
-   const c=String(Math.floor(1000+Math.random()*9000));
-   const cur=await rtdbReq('/duels/'+c+'.json');
-   if(expired(cur)){code=c;break}
+// กะลาแลนด์ V.1.05 Beta · โหมด PvP แผนที่ยึดกิจการ (Auto Takeover + Floating Bubbles + คัตซีน 7 แผน)
+const duels = (() => {
+  const el = $("ring");
+
+  const DISTRICT_ROOMS = {
+    gov_state: { name: "ย่านศูนย์ราชการ", img: "assets/pvp/room_gov_state.jpg", x: 24, y: 16 },
+    corp: { name: "ย่านตึกสูงธุรกิจ", img: "assets/pvp/room_corp.jpg", x: 76, y: 16 },
+    craft_contractor: { name: "ย่านไซต์งานก่อสร้าง", img: "assets/pvp/room_craft_contractor.jpg", x: 78, y: 62 },
+    faith: { name: "เกาะลานศรัทธา", img: "assets/pvp/room_faith.jpg", x: 22, y: 62 },
+    media_trend: { name: "ย่านสตูสื่อและเวที", img: "assets/pvp/room_media_trend.jpg", x: 76, y: 85 },
+    grey_under: { name: "ย่านท่าเรือโลกมืด", img: "assets/pvp/room_grey_under.jpg", x: 24, y: 85 },
+  };
+
+  const PVP_ACTIONS = [
+    {
+      id: "seduce",
+      icon: "💋",
+      name: "เอาตัวเข้าแลก",
+      cost: 1200,
+      npc: "assets/pvp/npc_seduce.jpg",
+      bg: "assets/pvp/act_seduce.jpg",
+      winBg: "assets/pvp/win_seduce.jpg",
+      loseBg: "assets/pvp/lose_seduce.jpg",
+      statHint: "✨ เสน่ห์ · ❤️ อดทน · 🎲 ดวง",
+      bubbleText: "คืนนี้ฉันนัดผู้บริหารฝั่งนั้นไว้ห้อง VIP แล้ว... ขอแค่เสน่ห์ถึง เซ็นโอนกิจการง่ายกว่าปลอกกล้วย",
+      battleLines: [
+        "💋 เปิดฉากนัดเจรจาลับในห้อง VIP แสงไฟสลัว...",
+        "✨ ใช้เสน่ห์และคารมเกลี้ยกล่อมเจ้าของกิจการฝั่งตรงข้าม!",
+        "🎲 จังหวะชี้ชะตา — จะเซ็นโอนสิทธิ์หรือโดนตลบหลัง?!"
+      ],
+      winSpeech: "แค่ยิ้มเดียว เอกสารโอนกิจการก็เซ็นครบทุกหน้า... ที่นี่เป็นของฉันแล้ว!",
+      loseSpeech: "พลาดท่า! โดนอีกฝั่งตลบหลังแอบถ่ายคลิปฉาวหลุดว่อนจนเสียเครดิต!",
+      legalTag: "ข่าวฉาวหลุด · เครดิตตก",
+      riskOnWin: 3,
+      riskOnLose: 10,
+      energyOnLose: 15,
+      wealthDropPct: 0.08,
+      fineMult: 0.9,
+      pos: { x: 10, y: 14 },
+    },
+    {
+      id: "mole",
+      icon: "🕵️",
+      name: "ส่งหนอนบ่อนไส้",
+      cost: 2800,
+      npc: "assets/pvp/npc_mole.jpg",
+      bg: "assets/pvp/act_mole.jpg",
+      winBg: "assets/pvp/win_mole.jpg",
+      loseBg: "assets/pvp/lose_mole.jpg",
+      statHint: "🧠 ฉลาด · 🤝 Connection",
+      bubbleText: "รหัสเซิร์ฟเวอร์กับแปลนบัญชีของมันอยู่ในมือแล้ว พร้อมล้วงไส้จากข้างในเมื่อไหร่สั่งมาเลย",
+      battleLines: [
+        "🕵️ หนอนบ่อนไส้ลอบเข้าห้องเซิร์ฟเวอร์หลังเที่ยงคืน...",
+        "🧠 เจาะระบบบัญชีและดึงไฟล์ลับของคู่แข่งออกมา!",
+        "⚡ สัญญาณกันขโมยเริ่มทำงาน — ลุ้นหลุดรอดพร้อมข้อมูล!"
+      ],
+      winSpeech: "ประตูตู้เซฟข้อมูลเปิดกว้าง! กุมความลับไว้หมดแล้ว คู่แข่งต้องยอมยกกิจการให้แต่โดยดี",
+      loseSpeech: "ระบบล็อกแดงเตือนภัย! หนอนบ่อนไส้โดนจับได้แล้วซัดทอดกลับมาจนโดนฟ้องแพ่ง!",
+      legalTag: "คดีแพ่ง · ละเมิดความลับธุรกิจ",
+      riskOnWin: 2,
+      riskOnLose: 6,
+      energyOnLose: 6,
+      wealthDropPct: 0.06,
+      fineMult: 1.0,
+      pos: { x: 54, y: 11 },
+    },
+    {
+      id: "blackmail",
+      icon: "📸",
+      name: "แบล็กเมล์และแฉความลับ",
+      cost: 3500,
+      npc: "assets/pvp/npc_blackmail.jpg",
+      bg: "assets/pvp/act_blackmail.jpg",
+      winBg: "assets/pvp/win_blackmail.jpg",
+      loseBg: "assets/pvp/lose_blackmail.jpg",
+      statHint: "✨ เสน่ห์ · เจาะคู่แข่ง ⚠️ สูง",
+      bubbleText: "ภาพหลุดกับคลิปเสียงเก็บไว้ครบทั้งบอร์ด ถ้ามันไม่ยอมยกกิจการให้ คืนนี้หลุดว่อนทั้งเมืองแน่",
+      battleLines: [
+        "📸 รวบรวมแฟ้มภาพลับและโยงเส้นความเชื่อมโยงบนบอร์ด...",
+        "🔍 ส่งคำขาดยื่นข้อเสนอแลกกิจการก่อนปล่อยหลักฐาน!",
+        "🔥 คู่แข่งกำลังเลือกว่าจะยอมจำนนหรือสวนกลับด้วยกฎหมาย!"
+      ],
+      winSpeech: "หลักฐานมัดตัวแน่นดิ้นไม่หลุด! คู่แข่งรีบโอนกิจการปิดปากทันที",
+      loseSpeech: "โดนสวนกลับ! อีกฝั่งแจ้งความคดีหมิ่นประมาทและ พ.ร.บ.คอมฯ จนห้องสืบสวนโดนบุก!",
+      legalTag: "คดีหมิ่นประมาท / พ.ร.บ.คอมฯ",
+      riskOnWin: 5,
+      riskOnLose: 12,
+      energyOnLose: 8,
+      wealthDropPct: 0.10,
+      fineMult: 1.25,
+      pos: { x: 8, y: 36 },
+    },
+    {
+      id: "bribe",
+      icon: "💼",
+      name: "จ่ายส่วยและจ่ายใต้โต๊ะ",
+      cost: 6500,
+      npc: "assets/pvp/npc_bribe.jpg",
+      bg: "assets/pvp/act_bribe.jpg",
+      winBg: "assets/pvp/win_bribe.jpg",
+      loseBg: "assets/pvp/lose_bribe.jpg",
+      statHint: "💰 เงินสด KU¥ · 🤝 Connection",
+      bubbleText: "กระเป๋าใบนี้วางบนโต๊ะเมื่อไหร่ เอกสารโอนสิทธิ์ผ่านฉลุยภายในคืนเดียว... แค่ต้องระวังโดนล่อซื้อ",
+      battleLines: [
+        "💼 เปิดกระเป๋าเงินสด KU¥ วางบนโต๊ะเจรจาลับ...",
+        "🤝 ยื่นซองใต้โต๊ะให้คนวงในเร่งอนุมัติโอนสิทธิ์กิจการ!",
+        "🚨 ลุ้นนาทีประทับตรา — ผ่านฉลุยหรือเป็นกับดักล่อซื้อ?!"
+      ],
+      winSpeech: "ตราประทับอนุมัติเรียบร้อย! เงินซื้อได้ทุกโต๊ะ กิจการนี้เปลี่ยนชื่อเป็นของเราแล้ว",
+      loseSpeech: "กับดักล่อซื้อ! ไฟไซเรนสาดเข้าห้อง กระเป๋าเงินสดถูกยึดเป็นของกลางคดีอาญาฐานติดสินบน!",
+      legalTag: "คดีอาญา · ล่อซื้อฐานติดสินบน",
+      riskOnWin: 7,
+      riskOnLose: 18,
+      energyOnLose: 8,
+      wealthDropPct: 0.14,
+      fineMult: 1.6,
+      pos: { x: 56, y: 34 },
+    },
+    {
+      id: "lawsuit",
+      icon: "⚖️",
+      name: "ฟ้องตัดขาทางกฎหมาย",
+      cost: 4200,
+      npc: "assets/pvp/npc_lawsuit.jpg",
+      bg: "assets/pvp/act_lawsuit.jpg",
+      winBg: "assets/pvp/win_lawsuit.jpg",
+      loseBg: "assets/pvp/lose_lawsuit.jpg",
+      statHint: "🧠 ฉลาด · รัฐ/บริษัท · ทนายช่วยบวก",
+      bubbleText: "ช่องโหว่บัญชีมันมีเพียบ ส่งทีมฟ้องอายัดกิจการตอนนี้เลย ให้มันดิ้นไม่หลุดในชั้นศาล",
+      battleLines: [
+        "⚖️ ยื่นสำนวนฟ้องอายัดกิจการเข้าสู่ห้องพิจารณาคดี...",
+        "🧠 ซักค้านชี้ช่องโหว่บัญชีและสัญญาของฝ่ายตรงข้าม!",
+        "🔨 ผู้พิพากษายกค้อนเตรียมอ่านคำตัดสินชี้ขาด!"
+      ],
+      winSpeech: "ชนะคดีใสสะอาด! ศาลมีคำสั่งบังคับโอนสิทธิ์กิจการให้เราแบบถูกต้องตามกฎหมาย",
+      loseSpeech: "แพ้คดีในชั้นศาล! แถมโดนฝ่ายตรงข้ามฟ้องกลับเรียกค่าเสียหายเต็มจำนวน!",
+      legalTag: "แพ้คดีศาล · โดนฟ้องกลับค่าเสียหาย",
+      riskOnWin: 1,
+      riskOnLose: 5,
+      energyOnLose: 6,
+      wealthDropPct: 0.08,
+      fineMult: 1.3,
+      pos: { x: 10, y: 58 },
+    },
+    {
+      id: "smear",
+      icon: "📰",
+      name: "ปั่นกระแสและจ้างทัวร์ลง",
+      cost: 4800,
+      npc: "assets/pvp/npc_smear.jpg",
+      bg: "assets/pvp/act_smear.jpg",
+      winBg: "assets/pvp/win_smear.jpg",
+      loseBg: "assets/pvp/lose_smear.jpg",
+      statHint: "✨ เสน่ห์ · 💰 KU¥ · สื่อช่วยบวก",
+      bubbleText: "นักข่าวกับเพจปั่นกระแสพร้อมหน้าเวทีแล้ว กดปล่อยข่าวเมื่อไหร่ทัวร์ลงจนมันต้องขายกิจการหนี",
+      battleLines: [
+        "📰 กองทัพกล้องและไมค์จุดกระแสข่าวฉาวถล่มคู่แข่งทั้งเมือง!",
+        "📢 ปั่นแฮชแท็กติดเทรนด์อันดับ 1 บีบลูกค้าหนีหายหมดร้าน!",
+        "⚡ กระแสโซเชียลเดือดจัด — คู่แข่งจะพังหรือทัวร์จะตีกลับ?!"
+      ],
+      winSpeech: "ยึดพื้นที่สื่อได้เบ็ดเสร็จ! สปอตไลต์ส่องมาที่เรา ส่วนคู่แข่งต้องยอมปล่อยกิจการหนีกระแส",
+      loseSpeech: "โป๊ะแตกกลางเวที! โซเชียลจับได้ว่าเป็นข่าวปั่น ทัวร์ตีกลับถล่มเราจนเสียชื่อทั้งเมือง!",
+      legalTag: "ทัวร์ตีกลับ · ฟ้องหมิ่นสื่อ",
+      riskOnWin: 5,
+      riskOnLose: 14,
+      energyOnLose: 10,
+      wealthDropPct: 0.11,
+      fineMult: 1.35,
+      pos: { x: 54, y: 56 },
+    },
+    {
+      id: "eliminate",
+      icon: "💥",
+      name: "กำจัดทิ้งอย่างเด็ดขาด",
+      cost: 9000,
+      npc: "assets/pvp/npc_eliminate.jpg",
+      bg: "assets/pvp/act_eliminate.jpg",
+      winBg: "assets/pvp/win_eliminate.jpg",
+      loseBg: "assets/pvp/lose_eliminate.jpg",
+      statHint: "🤝 Connection · 💎 ความมั่งคั่ง เต็มสูบ",
+      bubbleText: "ไม่ต้องเจรจาให้เสียเวลา คืนนี้เคลียร์ให้จบแบบไร้ร่องรอย... แต่ถ้าพลาดหมายจับรออยู่หน้าบ้านนะ",
+      battleLines: [
+        "💥 ส่งทีมชุดดำเข้าปิดล้อมพื้นที่ในป่ามืดยามค่ำคืน...",
+        "🔥 เปิดฉากบุกยึดกิจการแบบไม่ไว้หน้าใคร!",
+        "💀 เสียงปะทะดังสนั่น — รุ่งเช้าใครจะเป็นผู้รอดและครองพื้นที่?!"
+      ],
+      winSpeech: "ควันจางลงยามเช้า... ไม่มีใครกล้าขวางทางอีกต่อไป กิจการและอำนาจทั้งหมดตกเป็นของเรา!",
+      loseSpeech: "ปฏิบัติการล้มเหลว! โดนออกหมายจับคดีอาญาร้ายแรง เสียทรัพย์สินและความมั่งคั่งอย่างหนัก!",
+      survivalBubble: "ถึงจะพ่ายแพ้และเสียทุกอย่าง ก็ยังดวงดีที่หนีออกมาเริ่มต้นได้",
+      legalTag: "คดีอาญาร้ายแรง · หมายจับทั้งเมือง",
+      riskOnWin: 12,
+      riskOnLose: 28,
+      energyOnLose: 20,
+      wealthDropPct: 0.25,
+      fineMult: 2.2,
+      pos: { x: 32, y: 78 },
+    },
+  ];
+
+  const PVP_BUFFS = [
+    {
+      id: "grey_officer",
+      name: "นายดาบสีเทา",
+      icon: "assets/pvp/npc_bribe.jpg",
+      cost: 3500,
+      atkBonus: 14,
+      defBonus: 14,
+      atkDesc: "+14% โอกาสชนะ · ลดโทษคดีอาญา 40%",
+      defDesc: "+14% ป้องกันเมือง · ดักล่อซื้อผู้บุก",
+      riskMitigate: 0.4,
+    },
+    {
+      id: "dark_lawyer",
+      name: "ทนายโลกมืด",
+      icon: "assets/pvp/npc_lawsuit.jpg",
+      cost: 3200,
+      atkBonus: 10,
+      defBonus: 12,
+      atkDesc: "+10% โอกาสชนะ · ลดค่าปรับ KU¥ 50%",
+      defDesc: "+12% ป้องกันเมือง · ฟ้องสวนเรียกค่าชดเชยเพิ่ม",
+      fineMitigate: 0.5,
+    },
+    {
+      id: "corrupt_official",
+      name: "เจ้าหน้าที่รัฐทุจริต",
+      icon: "assets/pvp/npc_mole.jpg",
+      cost: 3800,
+      atkBonus: 13,
+      defBonus: 12,
+      atkDesc: "+13% โอกาสชนะ · ล้างโทษแพ้ทางหมวด",
+      defDesc: "+12% ป้องกันเมือง · สกัดหนอน/ใต้โต๊ะ",
+      cancelCounter: true,
+    },
+    {
+      id: "media_fixer",
+      name: "สื่อนักชักใย",
+      icon: "assets/pvp/npc_smear.jpg",
+      cost: 3000,
+      atkBonus: 12,
+      defBonus: 11,
+      atkDesc: "+12% โอกาสชนะ · ยิ่งคู่แข่ง ⚠️ สูงยิ่งแรง",
+      defDesc: "+11% ป้องกันเมือง · ปิดข่าวสวนกระแส",
+    },
+    {
+      id: "cult_leader",
+      name: "ผู้นำลัทธิทุนเทา",
+      icon: "assets/pvp/npc_blackmail.jpg",
+      cost: 2800,
+      atkBonus: 11,
+      defBonus: 11,
+      atkDesc: "+11% โอกาสชนะ · เสริมดวงพลิกศึก",
+      defDesc: "+11% ป้องกันเมือง · เสริมดวงตั้งรับ",
+    },
+    {
+      id: "underworld_gang",
+      name: "แก๊งอันธพาลโลกมืด",
+      icon: "assets/pvp/npc_eliminate.jpg",
+      cost: 4200,
+      atkBonus: 16,
+      defBonus: 16,
+      atkDesc: "+16% โอกาสชนะ · แย่ง KU¥ เพิ่ม +25%",
+      defDesc: "+16% ป้องกันเมือง · ชนแผนกำจัดเด็ดขาด",
+      lootBonus: 0.25,
+    },
+  ];
+
+  // Hidden Lv.1–100+ PvP Title Progression (never shown as a spoiler table)
+  const HIDDEN_PVP_TITLES = {
+    loser: ["โจรกระจอก", "มือใหม่ตกม้าตาย", "หมูสนามประจำซอย", "ผู้ต้องหาประจำเขต", "เป้าหมายยอดนิยม", "ตำนานผู้รอดชีวิต"],
+    seduce: ["นักหว่านเสน่ห์มือใหม่", "นางพญาห้องลับ", "จอมลวงใจวีไอพี", "เสน่ห์พิฆาต", "ราชินีกลืนกิจการ", "จักรพรรดิเสน่หาครองเมือง"],
+    mole: ["มือแงะข้อมูลข้างถนน", "สายข่าวเงา", "นักเจาะระบบลับ", "จอมบงการเงา", "สถาปนิกเงามืด", "ปรมาจารย์หนอนบ่อนไส้"],
+    blackmail: ["นักแฉขาจร", "มือเก็บภาพลับ", "เจ้าพ่อคลังคลิป", "เจ้าพ่อแฉทะลุจอ", "ผู้กุมความลับทั้งเมือง", "ราชันย์แบล็กเมล์ไร้เงา"],
+    bribe: ["เด็กเดินซอง", "นายหน้าวิ่งเต้น", "เสี่ยโต๊ะเจรจา", "นายทุนซื้อทุกโต๊ะ", "เจ้าสัวใต้ดิน", "จักรพรรดิเงินตรา KU¥"],
+    lawsuit: ["มือฟ้องหน้าใหม่", "นักไล่บี้สัญญา", "ทนายเขี้ยวเงิน", "นักกฎหมายเขี้ยวลาก", "ตุลาการเงา", "เจ้าพ่อกฎหมายกะลาแลนด์"],
+    smear: ["เกรียนคีย์บอร์ด", "แอดมินเพจปั่น", "หัวหน้าขบวนทัวร์", "จอมปั่นกระแส", "เจ้าพ่อสื่อคุมเมือง", "เทพเจ้าปั่นข่าวโลกมืด"],
+    eliminate: ["นักเลงหัวไม้", "มือเคลียร์หน้างาน", "ขุนศึกตรอกมืด", "เจ้าพ่อไร้ปรานี", "ราชันย์โลกมืด", "มาเฟียโลกมืด"],
+  };
+
+  function pvpState() {
+    p.pvp ??= {
+      level: 1,
+      xp: 0,
+      wins: 0,
+      losses: 0,
+      points: 0,
+      styleCounts: {},
+      defBuffs: [],
+      defExpireDay: 0,
+      title: "โจรกระจอก",
+      rivals: null,
+    };
+    if (!Array.isArray(p.pvp.defBuffs)) p.pvp.defBuffs = [];
+    if (p.pvp.defExpireDay && p.day > p.pvp.defExpireDay) {
+      p.pvp.defBuffs = [];
+      p.pvp.defExpireDay = 0;
+    }
+    return p.pvp;
   }
-  if(!code)throw Error('สร้างห้องไม่สำเร็จ ลองใหม่อีกครั้ง');
-  const room={code,size:b.size,seconds:b.seconds,stake:b.stake,createdAt:Date.now(),start:0,next:0,end:null,players:[{...fighter(b.name,0,b.auto,b.title,b.track||''),token:b.token,item:b.item}]};
-  await rtdbReq('/duels/'+code+'.json','PUT',room);
-  return {...room,me:0,now:Date.now()};
- }
- if(b.op==='join'){
-  const d=await rtdbReq('/duels/'+b.code+'.json');
-  if(!d||(!d.start&&Date.now()-(d.createdAt||0)>180000)||d.end!=null)return {gone:true};
-  if(!Array.isArray(d.players)||d.players.length>=d.size||d.start)throw Error('ห้องไม่ว่าง');
-  const idx=d.players.length;
-  d.players.push({...fighter(b.name,idx,b.auto,b.title,b.track||''),token:b.token,item:b.item});
-  if(d.players.length===d.size){d.start=Date.now()+2500;d.next=d.start}
-  await rtdbReq('/duels/'+b.code+'.json','PUT',d);
-  return {...d,me:idx,now:Date.now()};
- }
- const d=await rtdbReq('/duels/'+b.code+'.json');
- if(!d||!Array.isArray(d.players))return {gone:true};
- const meIdx=d.players.findIndex(x=>x.token===b.token);
- if(meIdx<0)return {gone:true};
- if(b.op==='leave'){
-  if(!d.start)d.end=-1;
-  else if(d.end==null)d.end=(meIdx%2)?0:1;
-  await rtdbReq('/duels/'+b.code+'.json','PATCH',{end:d.end});
-  return {...d,me:meIdx,now:Date.now()};
- }
- if(meIdx===0){
-  if(!d.start&&Date.now()-(d.createdAt||0)>180000){
-   d.end=-1;await rtdbReq('/duels/'+b.code+'.json','PATCH',{end:-1});
-   return {...d,me:0,now:Date.now()};
+
+  function computePvpTitle() {
+    const st = pvpState();
+    const lv = Math.max(1, Number(st.level || 1));
+    const tierIdx = lv >= 100 ? 5 : lv >= 75 ? 4 : lv >= 50 ? 3 : lv >= 25 ? 2 : lv >= 10 ? 1 : 0;
+    let bucket = "loser";
+    if (st.wins > 0 && st.wins >= st.losses) {
+      let bestStyle = "eliminate", bestCnt = 0;
+      for (const [k, v] of Object.entries(st.styleCounts || {})) {
+        if (v > bestCnt) { bestCnt = v; bestStyle = k; }
+      }
+      bucket = HIDDEN_PVP_TITLES[bestStyle] ? bestStyle : "eliminate";
+    }
+    const title = HIDDEN_PVP_TITLES[bucket][tierIdx] || "โจรกระจอก";
+    st.title = title;
+    p.pvpTitle = title;
+    return title;
   }
-  inputFight(d.players[0],b);
-  if(d.inputs){
-   for(const [k,inp] of Object.entries(d.inputs)){
-    const idx=+k;if(idx>0&&inp&&d.players[idx])inputFight(d.players[idx],inp);
-   }
+
+  function playerDominantTrack() {
+    const counts = {};
+    for (const j of (p.lovers || [])) {
+      if (p.links?.[j]?.away) continue;
+      const c = typeof career === "function" ? career(j) : null;
+      const tk = c?.track || c?.category || "";
+      if (tk) counts[tk] = (counts[tk] || 0) + 1 + Math.max(0, Number(p.levels?.[j] || 0));
+    }
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    return top ? top[0] : (p.startTrack || "corp");
   }
-  if(d.start&&d.end==null)advanceFight(d,Date.now());
-  await rtdbReq('/duels/'+b.code+'.json','PATCH',{players:d.players,next:d.next||0,end:d.end??null});
-  return {...d,me:0,now:Date.now()};
- }
- await rtdbReq('/duels/'+b.code+'/inputs/'+meIdx+'.json','PUT',{move:b.move||0,jump:!!b.jump,act:b.act||'',auto:!!b.auto,ts:Date.now()});
- return {...d,me:meIdx,now:Date.now()};
-}
-async function start(op){
- if(busy)return; $("back").disabled=true
- busy=true
- try{
- auto=$('mode').selectedIndex===1
- let b={op,code:$('pin').value,token:crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(18)),n=>n.toString(16).padStart(2,"0")).join(""),name:p.name,size:+$('size').value,seconds:+$('secs').value,stake:+$('bet').value,item:+$('item').value,auto,title:+$('nick').value,track:myPvpTrack()}
- if(op==='bot'){
- practice=true;me=0
- let start=Date.now()+3200
- const botPool=typeof circles!=='undefined'?circles:[];
- r={size:b.size,seconds:b.seconds,start,next:start,stake:0,players:Array.from({length:b.size},(_,i)=>fighter(i?'BOT '+i:p.name,i,i?true:auto,0,i?(botPool[rand(botPool.length)]||''):b.track))}
- }else{
- if(op==='join'){
- if(!/^\d{4}$/.test(b.code))throw Error('ใส่รหัสห้อง 4 หลัก')
- let info=await send({...b,op:'look'})
- if(info.gone||info.closed)throw Error('ห้องไม่ว่าง')
- Object.assign(b,info);$('bet').value=b.stake;$('bet').onchange()
- }
- if(b.stake>p.cash)throw Error('เงินไม่พอ')
- if(b.stake<0&&!b.item)throw Error('ต้องมีชุดสำรองที่ไม่ได้สวม')
- if(!await gameConfirm(b.size/2+'v'+b.size/2+' • '+b.seconds+' วินาที\nหากแพ้หรือออกกลางเกม จะได้รับฉายา'+(b.stake<0?' และเสีย '+cfg.items[b.item]:b.stake?' และเสีย '+b.stake+' บาท':'')+'\nตกลงเข้าร่วมไหม?'))return
- $('back').disabled=true
- r=await send(b)
- if(r.gone)throw Error('ห้องหมดเวลา')
- me=r.me
- p.match={code:r.code,token:b.token,item:b.item,stake:b.stake,auto}
- if(b.stake>0)p.cash-=b.stake
- if(b.stake<0)p.owned=p.owned.filter(x=>x!==b.item)
- save();waitRoom()
- }
- poll()
- }catch(e){if($('warning')){$('warning').textContent=e.message;$('back').disabled=false}}
- finally{busy=false;if($("back"))$("back").disabled=false}
-}
-function waitRoom(){
- stage='wait';auto=p.match.auto
- el.innerHTML='<div class="entry"><h2>รหัสห้อง</h2><div class="pin">'+p.match.code+'</div><p id="members">กำลังเชื่อมต่อ…</p><small>ส่งรหัสให้เพื่อนที่เข้าเว็บได้ • รอสูงสุด 3 นาที</small><button id="quit">ยกเลิกห้อง</button></div>'
- $('quit').onclick=()=>control.leave=true
-}
-function arena(){
- stage='arena'
- el.innerHTML=`<div id="field"><div id="bars"></div><div id="timebox"></div>${r.players.map((f,i)=>'<div class="pawn" id="u'+i+'"><b></b><div></div><em></em></div>').join('')}
- <div id="help">ลาก ◀ ▶ เพื่อเดิน　↑ กระโดด<br>แตะโจมตี • กดค้างเพื่อใช้สกิล 40 SP<br>กดโล่เพื่อป้องกัน</div>
- <div id="pad"><span>▲</span><i></i></div><button id="def">🛡<small>ป้องกัน</small></button><button id="atk">👊<small>โจมตี</small></button>
- <div id="opts"><button id="autoBtn"></button><button id="leave">ยอมแพ้</button></div><div id="lag"></div></div>`
- let stick=$('pad'),pressed
- function drag(e){
- let z=stick.getBoundingClientRect(),x=(e.clientX-z.left)/z.width-.5,y=(e.clientY-z.top)/z.height-.5
- control.move=Math.abs(x)>.12?Math.sign(x):0
- if(y<-.24)control.jump=true
- stick.lastChild.style.transform='translate('+Math.max(-72,Math.min(72,x*160))+'%,'+Math.max(-72,Math.min(72,y*160))+'%)'
- }
- stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);drag(e)}
- stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)}
- stick.onlostpointercapture=()=>{control.move=0;stick.lastChild.style.transform=''}
- function down(){if(pressed)return;pressed=setTimeout(()=>{control.act='skill';pressed=-1},420)}
- function up(){if(pressed&&pressed!==-1)control.act='atk';clearTimeout(pressed);pressed=0}
- $('atk').onpointerdown=e=>{$('atk').setPointerCapture(e.pointerId);down()}
- $('atk').onlostpointercapture=up
- $('def').onpointerdown=()=>control.act='block'
- $('autoBtn').onclick=()=>auto=!auto
- $('leave').onclick=async()=>{if(await gameConfirm('ยอมแพ้ทั้งทีม?')&&stage==='arena')control.leave=true}
- el.keys=(k,d)=>{if(k==='ArrowUp'&&d)control.jump=true;if(k==='ArrowLeft'||k==='ArrowRight')control.move=d?(k==='ArrowLeft'?-1:1):0;if(k===' ')(d?down:up)();if(k==='Shift'&&d)control.act='block'}
-}
-for(let ev of ['keydown','keyup'])addEventListener(ev,e=>{if(stage==='arena'&&!document.querySelector('dialog[open]')&&!e.repeat){el.keys(e.key,ev==='keydown');e.preventDefault()}})
-function paintRing(){
- if(stage!=="arena")arena()
- let left=r.start-(practice?Date.now():r.now)
- $('help').hidden=left<=0
- $('timebox').innerHTML='<strong>'+Math.ceil(Math.max(0,r.seconds+Math.min(0,left)/1000))+'</strong><small>'+(practice?'ซ้อม':r.stake<0?'ชิงชุด':r.stake?num(r.stake)+' ฿':'ชิงฉายา')+'</small>'
- $('autoBtn').textContent=auto?'ออโต้ ✓':'เล่นเอง'
- $('bars').innerHTML=r.players.map((f,i)=>`<div style="grid-column:${f.team+1};grid-row:${1+Math.floor(i/2)}">${i===me?'★ ':''}${esc(f.name)}　${f.hp} HP<i style="width:${f.hp}%"></i><i style="width:${f.sp}%"></i></div>`).join('')
- r.players.forEach((f,i)=>{
- let u=$('u'+i)
- u.style.left=f.x+'%';u.style.bottom=(33+(i>=2?11:0)+Math.sin(f.j*Math.PI/14)*13)+'%'
- u.style.opacity=f.hp?1:.18;u.style.zIndex=i==me?3:1
- u.children[0].textContent=(i===me?'★ ':'')+f.name
- let s=u.children[1];s.style.backgroundPosition=(f.guard?100:f.pose?50:0)+'% '+(f.team*100)+'%'
- s.style.transform='scaleX('+f.dir+')';s.style.filter='hue-rotate('+(i>=2?110:0)+'deg) brightness('+(f.hit?1.55:1)+')'
- u.lastChild.textContent=f.hit?'−'+f.dmg:f.pose&&f.big?'✦ SKILL':''
- })
-}
-function finish(){
- let tie=r.end===-1,win=r.end===me%2,other=r.players[me^1],desc='ซ้อมฟรี • ไม่มีผลต่อเซฟ'
- if(!practice){
- let m=p.match
- desc=tie?'คืนเดิมพันแล้ว':''
- if(m.stake>0){p.cash+=m.stake*(tie?1:win?2:0);if(!tie)desc=(win?'+':'−')+num(m.stake)+' บาท'}
- if(m.stake<0){
- if(win||tie)p.owned.push(m.item)
- if(win){if(p.owned.includes(other.item)){let v=Math.floor(cfg.prices[other.item]/2);p.cash+=v;desc='ชุดซ้ำ +'+v+' บาท'}else{p.owned.push(other.item);desc='ได้ '+cfg.items[other.item]}}
- if(!tie&&!win)desc='เสีย '+cfg.items[m.item]
- }
- p.badge=tie?(r.start?'':p.badge):win?'แชมป์สังเวียน':titles[other.title]
- delete p.match;save()
- }
- stage='result'
- el.innerHTML='<div class="entry"><div class="brand">DM ARENA</div><h2>'+(tie?'เสมอ / ยกเลิก':win?'🏆 ชนะแล้ว!':'พ่ายแพ้')+'</h2><p>'+esc(desc)+'</p><b>'+esc(practice?'':p.badge||'')+'</b><button class="gold" id="again">กลับล็อบบี้</button><button id="back">กลับเกม</button></div>'
- $('again').onclick=open;$('back').onclick=close
-}
-async function poll(){
- const id=gen
- let b={...control,auto,op:control.leave?'leave':'sync'}
- control={move:control.move}
- try{
- if(practice){inputFight(r.players[0],b);advanceFight(r,Date.now());if(b.leave)r.end=1}
- else{
- r=await send({...p.match,...b});if(id!==gen)return
- if(r.gone)r={end:-1,players:[],me:0}
- me=r.me
- }
- if(r.end!=null)return finish()
- if(r.start)paintRing()
- else $('members').textContent=r.players.map(f=>f.name).join(' • ')+' ('+r.players.length+'/'+r.size+')'
- if($('lag'))$('lag').textContent=''
- }catch(e){let n=$('lag')||$('members');if(n)n.textContent='กำลังเชื่อมต่อใหม่…';if(b.leave)control.leave=true}
- timer=setTimeout(poll,practice?40:stage==='wait'?600:105)
-}
-return {open}
-})()
+
+  function ensureRivals() {
+    const st = pvpState();
+    const allBiz = typeof bizData === "function" ? (bizData()?.businesses || []) : [];
+    const pickBiz = (idx, lv) => {
+      const b = allBiz[idx % Math.max(1, allBiz.length)] || { id: "biz_0" + idx, name: "กิจการทำเงิน #" + idx, img: "assets/businesses/grey_finance.jpg", price: 25000 };
+      return { id: b.id, name: b.name, img: b.img, level: lv, value: Math.round((b.price || 25000) * (1 + (lv - 1) * 0.45)) };
+    };
+    if (!Array.isArray(st.rivals) || !st.rivals.length) {
+      st.rivals = [
+        {
+          id: "rv_gov", name: "ปลัดใหญ่สายเข้ม", title: "นักกฎหมายเขี้ยวลาก", track: "gov_state",
+          avatar: "assets/npcs/05.webp", level: 12, day: 18, cash: 42000, wealth: 38, risk: 14, connPower: 48,
+          defBuffs: ["corrupt_official"],
+          businesses: [pickBiz(0, 2), pickBiz(3, 1)],
+        },
+        {
+          id: "rv_corp", name: "คุณนายกระเป๋าหนัก", title: "นายทุนซื้อทุกโต๊ะ", track: "corp",
+          avatar: "assets/npcs/f_corp_5.png", level: 28, day: 34, cash: 95000, wealth: 62, risk: 22, connPower: 74,
+          defBuffs: ["dark_lawyer"],
+          businesses: [pickBiz(1, 3), pickBiz(4, 2)],
+        },
+        {
+          id: "rv_craft", name: "เสี่ยตงรับเหมา", title: "ขุนศึกตรอกมืด", track: "craft_contractor",
+          avatar: "assets/npcs/18.webp", level: 16, day: 22, cash: 55000, wealth: 44, risk: 28, connPower: 55,
+          defBuffs: ["underworld_gang"],
+          businesses: [pickBiz(2, 2), pickBiz(5, 1)],
+        },
+        {
+          id: "rv_faith", name: "อาจารย์เจ้าสำนัก", title: "เจ้าพ่อคลังคลิป", track: "faith",
+          avatar: "assets/npcs/f_faith_5.png", level: 22, day: 29, cash: 68000, wealth: 50, risk: 19, connPower: 64,
+          defBuffs: ["cult_leader"],
+          businesses: [pickBiz(6, 2), pickBiz(7, 2)],
+        },
+        {
+          id: "rv_media", name: "บอสค่ายสื่อไวรัล", title: "จอมปั่นกระแส", track: "media_trend",
+          avatar: "assets/npcs/f_media_trend_5.png", level: 35, day: 41, cash: 118000, wealth: 68, risk: 36, connPower: 82,
+          defBuffs: ["media_fixer", "dark_lawyer"],
+          businesses: [pickBiz(8, 3), pickBiz(1, 2)],
+        },
+        {
+          id: "rv_grey", name: "เจ้าสัวกะลา", title: "มาเฟียโลกมืด", track: "grey_under",
+          avatar: "assets/npcs/14.webp", level: 105, day: 88, cash: 260000, wealth: 92, risk: 48, connPower: 120,
+          defBuffs: ["underworld_gang", "grey_officer"],
+          businesses: [pickBiz(9, 5), pickBiz(4, 4)],
+        },
+      ];
+    }
+    return st.rivals;
+  }
+
+  function getActiveShopHelpers() {
+    const list = [];
+    if ((p.arrests || 0) >= 0) {
+      // Lawyer always available as legal backing if player has high IQ or bought charges
+      if (p.owned?.includes(6) || (p.iq || 0) >= 60) {
+        list.push({ id: "shop_lawyer", name: "ทนายความ", img: "assets/items/helper_lawyer.png", note: "ลดค่าปรับ -20% · +4% แผนฟ้อง" });
+      }
+    }
+    if (p.accountant) {
+      list.push({ id: "shop_accountant", name: "สำนักงานบัญชี", img: "assets/items/helper_accountant.png", note: "ลดความมั่งคั่งที่เสีย -30% · +5% ป้องกัน" });
+    }
+    if (p.armor || p.owned?.includes(7)) {
+      list.push({ id: "shop_bodyguard", name: "บอดี้การ์ด", img: "assets/items/helper_bodyguard.png", note: "+8% พลังคุ้มกัน · ลด ⚠️ -25%" });
+    }
+    if ((p.risk || 0) <= 25 || (p.kalalandItems && Object.keys(p.kalalandItems).length >= 2)) {
+      list.push({ id: "shop_broker", name: "นายหน้าเคลียร์เสี่ยง", img: "assets/items/helper_risk_broker.png", note: "ลด ⚠️ จากศึก -20%" });
+    }
+    return list;
+  }
+
+  function calcMyConnPower() {
+    let power = 18;
+    for (const j of (p.lovers || [])) {
+      if (p.links?.[j]?.away) continue;
+      const c = typeof career === "function" ? career(j) : null;
+      const tier = Number(c?.tier || c?.rankTier || 1);
+      const up = Math.max(0, Math.min(5, Number(p.levels?.[j] || 0)));
+      power += 8 + tier * 5 + up * 4;
+    }
+    for (const [id, lv] of Object.entries(p.kalalandItems || {})) {
+      const it = (cfg?.kalalandItems || []).find((x) => x.id === id);
+      power += Number(it?.powerBonus || 2) * (1 + Number(lv || 0) * 0.3);
+    }
+    const scCount = Object.keys(p.secretConns || {}).filter((k) => p.secretConns[k]).length;
+    power += scCount * 10 + (p.darkGuardBoost ? 8 : 0);
+    return Math.round(power);
+  }
+
+  function calcMyWealthPct() {
+    if (typeof wealthPct === "function") return wealthPct();
+    return Math.min(100, Math.round((p.cash || 0) / 5000));
+  }
+
+  function evaluateChance(rival, targetBiz, action, hiredBuffIds) {
+    const myTrack = playerDominantTrack();
+    const counters = cfg?.trackCounters || {};
+    const weLoseTrack = Array.isArray(counters[myTrack]) && counters[myTrack].includes(rival.track);
+    const weBeatTrack = Array.isArray(counters[rival.track]) && counters[rival.track].includes(myTrack);
+
+    const myConn = calcMyConnPower();
+    const myWealth = calcMyWealthPct();
+    const myCashScore = Math.log10(Math.max(100, p.cash || 100)) * 14;
+    const rvCashScore = Math.log10(Math.max(100, rival.cash || 100)) * 14;
+
+    const myBase = myConn * 0.48 + (myWealth * 0.65 + myCashScore * 0.55) * 0.35 - (p.risk || 0) * 0.22;
+    const rvBase = (rival.connPower || 50) * 0.48 + ((rival.wealth || 40) * 0.65 + rvCashScore * 0.55) * 0.35 - (rival.risk || 20) * 0.22 + (targetBiz.level || 1) * 5;
+
+    let chance = 50 + (myBase - rvBase) * 0.72;
+
+    // Action-specific stat fit
+    if (action.id === "seduce") chance += ((p.beauty || 50) - 55) * 0.28 + ((p.luck || 35) - 35) * 0.16;
+    if (action.id === "mole") chance += ((p.iq || 40) - 45) * 0.32 + (myConn - 40) * 0.12;
+    if (action.id === "blackmail") chance += ((p.beauty || 50) - 50) * 0.18 + (rival.risk || 0) * 0.35;
+    if (action.id === "bribe") chance += (p.cash > rival.cash ? 12 : -6) + (myConn - 45) * 0.14;
+    if (action.id === "lawsuit") chance += ((p.iq || 40) - 45) * 0.35 + (myTrack === "gov_state" || myTrack === "corp" ? 8 : 0);
+    if (action.id === "smear") chance += ((p.beauty || 50) - 50) * 0.22 + (myTrack === "media_trend" ? 10 : 0) + (rival.risk || 0) * 0.22;
+    if (action.id === "eliminate") chance += (myConn - (rival.connPower || 50)) * 0.25 + (myWealth - (rival.wealth || 40)) * 0.22;
+
+    // Hired Attack Buffs (max 2)
+    const hired = hiredBuffIds.map((id) => PVP_BUFFS.find((b) => b.id === id)).filter(Boolean);
+    let cancelCounter = false;
+    for (const b of hired) {
+      chance += b.atkBonus || 10;
+      if (b.cancelCounter) cancelCounter = true;
+      if (b.id === "media_fixer") chance += Math.round((rival.risk || 0) * 0.15);
+    }
+
+    // Track counter bonus/penalty
+    let counterNote = "";
+    if (weLoseTrack && !cancelCounter) {
+      chance -= 16;
+      counterNote = "⚡ แพ้ทางหมวดคู่แข่ง (-16%)";
+    } else if (weBeatTrack) {
+      chance += 14;
+      counterNote = "🛡️ ชนะทางหมวดคู่แข่ง (+14%)";
+    } else if (weLoseTrack && cancelCounter) {
+      counterNote = "🛡️ เจ้าหน้าที่รัฐทุจริตช่วยล้างโทษแพ้ทางแล้ว";
+    }
+
+    // Shop Helpers passive bonuses
+    const helpers = getActiveShopHelpers();
+    if (helpers.some((h) => h.id === "shop_bodyguard")) chance += 6;
+    if (helpers.some((h) => h.id === "shop_lawyer") && action.id === "lawsuit") chance += 5;
+
+    // Rival Defense Buffs
+    const rvDefs = (rival.defBuffs || []).map((id) => PVP_BUFFS.find((b) => b.id === id)).filter(Boolean);
+    for (const d of rvDefs) {
+      chance -= Math.round((d.defBonus || 10) * 0.85);
+    }
+
+    return {
+      chance: Math.max(8, Math.min(94, Math.round(chance))),
+      counterNote,
+      hired,
+      rvDefs,
+      helpers,
+    };
+  }
+
+  let _curRivalId = "", _curBizId = "", _hiredBuffs = [], _selectedActionId = "", _battleTimer = null;
+
+  function open() {
+    if (p.done) return;
+    modal.close();
+    el.hidden = false;
+    _curRivalId = "";
+    _curBizId = "";
+    _hiredBuffs = [];
+    _selectedActionId = "";
+    computePvpTitle();
+    renderMap();
+  }
+
+  function close() {
+    clearInterval(_battleTimer);
+    clearTimeout(_battleTimer);
+    el.hidden = true;
+    el.innerHTML = "";
+    render();
+  }
+
+  function renderMap() {
+    const st = pvpState();
+    const rivals = ensureRivals();
+    const myTrack = playerDominantTrack();
+    const myRoom = DISTRICT_ROOMS[myTrack] || DISTRICT_ROOMS.corp;
+    const myBizCount = typeof bizState === "function" ? (bizState().owned || []).length : 0;
+
+    const rivalPins = rivals.map((rv) => {
+      const rm = DISTRICT_ROOMS[rv.track] || DISTRICT_ROOMS.corp;
+      const trIco = typeof trackIconHtml === "function" ? trackIconHtml(rv.track, 20) : "🏢";
+      const bizCnt = (rv.businesses || []).length;
+      return `
+        <button type="button" class="pvpPin" style="left:${rm.x}%;top:${rm.y}%" onclick="duels.openRival('${esc(rv.id)}')">
+          <div class="pvpPinAv"><img src="${esc(rv.avatar)}" alt="">${rv.defBuffs?.length ? '<span class="pvpPinShield" title="มีแนวป้องกัน">🛡️</span>' : ''}</div>
+          <div class="pvpPinTag"><b>${esc(rv.name)}</b><small>${trIco} Lv.${rv.level} · วันที่ ${rv.day} · 🏢 ${bizCnt}</small></div>
+        </button>`;
+    }).join("");
+
+    // Place our own city pin cleanly in its own row away from outer rival pins
+    const myX = 50;
+    const myY = 39;
+
+    const myAv = (typeof getPlayerAvatarUrl === "function" ? getPlayerAvatarUrl() : "") || "assets/pvp/my_home.jpg";
+
+    el.innerHTML = `
+      <div class="pvpWrap">
+        <div class="pvpTopBar">
+          <div>
+            <strong>🗺️ แผนที่ยึดกิจการกะลาแลนด์</strong>
+            <small>👤 ${esc(p.name)} · 🏅 ${esc(st.title)} (Lv.${st.level})</small>
+          </div>
+          <button type="button" class="pvpCloseBtn" onclick="duels.close()">× ออก</button>
+        </div>
+        <div class="pvpMapStage" style="background-image:url('assets/pvp/pvp_map.jpg')">
+          <button type="button" class="pvpPin myCityPin" style="left:${myX}%;top:${myY}%" onclick="duels.openMyCity()">
+            <div class="pvpPinAv myAv"><img src="${esc(myAv)}" alt=""><span class="pvpPinShield">${st.defBuffs.length}/2</span></div>
+            <div class="pvpPinTag myTag"><b>🏠 เมืองของเรา (${esc(p.name)})</b><small>🏢 ${myBizCount} กิจการ · 🛡️ ป้องกัน ${st.defBuffs.length}/2</small></div>
+          </button>
+          ${rivalPins}
+        </div>
+        <div class="pvpMapFooter">
+          <span>🏆 ชนะ ${st.wins} · 💀 แพ้ ${st.losses} · ⭐ แต้ม ${num(st.points)}</span>
+          <small>แตะหมุดคู่แข่งเพื่อบุกยึดกิจการ หรือกดที่เมืองของเราเพื่อสร้างการป้องกัน (สูงสุด 2 ตัว)</small>
+        </div>
+      </div>`;
+  }
+
+  function openMyCity() {
+    const st = pvpState();
+    const myTrack = playerDominantTrack();
+    const rm = DISTRICT_ROOMS[myTrack] || DISTRICT_ROOMS.corp;
+    const b = typeof bizState === "function" ? bizState() : { owned: [] };
+    const allBiz = typeof bizData === "function" ? (bizData()?.businesses || []) : [];
+    const ownedList = (b.owned || []).map((id) => {
+      const bz = allBiz.find((x) => x.id === id);
+      const lv = typeof bizLevel === "function" ? bizLevel(id) : 1;
+      return bz ? `<span class="pvpChip">🏢 ${esc(bz.name)} Lv.${lv}</span>` : "";
+    }).join("") || '<span class="pvpChip muted">ยังไม่มีกิจการ (ซื้อได้ในโหมดทำธุรกิจ หรือยึดจากคู่แข่ง!)</span>';
+
+    const activeDefs = st.defBuffs.map((id) => PVP_BUFFS.find((x) => x.id === id)).filter(Boolean);
+    const helperBadges = getActiveShopHelpers().map((h) => `<span class="pvpMiniHelper"><img src="${esc(h.img)}" alt="">${esc(h.name)}</span>`).join("");
+
+    const buffBubbles = PVP_BUFFS.map((bf, idx) => {
+      const hired = st.defBuffs.includes(bf.id);
+      const full = !hired && st.defBuffs.length >= 2;
+      return `
+        <button type="button" class="pvpFloatBubble buffBubble ${hired ? "isHired" : ""}" style="animation-delay:${(idx * 0.25).toFixed(2)}s" onclick="duels.toggleDefenseBuff('${bf.id}')" ${full ? "disabled" : ""}>
+          <img src="${esc(bf.icon)}" alt="">
+          <span><b>${esc(bf.name)}</b><small>${esc(bf.defDesc)}</small><em>${hired ? "✅ ประจำการอยู่ (แตะถอด)" : "🛡️ จ้าง " + num(bf.cost) + " KU¥"}</em></span>
+        </button>`;
+    }).join("");
+
+    el.innerHTML = `
+      <div class="pvpWrap pvpRoomScene" style="background-image:linear-gradient(rgba(8,12,26,.45),rgba(8,12,26,.88)),url('${rm.img}')">
+        <div class="pvpTopBar">
+          <div>
+            <strong>🏠 ห้องบัญชาการป้องกัน · ${esc(p.name)}</strong>
+            <small>🏅 ${esc(st.title)} · 🛡️ แนวป้องกัน ${activeDefs.length}/2</small>
+          </div>
+          <button type="button" class="pvpCloseBtn" onclick="duels.renderMap()">‹ แผนที่</button>
+        </div>
+        <div class="pvpRoomBody">
+          <div class="pvpInfoCard">
+            <div><strong>🏢 กิจการในครอบครองของเรา</strong></div>
+            <div class="pvpChipRow">${ownedList}</div>
+            ${helperBadges ? `<div style="margin-top:6px;"><strong>🛡️ ตัวช่วยจากร้านค้าที่ส่งผลติดตัว</strong><div class="pvpChipRow">${helperBadges}</div></div>` : ""}
+          </div>
+          <div class="pvpSectionLbl">🟡 แตะเพื่อจ้างกองกำลังป้องกันเมือง (สูงสุด 2 ตัว · อยู่ได้ 3 วัน)</div>
+          <div class="pvpBubbleGrid">${buffBubbles}</div>
+        </div>
+      </div>`;
+  }
+
+  function toggleDefenseBuff(buffId) {
+    const st = pvpState();
+    const bf = PVP_BUFFS.find((x) => x.id === buffId);
+    if (!bf) return;
+    if (st.defBuffs.includes(buffId)) {
+      st.defBuffs = st.defBuffs.filter((x) => x !== buffId);
+      save();
+      openMyCity();
+      return;
+    }
+    if (st.defBuffs.length >= 2) return gameNotice("วางแนวป้องกันได้สูงสุด 2 ตัวครับ");
+    if (p.cash < bf.cost) return gameNotice("เงินสด KU¥ ไม่พอสำหรับจ้าง " + bf.name);
+    p.cash -= bf.cost;
+    st.defBuffs.push(buffId);
+    st.defExpireDay = Math.max(st.defExpireDay || 0, (p.day || 1) + 3);
+    p.note = "🛡️ จ้าง " + bf.name + " เฝ้าเมืองป้องกัน PvP (-" + num(bf.cost) + " KU¥)";
+    sound("coin");
+    save();
+    openMyCity();
+  }
+
+  function openRival(rivalId) {
+    const rivals = ensureRivals();
+    const rv = rivals.find((x) => x.id === rivalId);
+    if (!rv) return;
+    _curRivalId = rv.id;
+    _hiredBuffs = [];
+    _selectedActionId = "";
+    _curBizId = rv.businesses?.[0]?.id || "";
+    renderRivalRoom();
+  }
+
+  function selectTargetBiz(bizId) {
+    _curBizId = bizId;
+    _selectedActionId = "";
+    renderRivalRoom();
+  }
+
+  function toggleAttackBuff(buffId) {
+    const bf = PVP_BUFFS.find((x) => x.id === buffId);
+    if (!bf) return;
+    if (_hiredBuffs.includes(buffId)) {
+      _hiredBuffs = _hiredBuffs.filter((x) => x !== buffId);
+    } else {
+      if (_hiredBuffs.length >= 2) return gameNotice("ใช้ตัวช่วยบุกได้สูงสุด 2 ตัวต่อ 1 ศึกครับ");
+      if (p.cash < bf.cost) return gameNotice("เงินสด KU¥ ไม่พอสำหรับจ้าง " + bf.name);
+      _hiredBuffs.push(buffId);
+    }
+    renderRivalRoom();
+  }
+
+  function previewAction(actionId) {
+    _selectedActionId = actionId;
+    renderRivalRoom();
+  }
+
+  function renderRivalRoom() {
+    const rivals = ensureRivals();
+    const rv = rivals.find((x) => x.id === _curRivalId);
+    if (!rv) return renderMap();
+    const rm = DISTRICT_ROOMS[rv.track] || DISTRICT_ROOMS.corp;
+    const targetBiz = (rv.businesses || []).find((b) => b.id === _curBizId) || rv.businesses?.[0];
+    const trIco = typeof trackIconHtml === "function" ? trackIconHtml(rv.track, 24) : "🏢";
+
+    const bizCards = (rv.businesses || []).length
+      ? rv.businesses.map((bz) => `
+          <button type="button" class="pvpBizPick ${targetBiz?.id === bz.id ? "active" : ""}" onclick="duels.selectTargetBiz('${esc(bz.id)}')">
+            <img src="${esc(bz.img)}" alt="">
+            <span><b>${esc(bz.name)}</b><small>Lv.${bz.level} · มูลค่า ${num(bz.value)} KU¥</small></span>
+          </button>`).join("")
+      : '<div class="pvpInfoCard">ผู้เล่นคนนี้โดนยึดกิจการไปหมดแล้ว!</div>';
+
+    const buffTotalCost = _hiredBuffs.reduce((s, id) => s + (PVP_BUFFS.find((b) => b.id === id)?.cost || 0), 0);
+
+    const buffRowHtml = PVP_BUFFS.map((bf, idx) => {
+      const on = _hiredBuffs.includes(bf.id);
+      const disabled = !on && (_hiredBuffs.length >= 2 || p.cash < buffTotalCost + bf.cost);
+      return `
+        <button type="button" class="pvpFloatBubble buffBubble compact ${on ? "isHired" : ""}" style="animation-delay:${(idx * 0.22).toFixed(2)}s" onclick="duels.toggleAttackBuff('${bf.id}')" ${disabled ? "disabled" : ""}>
+          <img src="${esc(bf.icon)}" alt="">
+          <span><b>${esc(bf.name)}</b><small>${esc(bf.atkDesc)}</small><em>${on ? "✅ เลือกแล้ว" : num(bf.cost) + " KU¥"}</em></span>
+        </button>`;
+    }).join("");
+
+    const actionBubblesHtml = targetBiz ? PVP_ACTIONS.map((ac, idx) => {
+      const ev = evaluateChance(rv, targetBiz, ac, _hiredBuffs);
+      const sel = _selectedActionId === ac.id;
+      const totCost = ac.cost + buffTotalCost;
+      return `
+        <button type="button" class="pvpFloatBubble actionBubble ${sel ? "isSelected" : ""}" style="animation-delay:${(idx * 0.28).toFixed(2)}s" onclick="duels.previewAction('${ac.id}')">
+          <img src="${esc(ac.npc)}" alt="">
+          <span>
+            <b>${ac.icon} ${esc(ac.name)}</b>
+            <small>${esc(ac.statHint)}</small>
+            <em>โอกาสชนะ ${ev.chance}% · ใช้ ${num(totCost)} KU¥</em>
+          </span>
+        </button>`;
+    }).join("") : "";
+
+    let confirmCardHtml = "";
+    if (targetBiz && _selectedActionId) {
+      const ac = PVP_ACTIONS.find((x) => x.id === _selectedActionId);
+      if (ac) {
+        const ev = evaluateChance(rv, targetBiz, ac, _hiredBuffs);
+        const totCost = ac.cost + buffTotalCost;
+        const canAfford = p.cash >= totCost;
+        confirmCardHtml = `
+          <div class="pvpConfirmModal">
+            <div class="pvpConfirmHead">
+              <img src="${esc(ac.npc)}" alt="">
+              <div>
+                <strong>${ac.icon} ${esc(ac.name)}</strong>
+                <p>"${esc(ac.bubbleText)}"</p>
+              </div>
+            </div>
+            <div class="pvpConfirmStats">
+              <span>🎯 เป้าหมาย: <b>${esc(targetBiz.name)} Lv.${targetBiz.level}</b></span>
+              <span>📊 โอกาสชนะประเมิน: <b style="color:${ev.chance >= 55 ? "#4ade80" : ev.chance >= 38 ? "#fde047" : "#f87171"}">${ev.chance}%</b></span>
+              ${ev.counterNote ? `<span>${ev.counterNote}</span>` : ""}
+              <span>💰 ค่าปฏิบัติการรวมบัฟ (${_hiredBuffs.length}/2): <b>${num(totCost)} KU¥</b></span>
+              <span style="color:#fca5a5;">⚖️ หากแพ้: ${esc(ac.legalTag)} · ⚠️ +${ac.riskOnLose}% · ความมั่งคั่งลด</span>
+            </div>
+            <div class="pvpConfirmBtns">
+              <button type="button" onclick="duels.previewAction('')">เลือกแผนอื่น</button>
+              <button type="button" class="gold" onclick="duels.launchTakeover('${ac.id}')" ${canAfford ? "" : "disabled"}>⚔ ลุยยึดกิจการเลย! (${num(totCost)} KU¥)</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    el.innerHTML = `
+      <div class="pvpWrap pvpRoomScene" style="background-image:linear-gradient(rgba(8,12,26,.42),rgba(8,12,26,.88)),url('${rm.img}')">
+        <div class="pvpTopBar">
+          <div>
+            <strong>${trIco} ${esc(rv.name)} · ${esc(rv.title)}</strong>
+            <small>Lv.${rv.level} · เล่นมาวันที่ ${rv.day} · 🛡️ แนวป้องกัน ${rv.defBuffs?.length || 0} ตัว</small>
+          </div>
+          <button type="button" class="pvpCloseBtn" onclick="duels.renderMap()">‹ แผนที่</button>
+        </div>
+        <div class="pvpRoomBody">
+          <div class="pvpInfoCard">
+            <div class="pvpRivalRow">
+              <img class="pvpRivalAv" src="${esc(rv.avatar)}" alt="">
+              <div style="flex:1;min-width:0;">
+                <strong>เลือกกิจการเป้าหมายที่จะเทคโอเวอร์</strong>
+                <div class="pvpBizList">${bizCards}</div>
+              </div>
+            </div>
+          </div>
+          ${targetBiz ? `
+            <div class="pvpSectionLbl">🟡 ตัวช่วยเสริมศึกก่อนบุก (เลือกได้สูงสุด 2 ตัว · เลือกแล้ว ${_hiredBuffs.length}/2)</div>
+            <div class="pvpBubbleGrid buffsRow">${buffRowHtml}</div>
+            <div class="pvpSectionLbl">🔵 แตะเลือกแผนปฏิบัติการ (7 แผน) เพื่อประเมินโอกาสและเปิดศึก</div>
+            <div class="pvpBubbleGrid actionsRow">${actionBubblesHtml}</div>
+          ` : ""}
+        </div>
+        ${confirmCardHtml}
+      </div>`;
+  }
+
+  function launchTakeover(actionId) {
+    const rivals = ensureRivals();
+    const rv = rivals.find((x) => x.id === _curRivalId);
+    const targetBiz = (rv?.businesses || []).find((b) => b.id === _curBizId);
+    const ac = PVP_ACTIONS.find((x) => x.id === actionId);
+    if (!rv || !targetBiz || !ac) return;
+
+    const buffTotalCost = _hiredBuffs.reduce((s, id) => s + (PVP_BUFFS.find((b) => b.id === id)?.cost || 0), 0);
+    const totCost = ac.cost + buffTotalCost;
+    if (p.cash < totCost) return gameNotice("เงินสด KU¥ ไม่พอสำหรับปฏิบัติการนี้");
+
+    p.cash -= totCost;
+    const ev = evaluateChance(rv, targetBiz, ac, _hiredBuffs);
+    const won = Math.random() * 100 < ev.chance;
+
+    // Build Battle Cutscene with Animated Tug-of-War Gauge!
+    const myBubbles = [
+      ...ev.hired.map((b) => `<div class="cutBubble"><img src="${esc(b.icon)}" alt=""><span>${esc(b.name)}</span></div>`),
+      ...ev.helpers.slice(0, 3).map((h) => `<div class="cutBubble helper"><img src="${esc(h.img)}" alt=""><span>${esc(h.name)}</span></div>`),
+    ].join("") || '<div class="cutBubble muted"><span>บุกเดี่ยว</span></div>';
+
+    const rvBubbles = ev.rvDefs.map((b) => `<div class="cutBubble def"><img src="${esc(b.icon)}" alt=""><span>${esc(b.name)}</span></div>`).join("") || '<div class="cutBubble muted"><span>ไร้บัฟป้องกัน</span></div>';
+
+    el.innerHTML = `
+      <div class="pvpWrap pvpBattleScene" style="background-image:linear-gradient(rgba(6,10,22,.35),rgba(6,10,22,.82)),url('${ac.bg}')">
+        <div class="pvpTopBar">
+          <div>
+            <strong>${ac.icon} ${esc(ac.name)} · เป้าหมาย: ${esc(targetBiz.name)} Lv.${targetBiz.level}</strong>
+            <small>ระบบกำลังปะทะและคำนวณผลแบบออโต้...</small>
+          </div>
+        </div>
+        <div class="pvpGaugeBox">
+          <div class="pvpGaugeLabels">
+            <span class="mePct" id="pvpMePct">50%</span>
+            <b>⚔ ปะทะพลังอิทธิพล ⚔</b>
+            <span class="rvPct" id="pvpRvPct">50%</span>
+          </div>
+          <div class="pvpGaugeBar">
+            <div class="pvpGaugeFill" id="pvpGaugeFill" style="width:50%"></div>
+          </div>
+        </div>
+        <div class="pvpVsStage">
+          <div class="pvpSide left">
+            <canvas id="pvpMyFace" width="220" height="220"></canvas>
+            <div class="pvpSideName">👤 ${esc(p.name)}</div>
+            <div class="pvpSideBubbles">${myBubbles}</div>
+          </div>
+          <div class="pvpVsBadge">VS</div>
+          <div class="pvpSide right">
+            <img class="pvpRivalBig" src="${esc(rv.avatar)}" alt="">
+            <div class="pvpSideName">🎯 ${esc(rv.name)}</div>
+            <div class="pvpSideBubbles">${rvBubbles}</div>
+          </div>
+        </div>
+        <div class="pvpCutDialog">
+          <img src="${esc(ac.npc)}" alt="">
+          <div id="pvpBattleLine">${esc(ac.battleLines[0])}</div>
+        </div>
+      </div>`;
+
+    if (typeof paint === "function" && $("pvpMyFace")) {
+      paint($("pvpMyFace"), 8, false, p);
+    }
+    sound("alert");
+
+    // Animate tug-of-war gauge oscillating back & forth before locking final result
+    let step = 0;
+    const targetPct = won ? Math.min(92, Math.max(62, ev.chance + 15)) : Math.max(8, Math.min(38, ev.chance - 18));
+    const swings = [50, Math.min(82, ev.chance + 14), Math.max(20, ev.chance - 18), Math.min(85, ev.chance + 10), Math.max(18, ev.chance - 12), targetPct];
+    clearInterval(_battleTimer);
+    _battleTimer = setInterval(() => {
+      step++;
+      const val = swings[Math.min(step, swings.length - 1)];
+      if ($("pvpGaugeFill")) $("pvpGaugeFill").style.width = val + "%";
+      if ($("pvpMePct")) $("pvpMePct").textContent = val + "%";
+      if ($("pvpRvPct")) $("pvpRvPct").textContent = (100 - val) + "%";
+      if ($("pvpBattleLine") && ac.battleLines[Math.min(ac.battleLines.length - 1, Math.floor(step / 2))]) {
+        $("pvpBattleLine").textContent = ac.battleLines[Math.min(ac.battleLines.length - 1, Math.floor(step / 2))];
+      }
+      if (step >= swings.length) {
+        clearInterval(_battleTimer);
+        _battleTimer = setTimeout(() => finishTakeover(rv, targetBiz, ac, ev, won, totCost), 650);
+      }
+    }, 520);
+  }
+
+  function finishTakeover(rv, targetBiz, ac, ev, won, totCost) {
+    const st = pvpState();
+    let summaryLines = [];
+
+    if (won) {
+      st.wins++;
+      st.xp = (st.xp || 0) + 18 + (targetBiz.level || 1) * 6;
+      st.level = Math.min(120, Math.max(1, 1 + Math.floor(st.xp / 22)));
+      st.points = (st.points || 0) + 120 + (targetBiz.level || 1) * 55;
+      st.styleCounts[ac.id] = (st.styleCounts[ac.id] || 0) + 1;
+
+      const lootBonus = ev.hired.reduce((m, b) => m + (b.lootBonus || 0), 0);
+      const cashLoot = Math.round((targetBiz.value * 0.22 + 2500) * (1 + lootBonus));
+      p.cash += cashLoot;
+      p.risk = clamp((p.risk || 0) + ac.riskOnWin);
+      rv.cash = Math.max(0, (rv.cash || 0) - cashLoot);
+
+      // Capture rival's business!
+      rv.businesses = (rv.businesses || []).filter((b) => b.id !== targetBiz.id);
+      if (typeof bizState === "function") {
+        const bs = bizState();
+        bs.owned ??= [];
+        bs.levels ??= {};
+        if (!bs.owned.includes(targetBiz.id)) {
+          bs.owned.push(targetBiz.id);
+          bs.levels[targetBiz.id] = Math.max(1, Math.min(5, targetBiz.level || 1));
+          summaryLines.push("🏢 ยึดกิจการสำเร็จ: " + targetBiz.name + " Lv." + bs.levels[targetBiz.id]);
+        } else {
+          const prevLv = bs.levels[targetBiz.id] || 1;
+          bs.levels[targetBiz.id] = Math.min(5, prevLv + 1);
+          summaryLines.push("🏢 อัปเกรดกิจการเดิม: " + targetBiz.name + " → Lv." + bs.levels[targetBiz.id]);
+        }
+      }
+      summaryLines.push("💰 ยึดทรัพย์คู่แข่ง +" + num(cashLoot) + " KU¥");
+      summaryLines.push("🏆 แต้ม PvP +" + num(120 + (targetBiz.level || 1) * 55) + " · ระดับ PvP Lv." + st.level);
+      const newTitle = computePvpTitle();
+      summaryLines.push("🏅 ฉายาปัจจุบัน: " + newTitle);
+      p.note = "🏆 ยึด " + targetBiz.name + " จาก " + rv.name + " สำเร็จ! (+" + num(cashLoot) + " KU¥)";
+      sound("lottery");
+    } else {
+      st.losses++;
+      st.xp = (st.xp || 0) + 4;
+      st.level = Math.min(120, Math.max(1, 1 + Math.floor(st.xp / 22)));
+
+      // Calculate legal/criminal mitigation from hired buffs & shop helpers
+      let fineMult = ac.fineMult || 1.0;
+      let riskAdd = ac.riskOnLose || 10;
+      let wealthDrop = ac.wealthDropPct || 0.08;
+      if (ev.hired.some((b) => b.fineMitigate)) fineMult *= 0.5;
+      if (ev.helpers.some((h) => h.id === "shop_lawyer")) fineMult *= 0.8;
+      if (ev.hired.some((b) => b.riskMitigate)) riskAdd = Math.round(riskAdd * 0.6);
+      if (ev.helpers.some((h) => h.id === "shop_bodyguard")) riskAdd = Math.round(riskAdd * 0.75);
+      if (ev.helpers.some((h) => h.id === "shop_broker")) riskAdd = Math.round(riskAdd * 0.8);
+      if (ev.helpers.some((h) => h.id === "shop_accountant")) wealthDrop *= 0.7;
+
+      const fine = Math.round(ac.cost * fineMult + Math.min(25000, p.cash * wealthDrop));
+      p.cash = Math.max(0, p.cash - fine);
+      p.risk = clamp((p.risk || 0) + riskAdd);
+      p.energy = clamp((p.energy || 80) - (ac.energyOnLose || 8));
+      rv.cash = (rv.cash || 0) + Math.round(fine * 0.6);
+
+      const newTitle = computePvpTitle();
+      summaryLines.push("⚖️ " + ac.legalTag);
+      summaryLines.push("💸 เสียค่าปรับและชดเชย −" + num(fine) + " KU¥ (ความมั่งคั่งลดลง)");
+      summaryLines.push("⚠️ ความเสี่ยง +" + riskAdd + "% · ❤️ −" + (ac.energyOnLose || 8));
+      summaryLines.push("🏅 ฉายาปัจจุบัน: " + newTitle);
+      p.note = "💀 แพ้ศึก " + ac.name + " (" + ac.legalTag + ") เสีย −" + num(fine) + " KU¥";
+      sound("siren");
+    }
+
+    save();
+
+    const bgUrl = won ? ac.winBg : ac.loseBg;
+    const survivalHtml = !won && ac.survivalBubble
+      ? `<div class="pvpSurvivalBubble">💬 "${esc(ac.survivalBubble)}"</div>`
+      : "";
+
+    el.innerHTML = `
+      <div class="pvpWrap pvpResultScene ${won ? "isWin" : "isLose"}" style="background-image:linear-gradient(rgba(6,10,22,.32),rgba(6,10,22,.88)),url('${bgUrl}')">
+        <div class="pvpResultHeader">${won ? "👑 ยึดกิจการสำเร็จ! 👑" : "💀 ปฏิบัติการล้มเหลว! 💀"}</div>
+        <div class="pvpResultActor">
+          ${won ? '<div class="pvpCrownTop">👑</div>' : '<div class="pvpFailStamp">แพ้ศึก!</div>'}
+          <canvas id="pvpResFace" width="260" height="260"></canvas>
+        </div>
+        ${survivalHtml}
+        <div class="pvpResultBubble ${won ? "win" : "lose"}">
+          <img src="${esc(won ? ac.npc : rv.avatar)}" alt="">
+          <div>
+            <strong>${won ? "👑 " + esc(p.name) + " · " + esc(st.title) : "😈 " + esc(rv.name)}</strong>
+            <p>"${esc(won ? ac.winSpeech : ac.loseSpeech)}"</p>
+          </div>
+        </div>
+        <div class="pvpResultSummary">
+          ${summaryLines.map((l) => `<div>${esc(l)}</div>`).join("")}
+        </div>
+        <div class="pvpConfirmBtns" style="margin-top:8px;">
+          <button type="button" class="gold" onclick="duels.renderMap()">🗺️ กลับแผนที่ PvP</button>
+          <button type="button" onclick="duels.close()">กลับหน้าหลัก</button>
+        </div>
+      </div>`;
+
+    if (typeof paint === "function" && $("pvpResFace")) {
+      paint($("pvpResFace"), won ? 7 : 6, false, p);
+    }
+  }
+
+  return {
+    open,
+    close,
+    renderMap,
+    openMyCity,
+    toggleDefenseBuff,
+    openRival,
+    selectTargetBiz,
+    toggleAttackBuff,
+    previewAction,
+    launchTakeover,
+    computePvpTitle,
+    DISTRICT_ROOMS,
+  };
+})();

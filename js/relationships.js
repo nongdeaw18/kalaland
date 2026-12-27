@@ -213,8 +213,8 @@ function partnerDay(){
     p.risk=clamp(p.risk+rAdd);
     const severe=lv(j)===0&&rand(100)<35;
     const bMsg=severe
-     ? l.name+" ("+c.name+") หักหลังฉกเงิน "+num(skim)+" ฿ แล้วตัดขาดหายตัวไปทันที!"
-     : l.name+" ("+c.name+") แอบหักหลังขายข้อมูลและยักยอกเงินไป "+num(skim)+" ฿!";
+     ? l.name+" ("+c.name+") หักหลังฉกเงิน "+num(skim)+" KU¥ แล้วตัดขาดหายตัวไปทันที!"
+     : l.name+" ("+c.name+") แอบหักหลังขายข้อมูลและยักยอกเงินไป "+num(skim)+" KU¥!";
     if(severe){removePartner(j);}
     else{l.away=true;p.beauty=clamp(p.beauty-3);}
     p.betrayalPopup={name:l.name,role:c.name,msg:bMsg,skim,riskAdd:rAdd};
@@ -327,7 +327,7 @@ function relationships(slot=0,animate=false){
    const block=ds.find(d=>d.blocked),risk=ds.reduce((s,d)=>s+d.risk,0)
    const ofReason=!isOnlyFansAllowedTrack(a.j)?'⭐ ดาว OnlyFans คบได้เฉพาะกลุ่มทุนเทา':(kind==='fling'?'⭐ ดาว OnlyFans มีเส้นสายได้สูงสุด 1 คน':'⭐ ดาว OnlyFans มีคนวงในได้สูงสุด 1 คน')
    const info=ofLock?ofReason:block?'🔒 ขัดแย้งกับช่อง '+(p.links[block.v].slot+1):effect(a.j,kind)+(risk?' • ⚠️ +'+risk+'%':'')+(ds.some(d=>d.counter)?' · ⚡ แพ้ทาง':'')+ds.map(d=>d.combo?' ✦ '+esc(d.combo[2]):'').join('')
-   return button((kind==='lover'?'❤️ คนวงใน ':'💕 เส้นสาย ')+num(c.income?.[kind]||500)+(kind==='lover'?' ฿/วัน':' ฿/ครั้ง')+'<small>'+info+'</small>',"bindNPC("+slot+",'"+kind+"')",ofLock||!!block||p.date,kind==='lover'?'gold':'')
+   return button((kind==='lover'?'❤️ คนวงใน ':'💕 เส้นสาย ')+num(c.income?.[kind]||500)+(kind==='lover'?' KU¥/วัน':' KU¥/ครั้ง')+'<small>'+info+'</small>',"bindNPC("+slot+",'"+kind+"')",ofLock||!!block||p.date,kind==='lover'?'gold':'')
   }).join('')
   const bigImg=(a.avatar&&!a.avatar.startsWith('blob:')?a.avatar:(c.avatarImage&&!c.avatarImage.startsWith('blob:')?c.avatarImage:'assets/npcs/face_01.png'));
   const gMark=a.gender==='female'?'♀':'♂';
@@ -361,12 +361,12 @@ function showLink(j){
   '<div style="min-width:0;">'+
    '<h3 style="margin:0 0 2px;">'+esc(l.name)+' '+gMark+' · '+(l.kind==="lover"?"คนวงใน":"เส้นสาย")+' +'+(relLv)+'/5</h3>'+
    '<div style="font-weight:700;color:#fde68a;margin-bottom:4px;">'+esc(c?.name||cfg.jobs[j])+'</div>'+
-   '<div style="font-size:.92em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'+trackIconHtml(c?.track,34)+'<span><b>Lv.'+(c?.tier||1)+'</b>'+(l.away?" · ไม่มาวันนี้":" · "+num(incomeDM(j))+" ฿/วัน")+(influence(j)?' · ⚡ '+influence(j)+'%':'')+'</span></div>'+
+   '<div style="font-size:.92em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'+trackIconHtml(c?.track,34)+'<span><b>Lv.'+(c?.tier||1)+'</b>'+(l.away?" · ไม่มาวันนี้":" · "+num(incomeDM(j))+" KU¥/วัน")+(influence(j)?' · ⚡ '+influence(j)+'%':'')+'</span></div>'+
   '</div>'+
   '<img class="bigNpcArt" src="'+esc(bigImg)+'" alt="" onerror="this.onerror=null;this.src=\'assets/npcs/face_01.png\'">'+
  '</div><div class="matchActions">'+
- (c?button(kindLabel+(l.away?"ไม่มาวันนี้":num(incomeDM(j))+" ฿/วัน")+'<small>'+talkSub+'</small>',"linkStory("+j+")",l.talk===p.day||l.away,"gold"):"")+
- button(relLv>=5?"เพิ่มความสัมพันธ์เต็ม +5/5":"เพิ่มความสัมพันธ์ +1 · "+rule("plusPrice")+" ฿<small>เพิ่มความสัมพันธ์ (ปัจจุบัน +"+relLv+"/5 · เพิ่มรายได้และสเตตัส)</small>","sideAction("+j+")",relLv>=5||p.cash<rule("plusPrice"))+
+ (c?button(kindLabel+(l.away?"ไม่มาวันนี้":num(incomeDM(j))+" KU¥/วัน")+'<small>'+talkSub+'</small>',"linkStory("+j+")",l.talk===p.day||l.away,"gold"):"")+
+ button(relLv>=5?"เพิ่มความสัมพันธ์เต็ม +5/5":"เพิ่มความสัมพันธ์ +1 · "+rule("plusPrice")+" KU¥<small>เพิ่มความสัมพันธ์ (ปัจจุบัน +"+relLv+"/5 · เพิ่มรายได้และสเตตัส)</small>","sideAction("+j+")",relLv>=5||p.cash<rule("plusPrice"))+
  "</div>"+
  (canBaby?button("👶 ขอมีลูกด้วย","haveBaby("+j+")",false,"gold"):"")+
  button("เลิกคบ","unlinkNPC("+j+")",false,"nextNPC"))
@@ -408,10 +408,10 @@ function linkPick(j,i){
  if(i===0){
   if(rand(100)<linkOdds(j)){
    const cost=Math.min(p.cash,150*c.tier)
-   p.cash-=cost;p.risk=clamp(p.risk+4+c.danger);p.note="งานมีปัญหา −"+num(cost)+" ฿ • ⚠️ +"+(4+c.danger)+"%"
+   p.cash-=cost;p.risk=clamp(p.risk+4+c.danger);p.note="งานมีปัญหา −"+num(cost)+" KU¥ • ⚠️ +"+(4+c.danger)+"%"
   }else{
    const n=c.tier*(l.kind==="lover"?2:1)
-   p.contacts=(p.contacts||0)+n;p.cash+=c.income[l.kind]*2;p.note="งานสำเร็จ +"+num(c.income[l.kind]*2)+" ฿ • 🤝 +"+n
+   p.contacts=(p.contacts||0)+n;p.cash+=c.income[l.kind]*2;p.note="งานสำเร็จ +"+num(c.income[l.kind]*2)+" KU¥ • 🤝 +"+n
   }
  }else if(i===1){p.iq=clamp(p.iq+2+hasPair(4));p.energy=clamp(p.energy-3);p.note="ช่วยวางแผน • 🧠 +"+(2+hasPair(4))+" ❤️ −3"}
  else{p.risk=clamp(p.risk-2);p.note="พักหนึ่งวัน • ⚠️ −2%"}

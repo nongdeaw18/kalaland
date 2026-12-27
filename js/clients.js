@@ -301,25 +301,33 @@ function currentOffers() {
 }
 function drawGauge(delta = 0) {
   const wealthGoal = Number(cfg?.wealthGoal || 500000);
-  const wealthPct = Math.max(0, Math.min(100, Math.round((Math.max(0, p.cash || 0) / wealthGoal) * 100)));
+  const bonusWealth = Number(p.communityWealth || 0);
+  const freezeLeft = p.wealthFreezeUntil ? Math.max(0, p.wealthFreezeUntil - p.day) : 0;
+  const wealthPct = freezeLeft > 0 ? 0 : Math.max(0, Math.min(100, Math.round((Math.max(0, p.cash || 0) / wealthGoal) * 100 + bonusWealth)));
   if ($("wealth")) {
     html(
       "wealth",
       "<span>💎 ความมั่งคั่ง " +
         wealthPct +
-        '%</span><div class="track" role="meter" aria-label="ความมั่งคั่ง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+        "%" +
+        (freezeLeft > 0 ? " (🔒 " + freezeLeft + "วัน)" : "") +
+        '</span><div class="track" role="meter" aria-label="ความมั่งคั่ง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
         wealthPct +
         '"><div class="wealth-now" style="width:' +
         wealthPct +
         '%"></div></div>',
     );
   }
-  const gain = Math.min(100 - p.risk, delta);
+  const doubleLeft = p.riskDoubleUntil ? Math.max(0, p.riskDoubleUntil - p.day) : 0;
+  const effDelta = doubleLeft > 0 ? delta * 2 : delta;
+  const gain = Math.min(100 - p.risk, effDelta);
   html(
     "risk",
     "<span>⚠ ความเสี่ยง " +
       p.risk +
-      '%</span><div class="track" role="meter" aria-label="ความเสี่ยง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+      "%" +
+      (doubleLeft > 0 ? " (×2 · " + doubleLeft + "วัน)" : "") +
+      '</span><div class="track" role="meter" aria-label="ความเสี่ยง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
       p.risk +
       '"><div class="risk-now" style="width:' +
       p.risk +
@@ -344,7 +352,9 @@ function drawDM() {
   $("scene").dataset.invite=invite;
   drawGauge(selected?.risk || 0);
   const lc = typeof defaultLoanConfig === "function" ? defaultLoanConfig(cfg) : { enabled: true, amount: 20000, triggerCash: 5000 };
-  const showLoan = !p.done && p.ev !== "jail" && (!!p.loan || (lc.enabled !== false && p.cash < Number(lc.triggerCash ?? 5000)));
+  const nextDayEst = (typeof dailyDormCost === "function" ? dailyDormCost() : 800) + (typeof dailyPersonalCost === "function" ? dailyPersonalCost() : 600) + (typeof dailyChildCost === "function" ? dailyChildCost() : 0) + (typeof dailyStudyCost === "function" ? dailyStudyCost() : 0);
+  const lowCashLimit = Math.max(Number(lc.triggerCash ?? 5000), Math.round(nextDayEst * 1.6));
+  const showLoan = !p.done && p.ev !== "jail" && (!!p.loan || (lc.enabled !== false && p.cash < lowCashLimit));
   if (!showLoan) focusedLoan = false;
   const lenderObj = showLoan && typeof currentLenderObj === "function" ? currentLenderObj() : { name: "💸 เจ้าหนี้นอกระบบ", img: "" };
   const lender = lenderObj.name;
@@ -352,8 +362,8 @@ function drawDM() {
   const loanHtml = showLoan ? (
     '<button type="button" class="msg loan-msg' + (focusedLoan ? " active" : "") + '" onclick="selectLoanBubble()">' +
     loanArt + (p.loan
-      ? '<span><strong>' + esc(lender) + '</strong><span>ทวงหนี้ · เหลือ ' + Math.max(0, p.loan.dueDay - p.day) + ' วัน</span><b>−' + num(p.loan.debt) + ' บาท</b></span>'
-      : '<span><strong>' + esc(lender) + '</strong><span>ขาดเงิน? กู้ด่วนไหม</span><b>+' + num(lc.amount || 20000) + ' บาท</b></span>') + '</button>'
+      ? '<span><strong>' + esc(lender) + '</strong><span>ทวงหนี้ · เหลือ ' + Math.max(0, p.loan.dueDay - p.day) + ' วัน</span><b>−' + num(p.loan.debt) + ' KU¥</b></span>'
+      : '<span><strong>' + esc(lender) + '</strong><span>ขาดเงิน? กู้ด่วนไหม</span><b>+' + num(lc.amount || 20000) + ' KU¥</b></span>') + '</button>'
   ) : "";
   $("dmAnswer").dataset.kind=focusedLoan?"loan":(selected?.kind||"normal");
   $("receipt").hidden = true;
@@ -382,7 +392,7 @@ function drawDM() {
           esc(p.rose&&roseDay()>=4&&pos===0?"สุขภาพเป็นไงบ้าง?":o.ask) +
           "</span><b>" +
           (o.kind==="danger"?"⚠ ":o.kind==="gold"?"✦ ":o.kind==="referral"?"◆ ":"") + num(workPay(o)) +
-          " บาท</b></span></button>"
+          " KU¥</b></span></button>"
         );
       })
       .join(""),
@@ -414,7 +424,7 @@ function drawDM() {
         esc(selected.ask) +
         "<br><b>+" +
         num(workPay(selected)) +
-        " ฿</b></div><small>" +
+        " KU¥</b></div><small>" +
         (selected.bizHint ? esc(selected.bizHint) + "<br>" : "") +
         (p.energy <= energyCost
           ? "❤️ ไม่พอ"
@@ -463,7 +473,7 @@ function answerDM(id, day, accept) {
   if(p.lastScamPopup && p.ev==="dm"){
     const sc=p.lastScamPopup;
     delete p.lastScamPopup;
-    if(typeof gameNotice==="function")gameNotice("💸 โดนลูกค้าบิด! ("+sc.client+")\n"+sc.msg+"\nอดได้ "+num(sc.lost)+" ฿");
+    if(typeof gameNotice==="function")gameNotice("💸 โดนลูกค้าบิด! ("+sc.client+")\n"+sc.msg+"\nอดได้ "+num(sc.lost)+" KU¥");
   }
   delete p.lastScamPopup;
 }
@@ -486,7 +496,7 @@ const scamLines = [
   "โดนหลอกใช้แรงงาน! จบงานปุ๊บกดยกเลิกนัดปั๊บ",
   "ลูกค้าปั่นประสาท! อ้างว่างานไม่ตรงปกเลยขอไม่จ่าย",
   "เจอคนเหลี่ยม! หนีหายไปในความมืดไม่จ่ายสักบาท",
-  "ลูกค้าสายมั่ว! โอนมา 1 บาทแล้วบอกโอนครบแล้ว",
+  "ลูกค้าสายมั่ว! โอนมา 1 KU¥แล้วบอกโอนครบแล้ว",
   "โดนเบี้ยวเต็มๆ! อ้างว่าติดธุระด่วนแล้วชิ่งหนีทันที",
   "ลูกค้าเหลี่ยมจัด! ทิ้งเบอร์ปลอมไว้แล้วหายตัวไร้ร่องรอย",
   "เจอสายชิ่งตัวพ่อ! พูดจาดีสุดท้ายบิดค่าจ้างหน้าตาเฉย",
@@ -511,7 +521,8 @@ function decideDM(offer,accept) {
     p.contacts=(p.contacts||0)+rule("connect");p.cash += payAmount;
     p.energy -= (p.loan ? 20 : 10);
     const themeRiskMult = typeof currentTheme === "function" ? currentTheme().riskMult : 1;
-    p.risk = clamp(p.risk + Math.max(1, Math.round(offer.risk * themeRiskMult)) + (betrayal ? betrayal.riskAdd : 0));
+    const prisonRiskMult = (p.riskDoubleUntil && p.day < p.riskDoubleUntil) ? 2 : 1;
+    p.risk = clamp(p.risk + Math.max(1, Math.round(offer.risk * themeRiskMult * prisonRiskMult)) + (betrayal ? betrayal.riskAdd * prisonRiskMult : 0));
     if (offer.kind === "venue") {
       ledger.venuePaid ??= [];
       ledger.venuePaid.push({ day: p.day, id, amount: payAmount, careerId: offer.careerId, track: offer.track });
@@ -529,16 +540,16 @@ function decideDM(offer,accept) {
     if (cheated) {
       const scamMsg = typeof drawFromBag === "function" ? drawFromBag("scamLines", scamLines) : scamLines[rand(scamLines.length)];
       p.lastScamPopup = { client: clientName(id), msg: scamMsg, lost: workPay(offer) };
-      p.note = "💸 " + clientName(id) + " · " + scamMsg + " (อดได้ " + num(workPay(offer)) + " ฿)";
+      p.note = "💸 " + clientName(id) + " · " + scamMsg + " (อดได้ " + num(workPay(offer)) + " KU¥)";
     } else if (betrayal) {
       p.betrayalPopup = { name: clientName(id), msg: betrayal.msg, skim: betrayal.lost, riskAdd: betrayal.riskAdd };
-      p.note = "🗡️ " + clientName(id) + " · " + betrayal.msg + " (รับเหลือ +" + num(payAmount) + " ฿ · ⚠️ +" + betrayal.riskAdd + "%)";
+      p.note = "🗡️ " + clientName(id) + " · " + betrayal.msg + " (รับเหลือ +" + num(payAmount) + " KU¥ · ⚠️ +" + betrayal.riskAdd + "%)";
     } else {
       p.note =
         clientName(id) +
         " จ่ายแล้ว +" +
         num(payAmount) +
-        " ฿" + (offer.kind==="venue" ? " • งานนั่งร้าน" : " · งานวันนี้ " + num(todayPay()) + " ฿" + (offer.kind==="gold" ? (p.day<100?" • ได้งานแนะนำวันถัดไป":" • คอนเนคชั่น +2"):""));
+        " KU¥" + (offer.kind==="venue" ? " • งานนั่งร้าน" : " · งานวันนี้ " + num(todayPay()) + " KU¥" + (offer.kind==="gold" ? (p.day<100?" • ได้งานแนะนำวันถัดไป":" • คอนเนคชั่น +2"):""));
     }
     if(offer.kind==="danger" || [circles[0],circles[1]].includes(offer.track)){
       p.roughJobs = (p.roughJobs || 0) + 1;
@@ -563,7 +574,7 @@ function dmInbox() {
     focusedDM = offers[(i + 1) % offers.length].id;
     drawDM();
   } else {
-    p.note = "ตอบครบแล้ว · รายได้จากงานวันนี้ " + num(todayPay()) + " บาท";
+    p.note = "ตอบครบแล้ว · รายได้จากงานวันนี้ " + num(todayPay()) + " KU¥";
     render();
   }
 }

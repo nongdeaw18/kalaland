@@ -26,6 +26,8 @@
   "pityUnexpectedGap": 4,
   "noRepeatWindow": 8,
   "adaptiveStrength": 60,
+  "connectionDriven": true,
+  "connectionWeight": 80,
   "deferMidEvent": true,
   "manualNonce": 0
 }

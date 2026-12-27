@@ -9,6 +9,7 @@ const rtdbOrigin=()=>{
   return u.origin;
  }catch{return ''}
 };
+const rtdbBase=()=>rtdbOrigin()+(FIREBASE.namespace||'');
 const rtdbSaveEnabled=!cloudEnabled && !!rtdbOrigin();
 const endpoint=()=> {
  const u=new URL(FIREBASE.databaseURL);
@@ -64,7 +65,7 @@ async function remote(data){
   return parseConfigPayload(await r.json());
  }
  if(!rtdbSaveEnabled)return;
- const base=rtdbOrigin()+'/gameConfig.json';
+ const base=rtdbBase()+'/gameConfig.json';
  if(data){
   const r=await request(base,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(JSON.stringify(data))});
   online=true;
@@ -82,21 +83,13 @@ function randomGuestName(){
 function prepareLogin(){
  $('user').autocomplete='username';
  $('pass').autocomplete='current-password';
- if(cloudEnabled){
-  $('pass').hidden=false;
-  $('pass').required=true;
- }else if(rtdbSaveEnabled){
-  $('pass').hidden=false;
-  $('pass').required=false;
-  $('pass').minLength=0;
-  $('pass').placeholder='รหัสผ่าน (ไม่บังคับ)';
-  if(!$('user').value.trim())$('user').value=localStorage.getItem('lastPlayer')||randomGuestName();
-  document.querySelector('.hint').textContent='บันทึกออนไลน์ฟรี (Firebase) • ใช้ชื่อเดิมเพื่อเล่นต่อข้ามเครื่องได้';
- }else{
-  $('pass').hidden=true;
-  $('pass').required=false;
-  if(!$('user').value.trim())$('user').value=localStorage.getItem('lastPlayer')||randomGuestName();
-  document.querySelector('.hint').textContent='เล่นในเครื่อง • สุ่มชื่อให้อัตโนมัติ (แก้ชื่อได้) • ไม่ต้องใส่รหัสผ่าน';
+ $('pass').hidden=false;
+ $('pass').required=false;
+ $('pass').minLength=0;
+ $('pass').placeholder='รหัสผ่าน (ไม่บังคับ)';
+ if(!$('user').value.trim()){
+  const last=localStorage.getItem('lastPlayer')||'';
+  if(last)$('user').value=last;
  }
 }
 async function hashPass(pass,salt){
@@ -108,10 +101,10 @@ function rtdbPlayerKey(name){
 }
 function rtdbPlayerURL(name, forceBoard=rtdbUseBoard){
  const k=rtdbPlayerKey(name);
- return rtdbOrigin()+(forceBoard?'/leaderboard/'+k+'/save.json':'/players/'+k+'.json');
+ return rtdbBase()+(forceBoard?'/leaderboard/'+k+'/save.json':'/players/'+k+'.json');
 }
 async function enterRTDB(n,pass){
- const id='DmLocal:'+n.normalize('NFC').toLowerCase();
+ const id='KalalandLocal:'+n.normalize('NFC').toLowerCase();
  key=id+':save';
  const localSaved=JSON.parse(localStorage.getItem(key)||'null');
  try{
@@ -144,7 +137,7 @@ async function enterRTDB(n,pass){
  return localSaved;
 }
 async function localLogin(n,pass){
- const id='DmLocal:'+n.normalize('NFC').toLowerCase(),salt=localStorage.getItem(id+':salt')||crypto.randomUUID();
+ const id='KalalandLocal:'+n.normalize('NFC').toLowerCase(),salt=localStorage.getItem(id+':salt')||crypto.randomUUID();
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
  const hash=Array.from(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:600000},k,256))).join('.');
  const prev=localStorage.getItem(id+':hash');
@@ -206,6 +199,13 @@ async function syncNow(){
     }
     lastSave=sent;
     if(pendingSave===sent)pendingSave='';
+    try{
+     const parsed=JSON.parse(sent);
+     const lbScore=typeof score==='function'?score(parsed):Math.round((Number(parsed?.cash||0)/500)+(Number(parsed?.day||1)*25));
+     const lbTitle=parsed?.pvpTitle||parsed?.pvp?.title||'มือใหม่หัดเดิน';
+     const lbRec={name:rtdbAccount.name,score:lbScore,title:lbTitle,day:Number(parsed?.day||1),updatedAt:Date.now()};
+     fetch(rtdbBase()+'/leaderboard/'+rtdbPlayerKey(rtdbAccount.name)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(lbRec)}).catch(()=>{});
+    }catch{}
    }
    statusCloud('');
   }catch{
@@ -231,9 +231,13 @@ async function syncNow(){
   statusCloud(conflict?'เซฟชนกัน • ดูรายละเอียด':'☁ บันทึกไม่สำเร็จ • แตะลองใหม่');
  }finally{saving=false}
 }
-async function leaveGame(){
+async function confirmLeaveGame(){
  await syncNow();
  if(!pendingSave||await gameConfirm('ยังไม่ได้บันทึกขึ้นคลาวด์ ต้องการออกโดยเก็บสำเนาในเครื่องหรือไม่?'))location.reload();
+}
+function leaveGame(){
+ if(typeof openExitMenu==='function')return openExitMenu();
+ return confirmLeaveGame();
 }
 window.addEventListener('online',syncNow);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncNow()});

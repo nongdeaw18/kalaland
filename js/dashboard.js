@@ -173,7 +173,7 @@ function dash(i) {
         d.lawyers
           .map(
             ([c, n], j) =>
-              f("ระดับ " + (j + 1) + " ฿", "lawyers." + j + ".0", c) +
+              f("ระดับ " + (j + 1) + " KU¥", "lawyers." + j + ".0", c) +
               f("ลดวัน", "lawyers." + j + ".1", n),
           )
           .join(""),
@@ -516,7 +516,7 @@ function testLiveEvent(k){
 function testAllMode(d,box){
  return box('⚡ ทดลองอีเวนต์จริง (ในหน้าเกม)',Object.entries(d.events).map(([k,e])=>button((e[4]?'🚨 ':'✨ ')+e[1],'testLiveEvent(&quot;'+k+'&quot;)')).join(''))+
   box('🔊 ทดลองเสียงทั้งหมด',['tap','coin','alert','siren','lottery'].map(s=>button('▶ '+s,'testSound(&quot;'+s+'&quot;)')).join(''))+
-  box('🎭 ทดลองรูปลักษณ์ & สถานะ',button('🎨 สุ่มลุคตัวละคร','adminStyle()')+button('💰 เพิ่มเงิน +50,000 ฿','if(p){p.cash+=50000;render();dash(24)}')+button('❤️ เติมอดทน 100','if(p){p.energy=100;render();dash(24)}')+button('😫 ลดอดทนเหลือ 5 (ลองซื้อกาแฟ)','if(p){p.energy=5;render();dash(24)}')+button('✨ ลดพลังทั้งหมดเหลือ 20 (ลองบังคับเลือกแย่สุด)','if(p){p.beauty=20;p.energy=20;p.iq=20;p.luck=20;render();dash(24)}'));
+  box('🎭 ทดลองรูปลักษณ์ & สถานะ',button('🎨 สุ่มลุคตัวละคร','adminStyle()')+button('💰 เพิ่มเงิน +50,000 KU¥','if(p){p.cash+=50000;render();dash(24)}')+button('❤️ เติมอดทน 100','if(p){p.energy=100;render();dash(24)}')+button('😫 ลดอดทนเหลือ 5 (ลองซื้อกาแฟ)','if(p){p.energy=5;render();dash(24)}')+button('✨ ลดพลังทั้งหมดเหลือ 20 (ลองบังคับเลือกแย่สุด)','if(p){p.beauty=20;p.energy=20;p.iq=20;p.luck=20;render();dash(24)}'));
 }
 function adminStyle(){
  show('ทดลองรูปลักษณ์','<canvas id="trial" width="480" height="480" style="width:100%"></canvas>'+button('สุ่มลุค','adminStyle()')+button('กลับ','dash(12)'))
@@ -545,7 +545,7 @@ function tryEvent(k){
  if(!e)return
  show(e[1],'<div class="box">'+esc(e[2])+'<p>'+esc(e[3])+'</p></div><div id="trialChoices"></div><p id="trialResult"></p>'+button('กลับไปแก้ไข','dash(2)'))
  const choices=e[6]||[]
- choices.forEach(a=>{let b=document.createElement('button');b.textContent=a[0]+' '+a[1];b.onclick=()=>$('trialResult').textContent='จำลอง • เงิน '+num(p.cash+a[2])+' บาท • เสี่ยง '+clamp(p.risk+a[3])+'%';$('trialChoices').append(b)})
+ choices.forEach(a=>{let b=document.createElement('button');b.textContent=a[0]+' '+a[1];b.onclick=()=>$('trialResult').textContent='จำลอง • เงิน '+num(p.cash+a[2])+' KU¥ • เสี่ยง '+clamp(p.risk+a[3])+'%';$('trialChoices').append(b)})
  if(!choices.length)$('trialResult').textContent='ใช้กติกาเฉพาะของมินิเกม'
 }
 function rule(k){return cfg.rules?.[k]??defaultsDM[k]}

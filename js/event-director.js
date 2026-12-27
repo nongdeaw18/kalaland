@@ -128,6 +128,8 @@
     pityUnexpectedGap: 4,
     noRepeatWindow: 8,
     adaptiveStrength: 60,
+    connectionDriven: true,
+    connectionWeight: 80,
     deferMidEvent: true,
     manualNonce: 0,
   };
@@ -159,6 +161,8 @@
       pityUnexpectedGap: Math.max(1, Math.min(20, Number(src.pityUnexpectedGap ?? 4))),
       noRepeatWindow: Math.max(0, Math.min(40, Number(src.noRepeatWindow ?? 8))),
       adaptiveStrength: Math.max(0, Math.min(100, Number(src.adaptiveStrength ?? 60))),
+      connectionDriven: src.connectionDriven !== false,
+      connectionWeight: Math.max(0, Math.min(100, Number(src.connectionWeight ?? 80))),
       deferMidEvent: src.deferMidEvent !== false,
       manualNonce: Number(src.manualNonce || 0),
     };
@@ -265,11 +269,77 @@
     return fallbackBad ? "bad" : "good";
   }
 
-  function getNormalizedWeights(rawCfg, player, state, effectiveMode) {
+  function extractConnectionProfile(player, gameCfg) {
+    const tracks = new Set();
+    const trackCounts = {};
+    let maxTier = 1;
+    let totalUpgrade = 0;
+    let count = 0;
+    const careers = gameCfg?.careers || [];
+    const lovers = Array.isArray(player?.lovers) ? player.lovers : [];
+    for (const j of lovers) {
+      if (player?.links?.[j]?.away) continue;
+      const c = careers[j] || careers.find((x) => x && (x.id === j || x.numericId === j));
+      const tk = c?.track || c?.category || "";
+      if (tk) {
+        tracks.add(tk);
+        trackCounts[tk] = (trackCounts[tk] || 0) + 1;
+      }
+      const tier = Number(c?.tier || c?.rankTier || 1);
+      if (tier > maxTier) maxTier = tier;
+      totalUpgrade += Math.max(0, Math.min(5, Number(player?.levels?.[j] || 0)));
+      count++;
+    }
+    if (!tracks.size && player?.startTrack) {
+      tracks.add(player.startTrack);
+      trackCounts[player.startTrack] = 1;
+    }
+    let conflictPairs = 0;
+    const counters = gameCfg?.trackCounters || {};
+    const trackList = Array.from(tracks);
+    for (const a of trackList) {
+      for (const b of trackList) {
+        if (a !== b && Array.isArray(counters[a]) && counters[a].includes(b)) {
+          conflictPairs++;
+        }
+      }
+    }
+    return {
+      tracks,
+      trackCounts,
+      count,
+      maxTier,
+      avgUpgrade: count ? totalUpgrade / count : 0,
+      conflictPairs,
+    };
+  }
+
+  function getNormalizedWeights(rawCfg, player, state, effectiveMode, gameCfg) {
     const cfg = normalizeConfig(rawCfg);
     let g = cfg.weights.good;
     let b = cfg.weights.bad;
     let u = cfg.weights.unexpected;
+
+    // Connection-driven modifiers (conflict tracks, upgrade strength)
+    if (cfg.connectionDriven && cfg.connectionWeight > 0) {
+      const cp = extractConnectionProfile(player, gameCfg);
+      const cw = cfg.connectionWeight / 100;
+      if (cp.conflictPairs > 0) {
+        u += Math.round(14 * Math.min(3, cp.conflictPairs) * cw);
+        b += Math.round(8 * Math.min(3, cp.conflictPairs) * cw);
+      }
+      if (cp.count > 0) {
+        if (cp.avgUpgrade >= 3) {
+          g += Math.round(14 * cw);
+        } else if (cp.avgUpgrade <= 1) {
+          b += Math.round(10 * cw);
+        }
+      }
+    }
+    // Same-track Secret Connection boosts good special events
+    if (player?.startTrack && player?.secretConns?.[player.startTrack]) {
+      g += 22;
+    }
 
     // Adaptive Director adjustments
     if (effectiveMode === "adaptive_director" || effectiveMode === "layered_hybrid") {
@@ -407,10 +477,40 @@
       pickedCat = classifyEvent(evMap.get(pickedKey), !!gameCfg?.events?.[pickedKey]?.[4]);
     } else {
       // weighted_pity, adaptive_director, wave_rhythm, layered_hybrid
-      const wNorm = getNormalizedWeights(cfg, player, st, effMode);
+      const wNorm = getNormalizedWeights(cfg, player, st, effMode, gameCfg);
       pickedCat = pickCategory(wNorm.raw, rng, byCat);
       const catPool = byCat[pickedCat]?.length ? byCat[pickedCat] : workingKeys;
-      if (effMode === "layered_hybrid") {
+      if (cfg.connectionDriven && cfg.connectionWeight > 0) {
+        const cp = extractConnectionProfile(player, gameCfg);
+        const cw = cfg.connectionWeight / 100;
+        const scored = catPool.map((k) => {
+          const evObj = evMap.get(k);
+          let w = 1.0;
+          const syn = Array.isArray(evObj?.synergyTracks) ? evObj.synergyTracks : [];
+          const cnt = Array.isArray(evObj?.counterTracks) ? evObj.counterTracks : [];
+          const matchedSyn = syn.filter((t) => cp.tracks.has(t)).length;
+          const matchedCnt = cnt.filter((t) => cp.tracks.has(t)).length;
+          if (matchedSyn > 0 || matchedCnt > 0) {
+            w += (matchedSyn * 3.5 + matchedCnt * 2.5) * cw;
+          } else if (cw >= 0.95) {
+            w = 0.15;
+          }
+          const evLv = Number(evObj?.minLevel || 1);
+          if (evLv <= cp.maxTier + 1) w *= 1.35;
+          else w *= 0.45;
+          return [k, Math.max(0.05, w)];
+        });
+        const totW = scored.reduce((s, [, w]) => s + w, 0);
+        let roll = rng() * totW;
+        pickedKey = scored[scored.length - 1][0];
+        for (const [k, w] of scored) {
+          roll -= w;
+          if (roll <= 0) {
+            pickedKey = k;
+            break;
+          }
+        }
+      } else if (effMode === "layered_hybrid") {
         // Hybrid: Type-A window+salt deck within the chosen category!
         const shuffledCat = seededShuffle(catPool, hashStr(`hyb|${pickedCat}|${wInfo.windowId}|${cfg.manualNonce}|${salt}`));
         pickedKey = shuffledCat[0] || catPool[0];
