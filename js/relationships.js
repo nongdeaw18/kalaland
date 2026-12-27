@@ -88,12 +88,36 @@ function partnerItemBuff(track){
  });
  return bonusPct;
 }
+const AUTH_AMULET_ITEM={id:'auth_amulet',name:'🙏 พระเครื่องโบราณ',price:15000,img:'assets/items/auth_amulet.jpg',desc:'ซื้อครั้งเดียวติดตัว · ปลดล็อกสิทธิ์สุ่มเจอ 7 NPC สายพิเศษทุกสถานที่ + 🎲 ดวง +5'};
 const AUTH_GIFT_ITEMS=[
+ {id:'auth_tactical',name:'🔫 ปืนพกแต่งทอง & แว่นดำ',price:11500,img:'assets/items/auth_tactical.jpg',pvpAtk:5,pvpDef:4,pvpNote:'+5% โอกาสชนะ PvP · กันบ้าน PvP −4%'},
+ {id:'auth_emblem',name:'🎖️ ตรายศและเหรียญอำนาจ',price:12000,img:'assets/items/auth_emblem.jpg',pvpAtk:4,pvpDef:5,pvpNote:'+4% โอกาสชนะ PvP · กันบ้าน PvP −5%'},
  {id:'auth_dossier',name:'📜 แฟ้มรับรองตำแหน่ง',price:9500,img:'assets/items/auth_dossier.jpg',pvpAtk:4,pvpNote:'+4% โอกาสชนะ PvP · ลดเสี่ยงแพ้ศึก −15%'},
  {id:'auth_envelope',name:'💵 ซองเงินใต้โต๊ะ',price:11000,img:'assets/items/auth_envelope.jpg',pvpAtk:5,pvpNote:'+5% โอกาสชนะ PvP · ลดค่าปรับแพ้ศึก −15%'},
  {id:'auth_vipcard',name:'🎫 บัตรเชิญเลานจ์ VIP',price:8500,img:'assets/items/auth_vipcard.jpg',pvpAtk:4,pvpNote:'+4% โอกาสชนะ PvP · แย่ง K$ เพิ่ม +12%'},
- {id:'auth_emblem',name:'🎖️ ตรายศและเหรียญอำนาจ',price:12000,img:'assets/items/auth_emblem.jpg',pvpAtk:4,pvpDef:5,pvpNote:'+4% โอกาสชนะ PvP · กันบ้าน PvP −5%'}
+ {id:'auth_rooster',name:'🐓 ไก่ชนแชมป์เปี้ยน',price:13000,img:'assets/items/auth_rooster.jpg',pvpAtk:5,pvpNote:'+5% โอกาสชนะ PvP · แต้ม PvP +15%'},
+ {id:'auth_lukkrok',name:'👻 ลูกกรอกศักดิ์สิทธิ์',price:14000,img:'assets/items/auth_lukkrok.jpg',pvpAtk:6,pvpNote:'+6% โอกาสชนะ PvP · เสริมดวงพลิกศึก'},
+ {id:'auth_livestream',name:'🎥 อุปกรณ์ไลฟ์สด',price:12500,img:'assets/items/auth_livestream.jpg',pvpAtk:5,pvpNote:'+5% โอกาสชนะ PvP · เพิ่มรายได้สื่อ/OF +15%'}
 ];
+const AUTH_REQ_MAP={
+ 851:{sig:'auth_tactical',pool:['auth_envelope','auth_dossier','auth_rooster']},
+ 852:{sig:'auth_emblem',pool:['auth_dossier','auth_envelope','auth_rooster']},
+ 853:{sig:'auth_dossier',pool:['auth_envelope','auth_vipcard','auth_livestream']},
+ 854:{sig:'auth_envelope',pool:['auth_dossier','auth_emblem','auth_vipcard']},
+ 855:{sig:'auth_rooster',pool:['auth_envelope','auth_emblem','auth_vipcard']},
+ 856:{sig:'auth_lukkrok',pool:['auth_rooster','auth_envelope','auth_dossier']},
+ 857:{sig:'auth_livestream',pool:['auth_vipcard','auth_envelope','auth_dossier']}
+};
+function buyAncientAmulet(){
+ if(catchUp())return render();
+ if(p.done||p.ev==='jail'||p.hasAncientAmulet)return;
+ if(p.cash<AUTH_AMULET_ITEM.price)return gameNotice('💰 เงินสด K$ ไม่พอ (ต้องใช้ '+num(AUTH_AMULET_ITEM.price)+' K$)');
+ p.cash-=AUTH_AMULET_ITEM.price;
+ p.hasAncientAmulet=true;
+ p.luck=clamp((p.luck||0)+5);
+ p.note='🙏 บูชาพระเครื่องโบราณแล้ว! ปลดล็อกสุ่มเจอ 7 NPC สายพิเศษทุกสถานที่ (🎲 +5)';
+ sound('coin');save();render();openAuthorityGiftShop();
+}
 function getAuthGiftItem(id){return AUTH_GIFT_ITEMS.find(x=>x.id===id)||AUTH_GIFT_ITEMS[0];}
 function authGiftCount(id){return Math.max(0,Number(p?.authGifts?.[id]||0));}
 function buyAuthorityGift(id){
@@ -108,9 +132,13 @@ function buyAuthorityGift(id){
 }
 function openAuthorityGiftShop(){
  if(p.done||p.ev==='jail')return;
+ const hasAm=!!p.hasAncientAmulet;
+ const amCard='<button type="button" class="pvpFloatBubble '+(hasAm?'buffBubble':'actionBubble')+'" style="width:100%;margin-bottom:8px;" onclick="buyAncientAmulet()" '+(hasAm||p.cash<AUTH_AMULET_ITEM.price?'disabled':'')+'>'+
+  '<img src="'+esc(AUTH_AMULET_ITEM.img)+'" alt="">'+
+  '<span><b>'+esc(AUTH_AMULET_ITEM.name)+(hasAm?' ✅ มีแล้ว':'')+'</b><small>'+esc(AUTH_AMULET_ITEM.desc)+'</small><em>'+(hasAm?'ปลดล็อก 7 NPC พิเศษแล้ว':num(AUTH_AMULET_ITEM.price)+' K$')+'</em></span></button>';
  const pending=(p.lovers||[]).filter(j=>isSpecialAuthority(career(j))&&p.links?.[j]&&!p.links[j].giftVerified);
  const pendingHtml=pending.length
-  ? '<div class="pvpInfoCard" style="margin-bottom:8px;border-color:rgba(253,224,71,.65);"><strong style="color:#fde68a;">⏳ รายการที่สายอำนาจขอไว้ (ต้องซื้อก่อนพักผ่อนข้ามวัน):</strong>'+
+  ? '<div class="pvpInfoCard" style="margin-bottom:8px;border-color:rgba(253,224,71,.65);"><strong style="color:#fde68a;">⏳ รายการที่สายพิเศษขอไว้ (ต้องซื้อก่อนพักผ่อนข้ามวัน):</strong>'+
     pending.map(j=>{
      const l=p.links[j], reqs=l.reqGifts||[];
      const reqTxt=reqs.map(rid=>{const gi=getAuthGiftItem(rid);return gi.name+(authGiftCount(rid)>0?' ✅':' ❌');}).join(' + ');
@@ -120,16 +148,17 @@ function openAuthorityGiftShop(){
  const cards=AUTH_GIFT_ITEMS.map((it,idx)=>{
   const cnt=authGiftCount(it.id);
   const dis=p.cash<it.price;
-  return '<button type="button" class="pvpFloatBubble '+(cnt>0?'buffBubble':'actionBubble')+'" style="animation-delay:'+(idx*0.14).toFixed(2)+'s" onclick="buyAuthorityGift(\''+it.id+'\')" '+(dis?'disabled':'')+'>'+
+  return '<button type="button" class="pvpFloatBubble '+(cnt>0?'buffBubble':'actionBubble')+'" style="animation-delay:'+(idx*0.1).toFixed(2)+'s" onclick="buyAuthorityGift(\''+it.id+'\')" '+(dis?'disabled':'')+'>'+
    '<img src="'+esc(it.img)+'" alt="">'+
    '<span><b>'+esc(it.name)+(cnt>0?' (มี '+cnt+')':'')+'</b><small>'+esc(it.pvpNote)+'</small><em>'+num(it.price)+' K$</em></span></button>';
  }).join('');
  show(
-  '🎖️ ของกำนัลสายอำนาจ',
+  '🎖️ ของกำนัลสายพิเศษ & พระเครื่อง',
   '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(10,16,34,.52),rgba(8,12,26,.94)),url(\'assets/pvp/room_gov_state.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(253,224,71,.45);">'+
-   '<div class="pvpInfoCard" style="margin-bottom:8px;"><strong>🎖️ ของกำนัล 4 ชิ้น (ใช้คบ 4 สายอำนาจ & บัฟ PvP)</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px;">• ใช้ส่งมอบ 2 ชิ้นตามที่ NPC สายอำนาจขอ (ใช้หมดต่อ 1 คนเมื่อข้ามวัน)<br>• หากพกติดตัวไว้จะช่วยเพิ่มบัฟในโหมด PvP ทันที!</div></div>'+
+   '<div class="pvpSectionLbl" style="margin:2px 0 6px;">🙏 เงื่อนไขปลดล็อกสุ่ม 7 NPC พิเศษ (ต้องซื้อก่อน)</div>'+
+   amCard+
    pendingHtml+
-   '<div class="pvpSectionLbl" style="margin:6px 0;">🔵 เลือกซื้อของกำนัล (4 ชิ้น)</div>'+
+   '<div class="pvpSectionLbl" style="margin:6px 0;">🔵 ของกำนัลประจำสาย & บัฟ PvP (8 ชิ้น)</div>'+
    '<div class="pvpBubbleGrid">'+cards+'</div>'+
   '</div>'
  );
@@ -161,7 +190,7 @@ function openAuthorityRequestModal(j){
  );
 }
 function isSpecialAuthority(c){
- return !!c&&(!!c.specialAuthority||[851,852,853,854].includes(Number(c.id)));
+ return !!c&&(!!c.specialAuthority||[851,852,853,854,855,856,857].includes(Number(c.id)));
 }
 function specialAuthorityLinks(){
  return (p?.lovers||[]).map(j=>{
@@ -173,8 +202,8 @@ function specialAuthorityLinks(){
 function specialAuthorityPvpDefense(){
  const list=specialAuthorityLinks();
  const fromAuth=list.length?list.reduce((s,x)=>s+Math.max(1,x.lv)*4,0):0;
- const fromEmblem=authGiftCount('auth_emblem')>0?5:0;
- return Math.min(25,fromAuth+fromEmblem);
+ const fromItems=(authGiftCount('auth_emblem')>0?5:0)+(authGiftCount('auth_tactical')>0?4:0);
+ return Math.min(25,fromAuth+fromItems);
 }
 function hasDarkPartner(){
  return (p?.lovers||[]).some(j=>{
@@ -389,19 +418,31 @@ function partnerDay(){
   delta[3]+=synHoldBonus;
  }
  const authList=specialAuthorityLinks();
- if(authList.length){
+ if(authList.length>=5){
+  const cashLoss=Math.min(Math.max(0,p.cash||0),Math.max(25000,Math.round((p.cash||0)*0.30)));
+  p.cash=Math.max(0,(p.cash||0)-cashLoss);
+  p.gloryPenalty=Math.min(40,Number(p.gloryPenalty||0)+15);
+  const shuffled=[...authList].sort(()=>Math.random()-0.5);
+  const toDrop=shuffled.slice(2);
+  const lostNames=toDrop.map(x=>x.l.name+' ('+x.c.name+')');
+  toDrop.forEach(x=>removePartner(x.j));
+  p.authFalloutPopup={lostNames,cashLoss};
+  p.note=(p.note?p.note+' · ':'')+'💥 5 สายพิเศษทะเลาะแตกหัก! เสีย −'+num(cashLoss)+' K$ · 💎 −15% · เหลือแค่ 2 คน!';
+ }
+ const authNow=specialAuthorityLinks();
+ if(authNow.length){
   let eDrain=0;
-  for(const a of authList){
+  for(const a of authNow){
    eDrain+=(a.isLover?6:3);
-   delta[2]+=(a.isLover?3:2);
-   delta[3]+=(a.isLover?4:2);
+   delta[2]+=(a.c.id===856?6:(a.isLover?3:2));
+   delta[3]+=(a.c.id===857?6:(a.isLover?4:2));
   }
   delta[0]-=Math.min(12,eDrain);
-  const loverAuthCount=authList.filter(a=>a.isLover).length;
+  const loverAuthCount=authNow.filter(a=>a.isLover).length;
   const corrCooldown=!p.lastCorruptionDay||(p.day-p.lastCorruptionDay>=3);
-  const corrChance=Math.min(45,authList.length*10+(loverAuthCount>=2?15:0));
-  if(corrCooldown&&rand(100)<corrChance){
-   const target=authList[rand(authList.length)];
+  const corrChance=Math.min(45,authNow.length*10+(loverAuthCount>=2?15:0));
+  if(!p.authFalloutPopup&&corrCooldown&&rand(100)<corrChance){
+   const target=authNow[rand(authNow.length)];
    const tLv=target.lv;
    const cost=(tLv<=2&&(p.day||1)<30)?(30000+tLv*15000):(100000+Math.max(0,tLv-2)*16000);
    p.lastCorruptionDay=p.day;
@@ -447,11 +488,13 @@ function rollNPC(slot){
  let list=[...pool]
  const old=r.cards[slot]
  if(list.length>1)list=list.filter(c=>c.id!==old?.id)
- const specialAuthPool=(cfg.careers||[]).filter(c=>c&&c.enabled&&isSpecialAuthority(c)&&c.id!==old?.id);
- const rollSpecialAuth=specialAuthPool.length&&rand(100)<12;
+ const specialAuthPool=p.hasAncientAmulet?(cfg.careers||[]).filter(c=>c&&c.enabled&&isSpecialAuthority(c)&&c.id!==old?.id):[];
+ const rollSpecialAuth=specialAuthPool.length&&rand(100)<14;
  const trackPull=typeof partnerTrackCounts==='function'?partnerTrackCounts():{}
  const acadBonus=academicPull()
- const weightedList=list.flatMap(c=>Array(1+Math.min(3,p.venueTracks?.[c.track]||0)+(trackPull[c.track]||0)*2+(c.track===circles[3]?acadBonus:0)).fill(c))
+ const normalList=list.filter(c=>!isSpecialAuthority(c));
+ const baseList=normalList.length?normalList:list;
+ const weightedList=baseList.flatMap(c=>Array(1+Math.min(3,p.venueTracks?.[c.track]||0)+(trackPull[c.track]||0)*2+(c.track===circles[3]?acadBonus:0)).fill(c))
  const c=rollSpecialAuth?specialAuthPool[rand(specialAuthPool.length)]:weightedList[rand(weightedList.length)]
  let id=c.id+100
  while(p.lovers.includes(id))id+=1000
@@ -525,9 +568,10 @@ function bindNPC(slot,kind){
  p.lovers.push(a.j);p.links[a.j]={slot,kind,name:a.name,gender:a.gender||'male',avatar:a.avatar||'',start:p.day,place:p.venue}
  const cObj=career(a.j);
  if(isSpecialAuthority(cObj)){
-  const pool=[...AUTH_GIFT_ITEMS];
-  const pick1=pool.splice(rand(pool.length),1)[0].id;
-  const pick2=pool.splice(rand(pool.length),1)[0].id;
+  const rule=AUTH_REQ_MAP[cObj.id];
+  const pick1=rule?rule.sig:AUTH_GIFT_ITEMS[0].id;
+  const subPool=rule?rule.pool:AUTH_GIFT_ITEMS.map(x=>x.id).filter(x=>x!==pick1);
+  const pick2=subPool[rand(subPool.length)];
   p.links[a.j].reqGifts=[pick1,pick2];
   p.links[a.j].giftVerified=false;
   p.links[a.j].giftDueDay=p.day+1;

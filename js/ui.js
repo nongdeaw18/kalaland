@@ -806,6 +806,25 @@ function clearDebtWithConnection(){
   modal.close();
   render();
 }
+function openAuthorityFalloutModal(lostNames, cashLoss){
+  if (!p || p.done) return;
+  show(
+    "💥 5 สายพิเศษแตกหักทะเลาะกันเอง!",
+    '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(40,8,12,.62),rgba(8,12,26,.95)),url(\'assets/pvp/room_grey_under.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:12px;border:2px solid #f87171;">' +
+      '<div class="pvpInfoCard" style="margin-bottom:10px;border-color:rgba(248,113,113,.6);">' +
+        '<strong style="color:#fca5a5;font-size:15px;">🔥 ศึกชิงอำนาจกลางวง! เหลือรอดแค่ 2 คน</strong>' +
+        '<div style="font-size:12.5px;color:#f1f5f9;margin-top:6px;line-height:1.55;">' +
+          'การเลี้ยงสายพิเศษพร้อมกันครบ 5 คนทำให้ผลประโยชน์ชนกันอย่างรุนแรง!<br>' +
+          '• <b>💸 เสียเงินสดเคลียร์เรื่อง:</b> <span style="color:#f87171;">−' + num(cashLoss) + ' K$</span><br>' +
+          '• <b>💎 เสียความรุ่งเรือง/มั่งคั่ง:</b> <span style="color:#f87171;">−15%</span><br>' +
+          '• <b>💔 แยกย้ายหายไป (' + lostNames.length + ' คน):</b> ' + esc(lostNames.join(", ")) + '<br>' +
+          '• <b>🛡️ คงเหลือในช่อง Connection:</b> เหลือเพียง <b>2 คน</b>' +
+        '</div>' +
+      '</div>' +
+      button("รับทราบและจัดทัพใหม่", "modal.close();render()", false, "danger") +
+    '</div>'
+  );
+}
 function openCorruptionCaseModal(j, cost){
   if (!p || p.done || !p.lovers?.includes(j)) return;
   const l = p.links?.[j], c = career(j);
@@ -1191,6 +1210,9 @@ function buildKalalandConfig(tracksArr, careersArr, eventsArr, adminBg = "", pla
     { id: 852, numericId: 852, rawId: "vip_military", name: "🎖️ นายทหารสายคุมพื้นที่", track: "gov_state", trackLogo: "🛡️", tier: 4, age: 32, danger: 4, income: { lover: 1900, fling: 1200 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_military.jpg", photo: "assets/npcs/vip_military.jpg", portrait: "" },
     { id: 853, numericId: 853, rawId: "vip_lawyer", name: "⚖️ ทนายความมือทอง", track: "gov_state", trackLogo: "🛡️", tier: 4, age: 31, danger: 3, income: { lover: 1950, fling: 1200 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_lawyer.jpg", photo: "assets/npcs/vip_lawyer.jpg", portrait: "" },
     { id: 854, numericId: 854, rawId: "vip_official", name: "🏛️ เจ้าหน้าที่รัฐระดับสูง", track: "gov_state", trackLogo: "🛡️", tier: 5, age: 44, danger: 5, income: { lover: 2100, fling: 1300 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_official.jpg", photo: "assets/npcs/vip_official.jpg", portrait: "" },
+    { id: 855, numericId: 855, rawId: "vip_mp", name: "🎩 ส.ส.ท้องถิ่น", track: "gov_state", trackLogo: "🛡️", tier: 5, age: 46, danger: 5, income: { lover: 2150, fling: 1350 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_mp.jpg", photo: "assets/npcs/vip_mp.jpg", portrait: "" },
+    { id: 856, numericId: 856, rawId: "vip_hermit", name: "🔮 ฤาษีจอมขมังเวทย์", track: "faith", trackLogo: "🃏", tier: 5, age: 58, danger: 4, income: { lover: 2050, fling: 1250 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_hermit.jpg", photo: "assets/npcs/vip_hermit.jpg", portrait: "" },
+    { id: 857, numericId: 857, rawId: "vip_director", name: "🎬 ผู้กำกับหนัง", track: "media_trend", trackLogo: "📷", tier: 5, age: 52, danger: 4, income: { lover: 2100, fling: 1300 }, grey: false, enabled: true, specialAuthority: true, avatarImage: "assets/npcs/vip_director.jpg", photo: "assets/npcs/vip_director.jpg", portrait: "" },
   ];
   specialAuthorityCareers.forEach((sc) => {
     if (!normalizedCareers.some((x) => x.id === sc.id)) normalizedCareers.push(sc);

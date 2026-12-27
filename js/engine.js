@@ -593,6 +593,11 @@ function advance(awake = false, locked = false) {
     p.ofForgottenCutscene = true;
   }
   if (typeof maybeScheduleLifeEventOnAdvance === "function") maybeScheduleLifeEventOnAdvance();
+  if (!locked && p.authFalloutPopup && typeof openAuthorityFalloutModal === "function") {
+    const fp = p.authFalloutPopup;
+    delete p.authFalloutPopup;
+    setTimeout(() => openAuthorityFalloutModal(fp.lostNames, fp.cashLoss), 620);
+  }
   if (!locked && p.corruptionPopup && typeof openCorruptionCaseModal === "function") {
     const cp = p.corruptionPopup;
     delete p.corruptionPopup;

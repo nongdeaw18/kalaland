@@ -491,14 +491,18 @@ const duels = (() => {
     if (helpers.some((h) => h.id === "shop_bodyguard")) chance += 6;
     if (helpers.some((h) => h.id === "shop_lawyer") && action.id === "lawsuit") chance += 5;
 
-    // Held Authority Gift Items PvP Attack Buffs (up to +14%)
+    // Held Authority Gift Items PvP Attack Buffs (up to +18%)
     const ag = p?.authGifts || {};
     let giftAtk = 0;
+    if (ag.auth_tactical > 0) giftAtk += 5;
     if (ag.auth_dossier > 0) giftAtk += 4;
     if (ag.auth_envelope > 0) giftAtk += 5;
     if (ag.auth_vipcard > 0) giftAtk += 4;
     if (ag.auth_emblem > 0) giftAtk += 4;
-    if (giftAtk > 0) chance += Math.min(14, giftAtk);
+    if (ag.auth_rooster > 0) giftAtk += 5;
+    if (ag.auth_lukkrok > 0) giftAtk += 6;
+    if (ag.auth_livestream > 0) giftAtk += 5;
+    if (giftAtk > 0) chance += Math.min(18, giftAtk);
 
     // Rival Defense Buffs (including +0..+5 defense upgrade levels!)
     const rvDefs = (rival.defBuffs || []).map((id) => PVP_BUFFS.find((b) => b.id === id)).filter(Boolean);
@@ -507,12 +511,24 @@ const duels = (() => {
       chance -= Math.round(((d.defBonus || 10) + dfLv * 3) * 0.85);
     }
     if (rival.authDefPct > 0) {
-      chance -= Math.min(20, Number(rival.authDefPct || 0));
+      chance -= Math.min(25, Number(rival.authDefPct || 0));
+    }
+
+    // Special Authority NPC PvP Attack Combo: >= 2 verified gives +20% each; 5 = 100% guaranteed!
+    const myAuthCount = typeof specialAuthorityLinks === "function" ? specialAuthorityLinks().length : 0;
+    let authComboNote = "";
+    if (myAuthCount >= 5) {
+      chance = 100;
+      authComboNote = "🔥 คอมโบ 5 สายพิเศษ: สำเร็จ 100%! (เตือน: พรุ่งนี้จะทะเลาะแตกหักเหลือ 2 คน)";
+    } else if (myAuthCount >= 2) {
+      const bonus = myAuthCount * 20;
+      chance += bonus;
+      authComboNote = "🛡️ คอมโบ " + myAuthCount + " สายพิเศษ (+" + bonus + "%)";
     }
 
     return {
-      chance: Math.max(8, Math.min(94, Math.round(chance))),
-      counterNote,
+      chance: myAuthCount >= 5 ? 100 : Math.max(8, Math.min(96, Math.round(chance))),
+      counterNote: [counterNote, authComboNote].filter(Boolean).join(" · "),
       hired,
       rvDefs,
       helpers,
@@ -575,10 +591,10 @@ const duels = (() => {
           defBuffs: Array.isArray(d.pvp?.defBuffs) ? d.pvp.defBuffs : [],
           defLevels: (d.pvp?.defLevels && typeof d.pvp.defLevels === "object") ? d.pvp.defLevels : {},
           authDefPct: Math.min(25, (Array.isArray(d.lovers) ? d.lovers : []).reduce((s, lid) => {
-            if (![951, 952, 953, 954].includes(Number(lid) % 1000)) return s;
+            if (![951, 952, 953, 954, 955, 956, 957].includes(Number(lid) % 1000)) return s;
             if (d.links?.[lid]?.away || !d.links?.[lid]?.giftVerified) return s;
             return s + Math.max(1, Math.min(5, Number(d.levels?.[lid] || 0))) * 4;
-          }, 0) + (Number(d.authGifts?.auth_emblem || 0) > 0 ? 5 : 0)),
+          }, 0) + (Number(d.authGifts?.auth_emblem || 0) > 0 ? 5 : 0) + (Number(d.authGifts?.auth_tactical || 0) > 0 ? 4 : 0)),
           shieldUntil: Number(d.pvpShieldUntil || 0),
           businesses: bizObjs,
         });
@@ -898,7 +914,7 @@ const duels = (() => {
 
   function previewAction(actionId) {
     _selectedActionId = actionId;
-    if (actionId && actionId !== "_direct") _rivalStep = 3;
+    if (actionId && actionId !== "_direct") _rivalStep = 4;
     renderRivalRoom();
   }
 
@@ -1022,20 +1038,30 @@ const duels = (() => {
           <div class="pvpRivalRow">
             <img class="pvpRivalAv" src="${esc(rv.avatar)}" alt="">
             <div style="flex:1;min-width:0;">
-              <strong>1. เลือกกิจการเป้าหมาย</strong>
+              <strong>ขั้นตอน 1/4 · เลือกกิจการเป้าหมาย</strong>
               <div class="pvpBizList">${bizCards}</div>
             </div>
           </div>
         </div>
-        <div class="pvpSectionLbl">💰 ซื้อตรง & โชคชะตานำพา</div>
+        <div class="pvpSectionLbl">💰 ซื้อตรง & โชคชะตานำพา (ข้ามการสู้)</div>
         <div class="pvpBubbleGrid">${dealRowHtml}</div>
-        <div class="pvpSectionLbl">🟡 2. เลือกตัวช่วยเสริมศึก (0–2 ตัว · เลือกแล้ว ${_hiredBuffs.length}/2)</div>
-        <div class="pvpBubbleGrid buffsRow">${buffRowHtml}</div>
         <div class="pvpConfirmBtns" style="margin-top:8px;">
           <button type="button" onclick="duels.renderMap()">‹ กลับแผนที่</button>
-          <button type="button" class="gold" onclick="duels.setRivalStep(2)">ถัดไป: เลือกแผนบุก ›</button>
+          <button type="button" class="gold" onclick="duels.setRivalStep(2)">ถัดไป: ตัวช่วยเสริมศึก ›</button>
         </div>`;
     } else if (_rivalStep === 2) {
+      stepBodyHtml = `
+        <div class="pvpInfoCard">
+          <strong>🎯 เป้าหมาย: ${esc(targetBiz.name)} Lv.${targetBiz.level}</strong>
+          <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">ขั้นตอน 2/4 · เลือกตัวช่วยเสริมศึก 0–2 ตัว (เลือกแล้ว ${_hiredBuffs.length}/2)</div>
+        </div>
+        <div class="pvpSectionLbl">🟡 เลือกตัวช่วยเสริมศึก (${_hiredBuffs.length}/2)</div>
+        <div class="pvpBubbleGrid buffsRow">${buffRowHtml}</div>
+        <div class="pvpConfirmBtns" style="margin-top:8px;">
+          <button type="button" onclick="duels.setRivalStep(1)">‹ เลือกกิจการ</button>
+          <button type="button" class="gold" onclick="duels.setRivalStep(3)">ถัดไป: เลือกแผนบุก ›</button>
+        </div>`;
+    } else if (_rivalStep === 3) {
       const hiredBadges = _hiredBuffs.map((id) => PVP_BUFFS.find((x) => x.id === id)).filter(Boolean)
         .map((b) => `<span class="pvpMiniHelper"><img src="${esc(b.icon)}" alt="">${esc(b.name)} (+${b.atkBonus}%)</span>`).join("")
         || '<span class="pvpChip muted">ไม่ได้เลือกตัวช่วยเสริม (บุกเดี่ยว)</span>';
@@ -1044,10 +1070,10 @@ const duels = (() => {
           <div><strong>🎯 เป้าหมาย: ${esc(targetBiz.name)} Lv.${targetBiz.level}</strong></div>
           <div class="pvpChipRow" style="margin-top:6px;">${hiredBadges}</div>
         </div>
-        <div class="pvpSectionLbl">🔵 3. เลือกแผนปฏิบัติการ (7 แผน) เพื่อดูเปอร์เซ็นต์รวมก่อนยึด</div>
+        <div class="pvpSectionLbl">🔵 ขั้นตอน 3/4 · เลือกแผนปฏิบัติการ (7 แผน)</div>
         <div class="pvpBubbleGrid actionsRow">${actionBubblesHtml}</div>
         <div class="pvpConfirmBtns" style="margin-top:8px;">
-          <button type="button" onclick="duels.setRivalStep(1)">‹ แก้ตัวช่วยเสริม</button>
+          <button type="button" onclick="duels.setRivalStep(2)">‹ แก้ตัวช่วยเสริม</button>
           <button type="button" onclick="duels.renderMap()">🗺️ กลับแผนที่</button>
         </div>`;
     } else {
@@ -1061,7 +1087,7 @@ const duels = (() => {
         : '<span class="pvpChip muted">ไม่มีตัวช่วยเสริม</span>';
       stepBodyHtml = `
         <div class="pvpInfoCard" style="text-align:center;border-color:#fde047;">
-          <div style="font-size:12px;color:#cbd5e1;">โอกาสยึดกิจการรวม (แผน + ตัวช่วยเสริม)</div>
+          <div style="font-size:12px;color:#cbd5e1;">ขั้นตอน 4/4 · โอกาสยึดกิจการรวม</div>
           <div style="font-size:38px;font-weight:900;line-height:1.15;color:${ev.chance >= 55 ? "#4ade80" : ev.chance >= 38 ? "#fde047" : "#f87171"};">${ev.chance}%</div>
           <div style="font-size:11.5px;color:#94a3b8;">รวมโบนัสจากตัวช่วยเสริม +${buffSumPct}%${ev.counterNote ? " · " + ev.counterNote : ""}</div>
         </div>
@@ -1084,7 +1110,7 @@ const duels = (() => {
           </div>
         </div>
         <div class="pvpConfirmBtns" style="margin-top:8px;">
-          <button type="button" onclick="duels.setRivalStep(2)">‹ เปลี่ยนแผน</button>
+          <button type="button" onclick="duels.setRivalStep(3)">‹ เปลี่ยนแผน</button>
           <button type="button" class="gold" onclick="duels.launchTakeover('${ac.id}')" ${canAfford ? "" : "disabled"}>⚔ ยึดกิจการเลย!</button>
         </div>`;
     }
