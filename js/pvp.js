@@ -264,9 +264,13 @@ const duels = (() => {
     },
   ];
 
-  // Hidden Lv.1–100+ PvP Title Progression (never shown as a spoiler table)
+  // Hidden Lv.1–100+ PvP Title Progression (Good, Bad, and 7 Style Paths)
   const HIDDEN_PVP_TITLES = {
-    loser: ["โจรกระจอก", "มือใหม่ตกม้าตาย", "หมูสนามประจำซอย", "ผู้ต้องหาประจำเขต", "เป้าหมายยอดนิยม", "ตำนานผู้รอดชีวิต"],
+    loser: ["โจรกระจอก", "มือใหม่ตกม้าตาย", "หมูสนามประจำซอย", "กระสอบทรายวีไอพี", "เป้าหมายยอดนิยม", "ตำนานผู้โดนรุมแต่ไม่ตาย"],
+    saint: ["ผู้ใฝ่รู้หน้าใหม่", "สุภาพชนแห่งกะลาแลนด์", "ปัญญาชนผู้ทรงเกียรติ", "ผู้พิทักษ์ความมั่งคั่ง", "รัฐบุรุษไร้รอยด่าง", "ตำนานผู้บริสุทธิ์แห่งกะลาแลนด์"],
+    tycoon: ["เศรษฐีป้ายแดง", "นักลงทุนดาวรุ่ง", "เจ้าสัวร้อยล้าน", "มหาเศรษฐีผู้กุมตลาด", "ราชันย์เศรษฐกิจ", "จักรพรรดิกะลาแลนด์"],
+    criminal: ["ขาประจำโรงพัก", "นักโทษหน้าคุ้น", "อาชญากรตัวเป้ง", "จอมแหกคุก", "วายร้ายค่าหัวสูง", "จอมมารไร้กฎหมาย"],
+    debtor: ["คนล้มไม่เลิก", "หนี้นอกระบบตัวพ่อ", "จอมปลอมบัตร ปชช.", "วิญญาณล้มละลาย", "เจ้าพ่อชักดาบ", "อมตะแห่งการล้มแล้วลุก"],
     seduce: ["นักหว่านเสน่ห์มือใหม่", "นางพญาห้องลับ", "จอมลวงใจวีไอพี", "เสน่ห์พิฆาต", "ราชินีกลืนกิจการ", "จักรพรรดิเสน่หาครองเมือง"],
     mole: ["มือแงะข้อมูลข้างถนน", "สายข่าวเงา", "นักเจาะระบบลับ", "จอมบงการเงา", "สถาปนิกเงามืด", "ปรมาจารย์หนอนบ่อนไส้"],
     blackmail: ["นักแฉขาจร", "มือเก็บภาพลับ", "เจ้าพ่อคลังคลิป", "เจ้าพ่อแฉทะลุจอ", "ผู้กุมความลับทั้งเมือง", "ราชันย์แบล็กเมล์ไร้เงา"],
@@ -309,12 +313,27 @@ const duels = (() => {
     const lv = Math.max(1, Number(st.level || 1));
     const tierIdx = lv >= 100 ? 5 : lv >= 75 ? 4 : lv >= 50 ? 3 : lv >= 25 ? 2 : lv >= 10 ? 1 : 0;
     let bucket = "loser";
-    if (st.wins > 0 && st.wins >= st.losses) {
-      let bestStyle = "eliminate", bestCnt = 0;
+    const studyTier = typeof studyLadderTier === "function" ? studyLadderTier().tier : 0;
+    const myBizCnt = typeof bizState === "function" ? (bizState().owned || []).length : 0;
+    if ((p.rebirthCount || 0) >= 1 || (p.cash || 0) < 0) {
+      bucket = "debtor";
+    } else if ((p.arrests || 0) >= 4 && st.wins <= st.losses) {
+      bucket = "criminal";
+    } else if (st.wins > 0 && st.wins >= st.losses) {
+      let bestStyle = "", bestCnt = 0;
       for (const [k, v] of Object.entries(st.styleCounts || {})) {
         if (v > bestCnt) { bestCnt = v; bestStyle = k; }
       }
-      bucket = HIDDEN_PVP_TITLES[bestStyle] ? bestStyle : "eliminate";
+      if (bestStyle && HIDDEN_PVP_TITLES[bestStyle]) bucket = bestStyle;
+      else if (myBizCnt >= 3 && (p.cash || 0) >= 80000) bucket = "tycoon";
+      else if (studyTier >= 2 && (p.risk || 0) <= 25) bucket = "saint";
+      else bucket = "eliminate";
+    } else if (studyTier >= 2 && (p.risk || 0) <= 20) {
+      bucket = "saint";
+    } else if (myBizCnt >= 2 && (p.cash || 0) >= 50000) {
+      bucket = "tycoon";
+    } else if ((p.arrests || 0) >= 3) {
+      bucket = "criminal";
     }
     const title = HIDDEN_PVP_TITLES[bucket][tierIdx] || "โจรกระจอก";
     st.title = title;
@@ -596,6 +615,7 @@ const duels = (() => {
             return s + Math.max(1, Math.min(5, Number(d.levels?.[lid] || 0))) * 4;
           }, 0) + (Number(d.authGifts?.auth_emblem || 0) > 0 ? 5 : 0) + (Number(d.authGifts?.auth_tactical || 0) > 0 ? 4 : 0)),
           shieldUntil: Number(d.pvpShieldUntil || 0),
+          updatedAt: Number(rec.updatedAt || 0),
           businesses: bizObjs,
         });
         idx++;
@@ -692,15 +712,16 @@ const duels = (() => {
 
   function renderMap() {
     const st = pvpState();
+    computePvpTitle();
     const bots = ensureRivals();
     const myBizCount = typeof bizState === "function" ? (bizState().owned || []).length : 0;
     const nowMs = Date.now();
 
     const q = _mapSearch.toLowerCase();
-    const onlineWithBiz = _onlineRivals.filter((r) => (r.businesses || []).length > 0);
+    const sortedPlayers = [..._onlineRivals].sort((a, b) => (b.businesses?.length || 0) - (a.businesses?.length || 0));
     const onlinePool = q
-      ? _onlineRivals.filter((r) => (r.name || "").toLowerCase().includes(q))
-      : (onlineWithBiz.length ? onlineWithBiz : _onlineRivals);
+      ? sortedPlayers.filter((r) => (r.name || "").toLowerCase().includes(q))
+      : sortedPlayers;
     const botPool = q
       ? bots.filter((r) => (r.name || "").toLowerCase().includes(q))
       : bots;
@@ -719,16 +740,17 @@ const duels = (() => {
       const trIco = typeof trackIconHtml === "function" ? trackIconHtml(rv.track, 18) : "🏢";
       const bizCnt = (rv.businesses || []).length;
       const shieldMin = rv.shieldUntil && rv.shieldUntil > nowMs ? Math.ceil((rv.shieldUntil - nowMs) / 60000) : 0;
-      const isOnline = !!rv.isOnlinePlayer;
+      const isPlayer = !!rv.isOnlinePlayer;
+      const isLiveOnline = isPlayer && rv.updatedAt && (nowMs - rv.updatedAt < 600000);
       const badgeHtml = shieldMin > 0
         ? `<span class="pvpPinShield" title="เกราะกันรุม ${shieldMin} นาที">🛡️${shieldMin}น.</span>`
-        : (isOnline
-          ? '<span class="pvpPinShield onlineBadge" title="ผู้เล่นออนไลน์">🌐</span>'
+        : (isPlayer
+          ? `<span class="pvpPinShield onlineBadge" title="${isLiveOnline ? "ออนไลน์" : "ออฟไลน์ (โจมตีได้)"}">${isLiveOnline ? "🟢" : "🌙"}</span>`
           : (rv.defBuffs?.length ? '<span class="pvpPinShield" title="มีแนวป้องกัน">🛡️</span>' : ''));
       return `
         <button type="button" class="pvpPin ${shieldMin > 0 ? "isShielded" : ""}" style="left:${slot.x}%;top:${slot.y}%" onclick="duels.openRival('${esc(rv.id)}')">
-          <div class="pvpPinAv ${isOnline ? "onlineAv" : ""}"><img src="${esc(rv.avatar)}" alt="">${badgeHtml}</div>
-          <div class="pvpPinTag ${isOnline ? "onlineTag" : ""}"><b>${isOnline ? "🌐 " : ""}${esc(rv.name)}</b><small>${trIco} Lv.${rv.level} · 🏢 ${bizCnt}</small></div>
+          <div class="pvpPinAv ${isPlayer ? "onlineAv" : ""}"><img src="${esc(rv.avatar)}" alt="">${badgeHtml}</div>
+          <div class="pvpPinTag ${isPlayer ? "onlineTag" : ""}"><b>${isPlayer ? (isLiveOnline ? "🟢 " : "🌙 ") : ""}${esc(rv.name)}</b><small>${trIco} Lv.${rv.level} · 🏢 ${bizCnt}</small></div>
         </button>`;
     }).join("");
 
@@ -740,8 +762,8 @@ const duels = (() => {
       <div class="pvpWrap">
         <div class="pvpTopBar">
           <div>
-            <strong>🗺️ แผนที่โลกกะลาแลนด์</strong>
-            <small>👤 ${esc(p.name)} · 🏅 ${esc(st.title)} (Lv.${st.level})</small>
+            <strong>👤 ${esc(p.name)} · 🏅 ${esc(st.title)}</strong>
+            <small>🗺️ แผนที่โลกกะลาแลนด์ · ระดับ PvP Lv.${st.level} (โจมตีผู้เล่นได้ทั้งออนไลน์ & ออฟไลน์)</small>
           </div>
           <button type="button" class="pvpCloseBtn" onclick="duels.close()">× ออก</button>
         </div>
@@ -761,7 +783,7 @@ const duels = (() => {
         <div class="pvpMapStage" style="background-image:url('assets/pvp/pvp_map.jpg')">
           <button type="button" class="pvpPin myCityPin" style="left:${myX}%;top:${myY}%" onclick="duels.openMyCity()">
             <div class="pvpPinAv myAv"><img src="${esc(myAv)}" alt=""><span class="pvpPinShield">${st.defBuffs.length}/4</span></div>
-            <div class="pvpPinTag myTag"><b>🏠 เมืองของเรา (${esc(p.name)})</b><small>🏢 ${myBizCount} กิจการ · 🛡️ ป้องกัน ${st.defBuffs.length}/4</small></div>
+            <div class="pvpPinTag myTag"><b>🏠 ${esc(p.name)} · เมืองของเรา</b><small>🏢 ${myBizCount} กิจการ · 🛡️ ป้องกัน ${st.defBuffs.length}/4</small></div>
           </button>
           ${rivalPins}
         </div>

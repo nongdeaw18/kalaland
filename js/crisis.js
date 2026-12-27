@@ -119,13 +119,21 @@ function check() {
     delete p.civilSuitStart;
     delete p.civilSuitPromptDay;
   }
-  // Energy <= 0 -> Emergency Hospital (No Game Over)
+  // Energy <= 0 -> Emergency Hospital (No Game Over, +2 days, ❤️ 35, lose 1 connection)
   if (p.energy <= 0) {
     const hCost = Math.min(Math.max(0, p.cash || 0), 1500);
     p.cash -= hCost;
     p.day += 2;
     p.energy = 35;
-    p.note = "🏥 อดทนหมด! ถูกหามส่งโรงพยาบาลฉุกเฉิน (+2 วัน · ฟื้น ❤️ 35" + (hCost ? " · ค่ารักษา −" + num(hCost) + " K$" : "") + ")";
+    let lostConnTxt = "";
+    if (Array.isArray(p.lovers) && p.lovers.length > 0) {
+      const dropId = p.lovers[Math.floor(Math.random() * p.lovers.length)];
+      const dropName = p.links?.[dropId]?.name || "คนคุ้นเคย";
+      if (typeof removePartner === "function") removePartner(dropId);
+      else p.lovers = p.lovers.filter((x) => x !== dropId);
+      lostConnTxt = " · 💔 เสีย Connection: " + dropName;
+    }
+    p.note = "🏥 อดทนหมด! ถูกหามส่งโรงพยาบาลฉุกเฉิน (+2 วัน · ฟื้น ❤️ 35" + (hCost ? " · ค่ารักษา −" + num(hCost) + " K$" : "") + lostConnTxt + ")";
   }
   if (p.strikes >= 3) {
     p.strikes = 0;
