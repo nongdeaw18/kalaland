@@ -15,7 +15,7 @@ function careItems(){
  ]
 }
 const CARE_NPCS=['assets/npcs/f_gov_state_2.png','assets/npcs/f_corp_1.png','assets/items/helper_accountant.png','assets/npcs/f_gov_state_4.png','assets/npcs/f_faith_1.png']
-const CARE_DESCS=['ป้องกันความเสี่ยง ใช้ได้ 1 ชิ้น/ครั้ง','ตรวจเช็กอาการเมื่ออยู่ในสถานะรอตรวจ','ลดค่ารักษาครั้งถัดไป 50%','รักษาอาการเจ็บป่วยเข้าสู่ระยะพักฟื้น','หายดีกลับมาทำงานได้ทันที']
+const CARE_DESCS=['ป้องกันเสี่ยง ใช้ได้ 1 ชิ้น/ครั้ง','ตรวจเช็กอาการเมื่ออยู่ในสถานะรอตรวจ','ลดค่ารักษาครั้งถัดไป 50%','รักษาอาการเจ็บป่วยเข้าสู่ระยะพักฟื้น','หายดีกลับมาทำงานได้ทันที']
 function healthShop(){
  const items=careItems()
  const cards=items.map(([name,cost,off],i)=>{
@@ -75,7 +75,7 @@ function nextStory(){
  }
  if(e.exposure?.[0]&&!p.health&&rand(100)<B().healthChance+Math.floor(roughBoost/2))return 'exposure'
  if(!p.rose&&(p.day>=45||p.unlockedVenue>=4)&&(hasRoughPartner()||(p.roughJobs||0)>=2)&&rand(100)<12+roughPartnerCount()*8+Math.min(15,(p.roughJobs||0)*3)){
-  p.rose=p.day;p.note=(p.note?p.note+' · ':'')+'🥀 กุหลาบดำ (จากความเสี่ยงสายลุย/อิทธิพล) • ดูเมนูสุขภาพภายใน 19 วัน'
+  p.rose=p.day;p.note=(p.note?p.note+' · ':'')+'🥀 กุหลาบดำ (จากเสี่ยงสายลุย/อิทธิพล) • ดูเมนูสุขภาพภายใน 19 วัน'
  }
  if(e.faith?.[0]&&hasMystic()&&rand(100)<6)return 'faith'
  return ''
@@ -96,7 +96,7 @@ function storyText(){
   return names.join(' กับ ')+' เจอกันแล้ว! ทางเลือกสุดท้ายอาจจบเกม'
  }
  if(p.ev==='pressure')return p.links[j].name+' • '+pressureText[p.threat]+' • อิทธิพล '+influence(j)+'%'+(p.threat>=4?' ยอมทำตามอาจจบเกม':'')
- if(p.ev==='milestone')return p.links[j].name+' • '+({13:'ยื่นข้อเสนอร่วมเปิดกิจการ',67:'แนะนำทุนเรียนต่อ',53:'ช่วยเตือนเรื่องความเสี่ยง'}[career(j)?.id]||'พร้อมสนับสนุนอนาคตของคุณ')
+ if(p.ev==='milestone')return p.links[j].name+' • '+({13:'ยื่นข้อเสนอร่วมเปิดกิจการ',67:'แนะนำทุนเรียนต่อ',53:'ช่วยเตือนเรื่องเสี่ยง'}[career(j)?.id]||'พร้อมสนับสนุนอนาคตของคุณ')
  if(p.ev==='adultery_suit'){
   const name=p.links?.[j]?.name||'คนรักระดับสูง'
   return name+' ('+(career(j)?.name||'ระดับสูง')+') • ครอบครัวอีกฝ่ายส่งหมายศาลฟ้องชู้และขู่เอาเรื่อง!'
@@ -156,7 +156,7 @@ function validBond(c){
 function bondAdmin(i,d,f,box){
  const b=d.bond,field=(k,l)=>f(l,'bond.'+k,k.split('.').reduce((s,n)=>s[n],b))
  const names=id=>d.careers.find(c=>c.id===id)?.name||'#'+id
- if(i===22)return box('สุ่มและความเสี่ยง',Object.entries({limit:'สิทธิ์ต่อวัน (1–10)',cap:'เพดาน % (0–90)',cross:'ต่อสายเพิ่ม',same:'อาชีพซ้ำ',place:'ที่เดียวกัน'}).map(([k,l])=>field(k,l)).join('')+b.base.slice(2).map((_,n)=>field('base.'+(n+2),'คบ '+(n+2)+' คน')).join(''))+
+ if(i===22)return box('สุ่มและเสี่ยง',Object.entries({limit:'สิทธิ์ต่อวัน (1–10)',cap:'เพดาน % (0–90)',cross:'ต่อสายเพิ่ม',same:'อาชีพซ้ำ',place:'ที่เดียวกัน'}).map(([k,l])=>field(k,l)).join('')+b.base.slice(2).map((_,n)=>field('base.'+(n+2),'คบ '+(n+2)+' คน')).join(''))+
  b.tiers.map((a,k)=>box(['ปกติ','ประจำร้าน','ประจำ 3 วัน'][k]+' • รวม 100%',a.map((v,n)=>field('tiers.'+k+'.'+n,['ระดับเดียวกัน','ต่ำกว่า','สูงกว่า'][n])).join(''))).join('')+
  b.enemies.map(([x,y],n)=>box(names(x)+' × '+names(y),[2,3,4].map((m,k)=>field('enemies.'+n+'.'+m,['ล็อกคนวงในคู่','คนวงในคู่ %','มีเส้นสาย %'][k])).join(''))).join('')+
  b.combos.map(([x,y,title],n)=>box(names(x)+' × '+names(y),field('combos.'+n+'.3',title))).join('')
@@ -210,5 +210,5 @@ function scenario(n){
  if(n===6)healthShop()
 }
 function demoList(){
- show('ทดลองเล่น V17',button('✦ เลือกอีเวนต์ใหม่ 60 เรื่อง','episodeList()',false,'gold')+button('🥀 ทดลองกุหลาบดำ','roseDemo()')+button('📖 สมุดชีวิตและการเรียน','journal()')+'<small>เซฟทดลองแยกจากเกมหลัก • เลือกฉากเพื่อเริ่มใหม่</small>'+['สุ่ม 10 ครั้งที่ชายหาด','ตำรวจ × เด็กแว้น','ความเสี่ยงทางธุรกิจ','ข้อเสนอเสี่ยงสูง','ถูกกดดันให้เปิดบัญชีม้า','คอมโบสายมู','รักษาและพักฟื้น'].map((s,i)=>button(s,'scenario('+i+')',false,i===1?'gold':'')).join('')+button("เข้าเกมหลัก","location.assign(location.href.split('?')[0].split('#')[0])"))
+ show('ทดลองเล่น V17',button('✦ เลือกอีเวนต์ใหม่ 60 เรื่อง','episodeList()',false,'gold')+button('🥀 ทดลองกุหลาบดำ','roseDemo()')+button('📖 สมุดชีวิตและการเรียน','journal()')+'<small>เซฟทดลองแยกจากเกมหลัก • เลือกฉากเพื่อเริ่มใหม่</small>'+['สุ่ม 10 ครั้งที่ชายหาด','ตำรวจ × เด็กแว้น','เสี่ยงทางธุรกิจ','ข้อเสนอเสี่ยงสูง','ถูกกดดันให้เปิดบัญชีม้า','คอมโบสายมู','รักษาและพักฟื้น'].map((s,i)=>button(s,'scenario('+i+')',false,i===1?'gold':'')).join('')+button("เข้าเกมหลัก","location.assign(location.href.split('?')[0].split('#')[0])"))
 }

@@ -187,7 +187,7 @@ function learn(j){
   s.help++;
   changeK(8);
   p.communityWealth=Math.min(35,Number(p.communityWealth||0)+1.5);
-  p.note='🤝 อาสาช่วยชุมชน · 💎 ความมั่งคั่ง +1.5% (สะสม +'+p.communityWealth.toFixed(1)+'%)';
+  p.note='🤝 อาสาช่วยชุมชน · 💎 มั่งคั่ง +1.5% (สะสม +'+p.communityWealth.toFixed(1)+'%)';
   if(s.help===1)plan(49,4);
  }
  else{
@@ -229,7 +229,7 @@ function journal(){
   const [ok,why]=courseRule(i)
   const npcImg=STUDY_NPCS[i%STUDY_NPCS.length]
   const desc=isVol
-   ?'💎 ความมั่งคั่ง +1.5% · ช่วยสังคม'
+   ?'💎 มั่งคั่ง +1.5% · ช่วยสังคม'
    :(ok
     ?('🧠 +'+(i===3?6:4)+(i===5?' · ⚠️ −6%':'')+(dailyTuition[i]?' · รายวัน '+num(dailyTuition[i])+' KU¥':''))
     :('🔒 '+why))
@@ -260,7 +260,7 @@ function journal(){
     '<div style="font-size:12px;color:#cbd5e1;margin-top:4px;line-height:1.45;">'+
      '🧠 ฉลาด <b>'+p.iq+'</b> · เรียนแล้ว <b>'+s.classes+'</b> ครั้ง · ภาษา <b>'+s.lang+'/10</b> · ต่อเนื่อง <b>'+s.streak+'/7</b> วัน'+
      (studyCost?'<br>📚 ค่าเรียนรายวัน '+num(studyCost)+' KU¥/วัน':'')+
-     (p.communityWealth?'<br>🤝 อาสาช่วยชุมชน: 💎 ความมั่งคั่งสะสม <b>+'+Number(p.communityWealth).toFixed(1)+'%</b>':'')+
+     (p.communityWealth?'<br>🤝 อาสาช่วยชุมชน: 💎 มั่งคั่งสะสม <b>+'+Number(p.communityWealth).toFixed(1)+'%</b>':'')+
     '</div>'+
     '<div style="font-size:11.5px;color:#fde68a;margin-top:4px;">'+(doneToday?'✅ วันนี้เรียน/ทำกิจกรรมแล้ว (รอวันพรุ่งนี้)':p.energy<=6?'⚠️ พักเพิ่ม ❤️ ก่อน (ต้องใช้ ❤️ −6)':'เลือกเรียนหรืออาสาได้วันละ 1 กิจกรรม · ❤️ −6')+'</div>'+
    '</div>'+

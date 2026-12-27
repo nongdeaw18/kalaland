@@ -1491,8 +1491,9 @@ async function init() {
     if(isNew){
       if(typeof genderSelectScreen==="function") genderSelectScreen();
       else creator();
-    } else if (typeof triggerDailyNotice === "function") {
-      setTimeout(() => triggerDailyNotice(), 450);
+    } else {
+      if (typeof maybeShowCurrencyNotice === "function") setTimeout(() => maybeShowCurrencyNotice(), 300);
+      if (typeof triggerDailyNotice === "function") setTimeout(() => triggerDailyNotice(), 450);
     }
     if(p.match)duels.open();
     setInterval(tick, 1000);
@@ -1924,7 +1925,7 @@ function calcSeverSecretCost(sc) {
   if (r >= 20) {
     const rAdd = Number(((r / 100) * 0.8).toFixed(2));
     mult *= (1 + rAdd);
-    reasons.push("⚠️ ความเสี่ยงสูง +" + Math.round(rAdd * 100) + "%");
+    reasons.push("⚠️ เสี่ยงสูง +" + Math.round(rAdd * 100) + "%");
   }
   if (sc.isDark) {
     mult *= 2;
@@ -1993,8 +1994,8 @@ function openRepeatPrisonModal(peak, negCash) {
         '<div style="font-size:12.5px;color:#f1f5f9;margin-top:6px;line-height:1.55;">' +
           '• <b>⛓️ จำคุกเพิ่มวัน:</b> +20 วัน (ข้ามมาวันที่ <b>' + p.day + '</b>)<br>' +
           '• <b>💸 ยึดทรัพย์ติดลบ:</b> เงินสดติดลบ <b style="color:#f87171;">' + num(negCash) + ' KU¥</b> (50% จากเงินสูงสุดที่เคยหาได้ ' + num(peak) + ' KU¥)<br>' +
-          '• <b>💎 แช่แข็งความมั่งคั่ง:</b> ค่าความมั่งคั่งไม่ขึ้นเลยเป็นเวลา <b>' + freezeDays + ' วัน</b> (ถึงวันที่ ' + (p.wealthFreezeUntil || p.day + 10) + ')<br>' +
-          '• <b>⚠️ ความเสี่ยงพุ่ง ×2 เท่า:</b> ค่าความเสี่ยงเพิ่มขึ้น 1 เท่าเป็นระยะเวลาอย่างน้อย <b>' + doubleDays + ' วัน</b> (ถึงวันที่ ' + (p.riskDoubleUntil || p.day + 15) + ')' +
+          '• <b>💎 แช่แข็งมั่งคั่ง:</b> ค่ามั่งคั่งไม่ขึ้นเลยเป็นเวลา <b>' + freezeDays + ' วัน</b> (ถึงวันที่ ' + (p.wealthFreezeUntil || p.day + 10) + ')<br>' +
+          '• <b>⚠️ เสี่ยงพุ่ง ×2 เท่า:</b> ค่าเสี่ยงเพิ่มขึ้น 1 เท่าเป็นระยะเวลาอย่างน้อย <b>' + doubleDays + ' วัน</b> (ถึงวันที่ ' + (p.riskDoubleUntil || p.day + 15) + ')' +
         '</div>' +
       '</div>' +
       button("รับทราบโทษและเริ่มสู้ต่อ", "modal.close();render()", false, "danger") +
@@ -2156,5 +2157,22 @@ document.addEventListener("click", (e) => {
   e.stopImmediatePropagation();
   openCardActionConfirm(btn);
 }, true);
+function maybeShowCurrencyNotice() {
+  if (!p || p.done || p.ev === "jail") return;
+  if ((p.day || 1) < 1 || (p.day || 1) > 3) return;
+  if (p.currencyNoticeDay === p.day) return;
+  p.currencyNoticeDay = p.day;
+  if (typeof save === "function") save();
+  if (modal && modal.open) return;
+  show(
+    "💴 แนะนำหน่วยเงินในเกม (วันที่ " + p.day + "/3)",
+    '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(12,18,38,.72),rgba(8,12,26,.94)),url(\'assets/pvp/room_corp.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:14px;border:2px solid #fde047;text-align:center;">' +
+      '<div style="font-size:38px;margin-bottom:6px;">💴</div>' +
+      '<div style="display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(253,224,71,.16);border:1.5px solid #fde047;color:#fde68a;font-size:17px;font-weight:900;margin-bottom:10px;">KU¥ = กาลา ยูไนเต็ด เยน</div>' +
+      '<p style="margin:0 0 12px;font-size:13px;color:#e2e8f0;line-height:1.5;"><b>KU¥</b> คือหน่วยเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเมืองกะลาแลนด์</p>' +
+      button("เข้าใจแล้ว · ลุยต่อเลย!", "modal.close()", false, "gold") +
+    '</div>'
+  );
+}
 ensureDailyNotices();
 init();

@@ -167,9 +167,9 @@ function riskBrokerModal() {
       '<span><b>' + esc(t.name) + '</b><small>⚠️ −' + t.riskDrop + '% · 😈 −' + t.heatDrop + '%</small><em>' + esc(emTxt) + '</em></span></button>';
   }).join("");
   show(
-    "🕶️ นายหน้าเคลียร์ความเสี่ยง",
+    "🕶️ นายหน้าเคลียร์เสี่ยง",
     '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(8,12,26,.48),rgba(8,12,26,.92)),url(\'assets/pvp/room_grey_under.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(253,224,71,.45);">' +
-      '<div class="pvpInfoCard" style="margin-bottom:8px;"><b>🕶️ เคลียร์ความเสี่ยง & ล้างประวัติ</b><br><small>' + esc(statusLine) + ' · ⚠️ ปัจจุบัน ' + p.risk + '% · 😈 ' + (bizState().heat || 0) + '%</small></div>' +
+      '<div class="pvpInfoCard" style="margin-bottom:8px;"><b>🕶️ เคลียร์เสี่ยง & ล้างประวัติ</b><br><small>' + esc(statusLine) + ' · ⚠️ ปัจจุบัน ' + p.risk + '% · 😈 ' + (bizState().heat || 0) + '%</small></div>' +
       '<div class="pvpSectionLbl" style="margin:6px 0;">🟡 แตะเลือกแพ็กเกจ (ถ้า ⚠️ 0% จะเก็บเป็นคูปองไว้ใช้ทีหลัง)</div>' +
       '<div class="pvpBubbleGrid">' + cardsHtml + '</div>' +
     '</div>' +
@@ -841,7 +841,7 @@ function acquireBiz(bizId, method) {
     p.risk = Math.max(90, Math.min(98, Math.max(p.risk, targetRisk)));
     b.heat = clamp((b.heat || 0) + 25);
     b.owned.push(biz.id);
-    p.note = "ยึดกิจการ " + biz.name + " สำเร็จ! (ความเสี่ยงพุ่งเป็น " + p.risk + "%)";
+    p.note = "ยึดกิจการ " + biz.name + " สำเร็จ! (เสี่ยงพุ่งเป็น " + p.risk + "%)";
     sound("coin");
     check();
     if (typeof maybeTriggerBizEvent === "function" && maybeTriggerBizEvent("buy", biz)) {

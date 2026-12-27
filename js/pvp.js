@@ -177,7 +177,7 @@ const duels = (() => {
       bg: "assets/pvp/act_eliminate.jpg",
       winBg: "assets/pvp/win_eliminate.jpg",
       loseBg: "assets/pvp/lose_eliminate.jpg",
-      statHint: "🤝 Connection · 💎 ความมั่งคั่ง เต็มสูบ",
+      statHint: "🤝 Connection · 💎 มั่งคั่ง เต็มสูบ",
       bubbleText: "ไม่ต้องเจรจาให้เสียเวลา คืนนี้เคลียร์ให้จบแบบไร้ร่องรอย... แต่ถ้าพลาดหมายจับรออยู่หน้าบ้านนะ",
       battleLines: [
         "💥 ส่งทีมชุดดำเข้าปิดล้อมพื้นที่ในป่ามืดยามค่ำคืน...",
@@ -185,7 +185,7 @@ const duels = (() => {
         "💀 เสียงปะทะดังสนั่น — รุ่งเช้าใครจะเป็นผู้รอดและครองพื้นที่?!"
       ],
       winSpeech: "ควันจางลงยามเช้า... ไม่มีใครกล้าขวางทางอีกต่อไป กิจการและอำนาจทั้งหมดตกเป็นของเรา!",
-      loseSpeech: "ปฏิบัติการล้มเหลว! โดนออกหมายจับคดีอาญาร้ายแรง เสียทรัพย์สินและความมั่งคั่งอย่างหนัก!",
+      loseSpeech: "ปฏิบัติการล้มเหลว! โดนออกหมายจับคดีอาญาร้ายแรง เสียทรัพย์สินและมั่งคั่งอย่างหนัก!",
       survivalBubble: "ถึงจะพ่ายแพ้และเสียทุกอย่าง ก็ยังดวงดีที่หนีออกมาเริ่มต้นได้",
       legalTag: "คดีอาญาร้ายแรง · หมายจับทั้งเมือง",
       riskOnWin: 12,
@@ -386,7 +386,7 @@ const duels = (() => {
       }
     }
     if (p.accountant) {
-      list.push({ id: "shop_accountant", name: "สำนักงานบัญชี", img: "assets/items/helper_accountant.png", note: "ลดความมั่งคั่งที่เสีย -30% · +5% ป้องกัน" });
+      list.push({ id: "shop_accountant", name: "สำนักงานบัญชี", img: "assets/items/helper_accountant.png", note: "ลดมั่งคั่งที่เสีย -30% · +5% ป้องกัน" });
     }
     if (p.armor || p.owned?.includes(7)) {
       list.push({ id: "shop_bodyguard", name: "บอดี้การ์ด", img: "assets/items/helper_bodyguard.png", note: "+8% พลังคุ้มกัน · ลด ⚠️ -25%" });
@@ -721,7 +721,7 @@ const duels = (() => {
               <span>📊 โอกาสชนะประเมิน: <b style="color:${ev.chance >= 55 ? "#4ade80" : ev.chance >= 38 ? "#fde047" : "#f87171"}">${ev.chance}%</b></span>
               ${ev.counterNote ? `<span>${ev.counterNote}</span>` : ""}
               <span>💰 ค่าปฏิบัติการรวมบัฟ (${_hiredBuffs.length}/2): <b>${num(totCost)} KU¥</b></span>
-              <span style="color:#fca5a5;">⚖️ หากแพ้: ${esc(ac.legalTag)} · ⚠️ +${ac.riskOnLose}% · ความมั่งคั่งลด</span>
+              <span style="color:#fca5a5;">⚖️ หากแพ้: ${esc(ac.legalTag)} · ⚠️ +${ac.riskOnLose}% · มั่งคั่งลด</span>
             </div>
             <div class="pvpConfirmBtns">
               <button type="button" onclick="duels.previewAction('')">เลือกแผนอื่น</button>
@@ -910,8 +910,8 @@ const duels = (() => {
 
       const newTitle = computePvpTitle();
       summaryLines.push("⚖️ " + ac.legalTag);
-      summaryLines.push("💸 เสียค่าปรับและชดเชย −" + num(fine) + " KU¥ (ความมั่งคั่งลดลง)");
-      summaryLines.push("⚠️ ความเสี่ยง +" + riskAdd + "% · ❤️ −" + (ac.energyOnLose || 8));
+      summaryLines.push("💸 เสียค่าปรับและชดเชย −" + num(fine) + " KU¥ (มั่งคั่งลดลง)");
+      summaryLines.push("⚠️ เสี่ยง +" + riskAdd + "% · ❤️ −" + (ac.energyOnLose || 8));
       summaryLines.push("🏅 ฉายาปัจจุบัน: " + newTitle);
       p.note = "💀 แพ้ศึก " + ac.name + " (" + ac.legalTag + ") เสีย −" + num(fine) + " KU¥";
       sound("siren");

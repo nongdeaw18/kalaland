@@ -944,13 +944,13 @@ function previewActivity(kind) {
 function collisionAdmin(d, f, box) {
   if (!Array.isArray(d.collisionStories) || !d.collisionStories.length) d.collisionStories = defaultCollisionStories(d);
   const base = box(
-    "💥 ความเสี่ยงทางธุรกิจ (เพิ่มได้หลายเรื่องราว)",
+    "💥 เสี่ยงทางธุรกิจ (เพิ่มได้หลายเรื่องราว)",
     "<small>ใช้ {A} และ {B} ในเนื้อเรื่องเพื่อแทนชื่อคนรักสองคนที่มาเจอกัน ระบบจะสุ่มจากเรื่องที่เปิดใช้งาน</small>" +
       (d.events.collision
-        ? f("เปิดใช้งานอีเวนต์ความเสี่ยงทางธุรกิจ", "events.collision.0", d.events.collision[0])
-        : "<small>อีเวนต์ความเสี่ยงทางธุรกิจถูกลบแล้ว</small>") +
+        ? f("เปิดใช้งานอีเวนต์เสี่ยงทางธุรกิจ", "events.collision.0", d.events.collision[0])
+        : "<small>อีเวนต์เสี่ยงทางธุรกิจถูกลบแล้ว</small>") +
       '<div class="evActions">' +
-      button("＋ เพิ่มเรื่องราวความเสี่ยงทางธุรกิจ", "addCollisionStory()", false, "gold") +
+      button("＋ เพิ่มเรื่องราวเสี่ยงทางธุรกิจ", "addCollisionStory()", false, "gold") +
       (d.events.collision ? button("▶ ทดลองอีเวนต์", "tryEvent('collision')") : "") +
       "</div>"
   );
@@ -967,7 +967,7 @@ function collisionAdmin(d, f, box) {
           f("ชื่อเรื่อง", pfx + "title", s.title) +
           f("ข้อความบับเบิ้ล", pfx + "bubble", s.bubble) +
           f("เนื้อเรื่อง (ใช้ {A} {B})", pfx + "story", s.story) +
-          f("ความเสี่ยงเพิ่มเติม (%)", pfx + "extraRisk", s.extraRisk || 0) +
+          f("เสี่ยงเพิ่มเติม (%)", pfx + "extraRisk", s.extraRisk || 0) +
           imgField("รูปภาพประกอบ", pfx + "img", s.img) +
           imgField("รูปพื้นหลังเหตุการณ์", pfx + "bg", s.bg)
       );
@@ -979,7 +979,7 @@ function addCollisionStory() {
   if (!Array.isArray(draft.collisionStories)) draft.collisionStories = defaultCollisionStories(draft);
   draft.collisionStories.push({
     id: "col_" + Date.now(),
-    title: "💥 ความเสี่ยงทางธุรกิจตอนใหม่",
+    title: "💥 เสี่ยงทางธุรกิจตอนใหม่",
     bubble: "นี่ใครกัน?! อธิบายมาเดี๋ยวนี้!",
     story: "{A} กับ {B} บังเอิญเจอกันกลางห้างและถือของขวัญเหมือนกันเป๊ะ!",
     img: "",
@@ -1156,7 +1156,7 @@ function addCustomHelper() {
   draft.customHelpers.push({
     id: "help_" + Date.now(),
     name: "ไอเทมช่วยเหลือใหม่",
-    desc: "ช่วยฟื้นฟูพลังและลดความเสี่ยงทันที",
+    desc: "ช่วยฟื้นฟูพลังและลดเสี่ยงทันที",
     img: "",
     price: 3500,
     energy: 20,
@@ -1487,7 +1487,7 @@ function loanOfAdmin(d, f, box) {
       f("ยอดเงินที่กู้ได้ (KU¥)", "loanConfig.amount", d.loanConfig.amount) +
       f("ยอดเงินที่ต้องคืน (KU¥)", "loanConfig.repay", d.loanConfig.repay) +
       f("จำนวนวันครบกำหนดคืน", "loanConfig.days", d.loanConfig.days) +
-      f("ความเสี่ยงเพิ่มต่อวัน (%)", "loanConfig.dailyRisk", d.loanConfig.dailyRisk) +
+      f("เสี่ยงเพิ่มต่อวัน (%)", "loanConfig.dailyRisk", d.loanConfig.dailyRisk) +
       f("เตือนเมื่อเงินต่ำกว่า (KU¥)", "loanConfig.triggerCash", d.loanConfig.triggerCash) +
       imgField("รูปพื้นหลังหน้ากู้นอกระบบ", "loanConfig.bg", d.loanConfig.bg) +
       button("＋ เพิ่มแก๊งทวงหนี้ใหม่", "addLoanGang()", false, "gold")

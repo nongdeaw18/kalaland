@@ -331,7 +331,7 @@ async function commit() {
   render();
   if ((cloudEnabled || rtdbSaveEnabled) && !synced) gameNotice("บันทึกในเครื่องแล้ว แต่ซิงก์ออนไลน์ไม่สำเร็จ\nกรุณาเปิดสิทธิ์ .read และ .write ให้โหนด /gameConfig ใน Firebase Realtime Database Rules");
 }
-const toolsTabs=['ตัวละคร','อาชีพ','ข้อความ DM','Connection','เพิ่มเสน่ห์','คอนเนคชั่น','สถานที่ทำงาน','เสื้อผ้าและเครื่องประดับ','รูปลักษณ์','ฟิตเนส','ศัลยกรรม','ความเสี่ยงทางธุรกิจ','มินิเกม','ไอเทมช่วยเหลือ','คลาสและฉากจบ','ภาพและเสียง/อารมณ์','Preview / Test Event','สนาม PvP','คู่สัมพันธ์และการสุ่ม','ผลรายวันและสุขภาพ','🧪 โหมดทดลองทุกอย่าง','🧭 สายอาชีพ & แพ้ทาง','🌙 กิจกรรมก่อนนอน','📖 คอร์สเรียน','💸 เงินกู้ & OnlyFans','🎁 โค้ดแจกรางวัล','🎨 ธีมหน้าล็อกอิน & BGM']
+const toolsTabs=['ตัวละคร','อาชีพ','ข้อความ DM','Connection','เพิ่มเสน่ห์','คอนเนคชั่น','สถานที่ทำงาน','เสื้อผ้าและเครื่องประดับ','รูปลักษณ์','ฟิตเนส','ศัลยกรรม','เสี่ยงทางธุรกิจ','มินิเกม','ไอเทมช่วยเหลือ','คลาสและฉากจบ','ภาพและเสียง/อารมณ์','Preview / Test Event','สนาม PvP','คู่สัมพันธ์และการสุ่ม','ผลรายวันและสุขภาพ','🧪 โหมดทดลองทุกอย่าง','🧭 สายอาชีพ & แพ้ทาง','🌙 กิจกรรมก่อนนอน','📖 คอร์สเรียน','💸 เงินกู้ & OnlyFans','🎁 โค้ดแจกรางวัล','🎨 ธีมหน้าล็อกอิน & BGM']
 const defaultsDM={income:100,plusPrice:500,plusIncome:30,connect:1,gym:5,clinic:1500,bonus:10,days:20,pvp:true}
 function toolsPage(i,d,f,box){
  d.rules??={};d.names??=[...clientNames];d.places??=['ชายหาด','คาราโอเกะ','ร้านเหล้า','ร้านกินดื่ม','สปา','เลานจ์','โรงแรม VVIP']
@@ -362,7 +362,7 @@ function toolsPage(i,d,f,box){
  }
  case 6:{
  d.requests??=structuredClone(requests);d.requestMedia??={};
- return button('＋ เพิ่มข้อความ DM','addDMRequest()',false,'gold')+d.requests.map((a,j)=>box('DM '+(j+1),(d.requests.length>1?button('🗑 ลบ DM','deleteDMRequest('+j+')',false,'danger'):'')+a.map((v,n)=>f(['ข้อความ','ค่าจ้าง','ความเสี่ยง'][n],'requests.'+j+'.'+n,v)).join('')+imgField('รูปประกอบ DM (ไม่บังคับ)','requestMedia.'+j,d.requestMedia[j]))).join('');
+ return button('＋ เพิ่มข้อความ DM','addDMRequest()',false,'gold')+d.requests.map((a,j)=>box('DM '+(j+1),(d.requests.length>1?button('🗑 ลบ DM','deleteDMRequest('+j+')',false,'danger'):'')+a.map((v,n)=>f(['ข้อความ','ค่าจ้าง','เสี่ยง'][n],'requests.'+j+'.'+n,v)).join('')+imgField('รูปประกอบ DM (ไม่บังคับ)','requestMedia.'+j,d.requestMedia[j]))).join('');
  }
  case 7:val=fields(['income','รายได้พื้นฐานต่อวัน']);break
  case 8:val=fields(['plusPrice','ราคาต่อขั้น'],['plusIncome','รายได้เพิ่มต่อขั้น']);break

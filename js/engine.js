@@ -570,6 +570,7 @@ function advance(awake = false, locked = false) {
   }
   if (!locked && typeof billSecretConnections === "function") billSecretConnections();
   if (!locked && typeof triggerDailyNotice === "function") triggerDailyNotice();
+  if (!locked && typeof maybeShowCurrencyNotice === "function") setTimeout(() => maybeShowCurrencyNotice(), 350);
   if (!locked && typeof checkOnlyfansExpiry === "function") setTimeout(() => checkOnlyfansExpiry(), 550);
   if (!locked && typeof checkEarlySugarAndCrunch === "function") setTimeout(() => checkEarlySugarAndCrunch(), 650);
   if (!p.onlyfans && p.ofPastStart && !p.ofPastDone && p.day - p.ofPastStart >= 20) {

@@ -308,11 +308,11 @@ function drawGauge(delta = 0) {
   if ($("wealth")) {
     html(
       "wealth",
-      "<span>💎 ความมั่งคั่ง " +
+      "<span>💎 มั่งคั่ง " +
         wealthPct +
         "%" +
         (freezeLeft > 0 ? " (🔒 " + freezeLeft + "วัน)" : "") +
-        '</span><div class="track" role="meter" aria-label="ความมั่งคั่ง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+        '</span><div class="track" role="meter" aria-label="มั่งคั่ง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
         wealthPct +
         '"><div class="wealth-now" style="width:' +
         wealthPct +
@@ -324,11 +324,11 @@ function drawGauge(delta = 0) {
   const gain = Math.min(100 - p.risk, effDelta);
   html(
     "risk",
-    "<span>⚠ ความเสี่ยง " +
+    "<span>⚠ เสี่ยง " +
       p.risk +
       "%" +
       (doubleLeft > 0 ? " (×2 · " + doubleLeft + "วัน)" : "") +
-      '</span><div class="track" role="meter" aria-label="ความเสี่ยง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+      '</span><div class="track" role="meter" aria-label="เสี่ยง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
       p.risk +
       '"><div class="risk-now" style="width:' +
       p.risk +

@@ -130,7 +130,7 @@ const STARTER_CAREERS=[
  {track:"craft_contractor",icon:"🔧",title:"ช่างและผู้รับเหมาเริ่มต้น",itemId:"item_11",itemImg:"assets/item_11.png",itemName:"หมวกนิรภัยคุมหน้างาน",stats:{energy:12,iq:4,luck:2,beauty:0},desc:"อดทนสูงมาก รับงานหนักได้ต่อเนื่อง"},
  {track:"media_trend",icon:"📷",title:"สื่อและครีเอเตอร์เริ่มต้น",itemId:"item_16",itemImg:"assets/item_16.png",itemName:"ชุดไฟวงแหวนไลฟ์สด",stats:{energy:0,iq:4,luck:5,beauty:12},desc:"เสน่ห์พุ่ง ปั่นกระแสและปิดดีลงานง่าย"},
  {track:"faith",icon:"🃏",title:"นักพยากรณ์และผู้ศรัทธา",itemId:"item_21",itemImg:"assets/item_21.png",itemName:"สร้อยเครื่องรางคู่ศรัทธา",stats:{energy:2,iq:4,luck:14,beauty:3},desc:"ดวงสูงเป็นพิเศษ ลุ้นงานใหญ่และโชคลาภ"},
- {track:"grey_under",icon:"😈",title:"นักวิ่งงานโลกมืดเริ่มต้น",itemId:"item_26",itemImg:"assets/item_26.png",itemName:"เงินสดมัดปึกสำรอง",stats:{energy:5,iq:3,luck:8,beauty:6},desc:"เงินหมุนไว รู้ช่องทางลัด แต่ต้องคุมความเสี่ยง"}
+ {track:"grey_under",icon:"😈",title:"นักวิ่งงานโลกมืดเริ่มต้น",itemId:"item_26",itemImg:"assets/item_26.png",itemName:"เงินสดมัดปึกสำรอง",stats:{energy:5,iq:3,luck:8,beauty:6},desc:"เงินหมุนไว รู้ช่องทางลัด แต่ต้องคุมเสี่ยง"}
 ];
 let draftStart={gender:"female",track:"gov_state"};
 function pickGenderFirst(g){
@@ -370,7 +370,7 @@ function helpers(){
   {
    name:"📊 สำนักงานบัญชี",
    img:"assets/items/helper_accountant.png",
-   desc:"⚠️ −"+accRisk+"% · ซื้อเก็บไว้ได้ ("+(accStock?"มี "+accStock+" สิทธิ์":"ลดความเสี่ยง")+")",
+   desc:"⚠️ −"+accRisk+"% · ซื้อเก็บไว้ได้ ("+(accStock?"มี "+accStock+" สิทธิ์":"ลดเสี่ยง")+")",
    em:num(accPrice)+" KU¥",
    act:"accountHelp()",
    dis:p.done||p.ev==="jail"||p.cash<accPrice,
@@ -425,7 +425,7 @@ function helpers(){
  ).join("");
  screen("helpers",
   '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(8,12,26,.48),rgba(8,12,26,.92)),url(\'assets/pvp/room_gov_state.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(253,224,71,.45);">'+
-   '<div class="pvpInfoCard" style="margin-bottom:8px;"><strong>🛡 ตัวช่วยลดความเสี่ยง & คุ้มกัน</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px;">สามารถซื้อเก็บไว้ล่วงหน้าได้ทุกหมวด และส่งผลช่วยในศึก PvP ด้วย · ⚠️ ปัจจุบัน '+p.risk+'%</div></div>'+
+   '<div class="pvpInfoCard" style="margin-bottom:8px;"><strong>🛡 ตัวช่วยลดเสี่ยง & คุ้มกัน</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px;">สามารถซื้อเก็บไว้ล่วงหน้าได้ทุกหมวด และส่งผลช่วยในศึก PvP ด้วย · ⚠️ ปัจจุบัน '+p.risk+'%</div></div>'+
    '<div class="pvpSectionLbl" style="margin:6px 0;">🟡 เลือกตัวช่วยที่ต้องการ</div>'+
    '<div class="pvpBubbleGrid">'+gridHtml+'</div>'+
   '</div>'
