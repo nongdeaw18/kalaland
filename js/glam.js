@@ -265,7 +265,7 @@ function services(){
  const cPrice=Math.round(COFFEE_PRICE*(typeof onlyfansPriceMult==="function"?onlyfansPriceMult():1));
  return '<div class="services">'+
  button("📚 เรียนหนังสือ","journal()",false,"gold")+
- button("🕶️ คอนเนคชั่นลับ","openSecretConnections()",p.ev==="jail","gold")+
+ button("🕶️ Connection ลับถาวร","openSecretConnections()",p.ev==="jail","gold")+
  button("🩺 สุขภาพ • "+(p.rose?"กุหลาบดำ":healthNames[p.health||0]),"healthShop()")+
  button("✨ ปรับลุค","creator()")+
  button("🏥 ศัลยกรรมและความงาม","openClinicModal()",p.ev==="jail")+

@@ -1856,7 +1856,7 @@ function openSecretConnections() {
 
   const step15 = Math.floor(Math.max(0, (p.day || 1) - 1) / 15);
   show(
-    "🕶️ คอนเนคชั่นลับ (ถาวรไม่หายไป)",
+    "🕶️ Connection ลับถาวร",
     '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(8,10,24,.52),rgba(8,12,26,.94)),url(\'assets/pvp/room_grey_under.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(253,224,71,.48);">' +
       '<div class="pvpInfoCard" style="margin-bottom:8px;">' +
         '<strong>🕶️ เครือข่ายลับของคุณ: ' + ownedIds.length + '/6 หมวด</strong>' +
@@ -2111,26 +2111,42 @@ function runAdminTestCase(id) {
   }
 }
 // Universal confirmation overlay for all 2-column NPC cards (.pvpFloatBubble) outside PvP
+// Uses native <dialog>.showModal() so it ALWAYS stacks on top of every open modal in the browser Top Layer!
 function openCardActionConfirm(btn) {
   const existing = document.getElementById("cardConfirmOverlay");
-  if (existing) existing.remove();
+  if (existing) { try { existing.close(); } catch {} existing.remove(); }
   const img = btn.querySelector("img")?.getAttribute("src") || "";
   const title = btn.querySelector("b")?.textContent?.trim() || "ยืนยันการเลือก";
   const desc = btn.querySelector("small")?.textContent?.trim() || "";
   const price = btn.querySelector("em")?.textContent?.trim() || "";
   const actAttr = btn.getAttribute("onclick") || "";
+  let noLabel = "✕ ไม่ทำ";
   let yesLabel = "✓ ยืนยัน / ทำเลย";
-  if (/buy|accountHelp|buyBodyguard|buySecret|buyLawyer|buyRisk|careBuy/i.test(actAttr)) yesLabel = "✓ ซื้อ / จ้างเลย";
-  else if (/severSecret/i.test(actAttr)) yesLabel = "✓ ยืนยันตัดขาด";
-  else if (/onlyfansSubscribe/i.test(actAttr)) yesLabel = "✓ เปิดช่องเลย";
-  else if (/learn/i.test(actAttr)) yesLabel = "✓ เรียน / ทำกิจกรรม";
-  else if (/runClinic|runGym/i.test(actAttr)) yesLabel = "✓ ทำรายการนี้";
+  if (/buySecretConnection/i.test(actAttr)) {
+    noLabel = "ขอคิดดูก่อน";
+    yesLabel = "🤝 เชื่อมสัมพันธ์";
+  } else if (/buy|accountHelp|buyBodyguard|buyLawyer|buyRisk|careBuy/i.test(actAttr)) {
+    noLabel = "ขอคิดดูก่อน";
+    yesLabel = "✓ ซื้อ / จ้างเลย";
+  } else if (/severSecret/i.test(actAttr)) {
+    noLabel = "ขอคิดดูก่อน";
+    yesLabel = "✓ ยืนยันตัดขาด";
+  } else if (/onlyfansSubscribe/i.test(actAttr)) {
+    noLabel = "ขอคิดดูก่อน";
+    yesLabel = "✓ เปิดช่องเลย";
+  } else if (/learn/i.test(actAttr)) {
+    noLabel = "ขอคิดดูก่อน";
+    yesLabel = "✓ เรียน / ทำกิจกรรม";
+  } else if (/runClinic|runGym/i.test(actAttr)) {
+    noLabel = "ขอคิดดูก่อน";
+    yesLabel = "✓ ทำรายการนี้";
+  }
 
-  const ov = document.createElement("div");
+  const ov = document.createElement("dialog");
   ov.id = "cardConfirmOverlay";
-  ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(4,8,20,.78);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);";
+  ov.style.cssText = "padding:0;border:none;background:transparent;max-width:360px;width:calc(100vw - 32px);overflow:visible;margin:auto;";
   ov.innerHTML =
-    '<div style="width:100%;max-width:360px;background:linear-gradient(160deg,#131f3b,#0a1024);border:2px solid #fde047;border-radius:18px;padding:16px;box-shadow:0 16px 40px #000c;color:#f8fafc;display:flex;flex-direction:column;gap:12px;">' +
+    '<div style="width:100%;background:linear-gradient(160deg,#131f3b,#0a1024);border:2px solid #fde047;border-radius:18px;padding:16px;box-shadow:0 16px 40px #000d;color:#f8fafc;display:flex;flex-direction:column;gap:12px;">' +
       '<div style="display:flex;align-items:center;gap:12px;">' +
         (img ? '<img src="' + esc(img) + '" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2.5px solid #fde047;flex-shrink:0;">' : '') +
         '<div style="min-width:0;text-align:left;">' +
@@ -2138,17 +2154,20 @@ function openCardActionConfirm(btn) {
           (price ? '<div style="font-size:13px;font-weight:800;color:#4ade80;margin-top:3px;">' + esc(price) + '</div>' : '') +
         '</div>' +
       '</div>' +
-      (desc ? '<div style="background:rgba(30,41,59,.8);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.45;color:#e2e8f0;text-align:left;">💬 ' + esc(desc) + '</div>' : '') +
-      '<div style="display:flex;gap:10px;">' +
-        '<button type="button" id="ccNoBtn" style="flex:1;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:#1e293b;color:#f8fafc;font-weight:800;font-size:13.5px;cursor:pointer;">✕ ไม่ทำ</button>' +
-        '<button type="button" id="ccYesBtn" style="flex:1;min-height:44px;border-radius:12px;border:1.5px solid #fef08a;background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827;font-weight:900;font-size:13.5px;cursor:pointer;">' + yesLabel + '</button>' +
+      (desc ? '<div style="background:rgba(30,41,59,.85);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.45;color:#e2e8f0;text-align:left;">💬 ' + esc(desc) + '</div>' : '') +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
+        '<button type="button" id="ccNoBtn" style="min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:#1e293b;color:#f8fafc;font-weight:800;font-size:13.5px;cursor:pointer;">' + noLabel + '</button>' +
+        '<button type="button" id="ccYesBtn" style="min-height:44px;border-radius:12px;border:1.5px solid #fef08a;background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827;font-weight:900;font-size:13.5px;cursor:pointer;">' + yesLabel + '</button>' +
       '</div>' +
     '</div>';
-  ov.addEventListener("click", (ev) => { if (ev.target === ov) ov.remove(); });
+  const closeOv = () => { try { ov.close(); } catch {} ov.remove(); };
+  ov.addEventListener("click", (ev) => { if (ev.target === ov) closeOv(); });
+  ov.addEventListener("cancel", () => ov.remove());
   document.body.appendChild(ov);
-  ov.querySelector("#ccNoBtn").onclick = () => ov.remove();
+  ov.showModal();
+  ov.querySelector("#ccNoBtn").onclick = closeOv;
   ov.querySelector("#ccYesBtn").onclick = () => {
-    ov.remove();
+    closeOv();
     btn.dataset.confirmedOnce = "1";
     btn.click();
   };
