@@ -762,8 +762,8 @@ const duels = (() => {
       <div class="pvpWrap">
         <div class="pvpTopBar">
           <div>
-            <strong>👤 ${esc(p.name)} · 🏅 ${esc(st.title)}</strong>
-            <small>🗺️ แผนที่โลกกะลาแลนด์ · ระดับ PvP Lv.${st.level} (โจมตีผู้เล่นได้ทั้งออนไลน์ & ออฟไลน์)</small>
+            <strong>⭐ Lv.${st.level} · ${esc(p.name)} · 🏅 ${esc(st.title)}</strong>
+            <small>🗺️ แผนที่โลกกะลาแลนด์ · โจมตีผู้เล่นได้ทั้งออนไลน์ & ออฟไลน์</small>
           </div>
           <button type="button" class="pvpCloseBtn" onclick="duels.close()">× ออก</button>
         </div>
