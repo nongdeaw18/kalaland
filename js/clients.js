@@ -196,6 +196,14 @@ function makeKalalandOffers(count = 5) {
   const tiered = allPool.filter((c) => (c.rankTier || 1) <= maxRank);
   const pool = tiered.length >= count ? tiered : allPool;
   const shuffled = typeof shuffleArray === "function" ? shuffleArray([...pool]) : [...pool];
+  const darkLureOn = !!(p?.darkLureUntil && (p.day || 1) < p.darkLureUntil);
+  if (darkLureOn) {
+    shuffled.sort((a, b) => {
+      const ad = a.category === "grey_under" ? 1 : 0;
+      const bd = b.category === "grey_under" ? 1 : 0;
+      return rand(100) < 30 ? (bd - ad) : 0;
+    });
+  }
   const st = typeof studyLadderTier === "function" ? studyLadderTier() : { tier: 0, goldChanceBonus: 0 };
   const whiteTracks = ["gov_state", "corp", "media_trend"];
   if (st.tier >= 1) {
@@ -300,7 +308,78 @@ function effectiveOfferRisk(offer) {
  if (!offer) return 0;
  const themeRiskMult = typeof currentTheme === "function" ? currentTheme().riskMult : 1;
  const prisonRiskMult = (p.riskDoubleUntil && p.day < p.riskDoubleUntil) ? 2 : 1;
- return Math.max(1, Math.round(Number(offer.risk || 0) * themeRiskMult * prisonRiskMult));
+ const darkLureOn = !!(p?.darkLureUntil && (p.day || 1) < p.darkLureUntil);
+ const isRealDark = offer.track === "grey_under" || offer.kind === "danger";
+ const base = Number(offer.risk || 0);
+ const lureExtra = (darkLureOn && isRealDark) ? Math.round(base * 0.6) + 4 : 0;
+ return Math.max(1, Math.round((base + lureExtra) * themeRiskMult * prisonRiskMult));
+}
+const STREET_HUSTLER_JOBS = [
+ { title: "📦 ขนห่อของลึกลับข้ามซอย", line: "เงินใกล้หมดแล้วใช่ไหม? ช่วยหิ้วห่อนี้ไปส่งท้ายซอยให้หน่อย งานง่ายๆ ไม่กี่นาทีได้เงินสดเลย", pay: 4200, risk: 4, energy: 6 },
+ { title: "🔓 ลักเล็กขโมยน้อยโกดังเก่า", line: "คืนนี้ยามโกดังเผลอ แค่เข้าไปหยิบอะไหล่มาขายต่อ รับเงินสดทันที ไม่ต้องกลัว", pay: 3400, risk: 3, energy: 6 },
+ { title: "👀 ยืนดูต้นทางให้แก๊งส่งของ", line: "แค่ยืนดูต้นทางหน้าปากซอยครึ่งชั่วโมง ถ้าเห็นรถสายตรวจก็ส่งซิก เอาไปเลยเงินด่วน", pay: 2800, risk: 3, energy: 5 },
+ { title: "📦 ปล่อยของหนีภาษีหลังตลาด", line: "มีของหลุดด่านมาล็อตเล็กๆ ช่วยปล่อยให้หน่อย พี่แบ่งส่วนต่างให้สดๆ ตอนนี้เลย", pay: 4800, risk: 4, energy: 6 },
+ { title: "💳 รับจ้างกดเงินบัญชีผ่านมือ", line: "ช็อตอยู่ล่ะสิ? แค่ไปกดเงินตู้หน้าซอยแล้วเอามาส่ง ได้ค่าเหนื่อยทันที ไม่มีใครรู้หรอก", pay: 5200, risk: 5, energy: 6 },
+ { title: "🏍️ วิ่งส่งของกลางดึก", line: "มีลูกค้าด่วนสั่งของกลางดึก ช่วยแว้นไปส่งแทนที เสี่ยงนิดเดียวแต่ได้เงินสดไปประทังชีวิต", pay: 3800, risk: 4, energy: 6 },
+];
+function streetHustlerLowCashThreshold() {
+ const nextDayEst = (typeof dailyDormCost === "function" ? dailyDormCost() : 800) + (typeof dailyPersonalCost === "function" ? dailyPersonalCost() : 600) + (typeof dailyChildCost === "function" ? dailyChildCost() : 0) + (typeof dailyStudyCost === "function" ? dailyStudyCost() : 0);
+ return Math.max(4500, Math.round(nextDayEst * 1.5));
+}
+function isStreetHustlerVisible() {
+ if (!p || p.done || p.ev === "jail") return false;
+ if (p.streetHustlerDay === p.day) return false;
+ return (p.cash || 0) < streetHustlerLowCashThreshold();
+}
+function openStreetHustlerModal() {
+ if (catchUp()) return render();
+ if (!isStreetHustlerVisible()) return;
+ if (p.streetHustlerIdx == null || p.streetHustlerIdxDay !== p.day) {
+  p.streetHustlerIdx = rand(STREET_HUSTLER_JOBS.length);
+  p.streetHustlerIdxDay = p.day;
+ }
+ const job = STREET_HUSTLER_JOBS[p.streetHustlerIdx % STREET_HUSTLER_JOBS.length];
+ const canWork = (p.energy || 0) > job.energy;
+ show(
+  "🚬 งานลับข้างซอย (เงินด่วน)",
+  '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(16,12,20,.6),rgba(8,10,20,.95)),url(\'assets/pvp/room_grey_under.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:12px;border:1.5px solid #94a3b8;">' +
+   '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">' +
+    '<img src="assets/npcs/street_hustler.jpg" alt="" style="width:74px;height:74px;border-radius:50%;object-fit:cover;border:2.5px solid #f59e0b;flex-shrink:0;">' +
+    '<div style="text-align:left;"><strong style="color:#fde68a;font-size:15px;">🚬 ไอ้จ้อนข้างซอย · ' + esc(job.title) + '</strong><div style="font-size:12px;color:#e2e8f0;margin-top:3px;line-height:1.45;">"' + esc(job.line) + '"</div></div>' +
+   '</div>' +
+   '<div class="pvpInfoCard" style="margin-bottom:10px;">' +
+    '<div>💰 ค่าจ้างเงินด่วน: <b style="color:#4ade80;">+' + num(job.pay) + ' K$</b> · ❤️ −' + job.energy + ' · ⚠️ +' + job.risk + '% (เสี่ยงน้อย)</div>' +
+    '<div style="font-size:11.5px;color:#fca5a5;margin-top:4px;">🕶️ คำเตือน: รับงานนี้จะดึงดูดพวกสายมืดให้เข้ามาง่ายขึ้น <b>+30%</b> (นาน 10 วัน) และเมื่อเจอสายมืดจริงความเสี่ยงจะพุ่งแรงขึ้น!</div>' +
+   '</div>' +
+   '<div class="pvpTwoBtn">' +
+    button("✕ ไม่ยุ่งดีกว่า", "resolveStreetHustler(false)", false, "") +
+    button("✓ รับงาน (+" + num(job.pay) + " K$)", "resolveStreetHustler(true)", !canWork, "gold") +
+   '</div>' +
+  '</div>'
+ );
+}
+function resolveStreetHustler(accept) {
+ if (catchUp()) return render();
+ if (!p || p.done || p.ev === "jail") return;
+ const job = STREET_HUSTLER_JOBS[(p.streetHustlerIdx || 0) % STREET_HUSTLER_JOBS.length];
+ p.streetHustlerDay = p.day;
+ if (accept) {
+  if ((p.energy || 0) <= job.energy) return gameNotice("❤️ อดทนไม่พอ");
+  p.cash += job.pay;
+  p.energy = clamp((p.energy || 0) - job.energy);
+  const prisonMult = (p.riskDoubleUntil && p.day < p.riskDoubleUntil) ? 2 : 1;
+  p.risk = clamp((p.risk || 0) + job.risk * prisonMult);
+  p.darkLureUntil = Math.max(p.day || 1, p.darkLureUntil || 0) + 10;
+  p.roughJobs = (p.roughJobs || 0) + 1;
+  p.note = "🚬 ทำ" + job.title + " รับ +" + num(job.pay) + " K$ · ⚠️ +" + (job.risk * prisonMult) + "% · 🕶️ ดึงดูดสายมืด +30% (10 วัน)";
+  sound("coin");
+ } else {
+  p.note = "🚬 ปฏิเสธงานลับจากไอ้จ้อนข้างซอยแล้ว";
+ }
+ modal.close();
+ check();
+ save();
+ render();
 }
 function workPay(o){
  const themeMult=typeof currentTheme==="function"?currentTheme().payMult:1;
@@ -400,9 +479,14 @@ function drawDM() {
       '<img class="head" src="assets/npcs/vip_broker.jpg" alt="" style="object-fit:cover">' +
       '<span><strong>🕶️ นายหน้าโลกมืด</strong><span>มีดีลลับสายพิเศษ 30%</span><b>✦ กดคุย</b></span></button>'
     : "";
+  const hustlerHtml = isStreetHustlerVisible()
+    ? '<button type="button" class="msg dm-danger" onclick="openStreetHustlerModal()">' +
+      '<img class="head" src="assets/npcs/street_hustler.jpg" alt="" style="object-fit:cover">' +
+      '<span><strong>🚬 ไอ้จ้อนข้างซอย</strong><span>ช็อตเหรอ? มีงานด่วนให้ทำ</span><b>⚡ กดดู</b></span></button>'
+    : "";
   html(
     "dmList",
-    loanHtml + brokerHtml + offers
+    loanHtml + brokerHtml + hustlerHtml + offers
       .map((o) => {
         const pos = (o.kind === "venue" ? book().venueOffers : book().offers).indexOf(o),
           active = selected === o;

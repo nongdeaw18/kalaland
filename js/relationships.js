@@ -622,8 +622,11 @@ function rollNPC(slot){
  const acadBonus=academicPull()
  const normalList=list.filter(c=>!isSpecialAuthority(c));
  const baseList=normalList.length?normalList:list;
+ const darkLureOn=!!(p?.darkLureUntil&&(p.day||1)<p.darkLureUntil);
+ const darkPool=darkLureOn?baseList.filter(c=>c.track==='grey_under'||c.grey):[];
+ const rollDarkLure=!rollSpecialAuth&&darkPool.length&&rand(100)<30;
  const weightedList=baseList.flatMap(c=>Array(1+Math.min(3,p.venueTracks?.[c.track]||0)+(trackPull[c.track]||0)*2+(c.track===circles[3]?acadBonus:0)).fill(c))
- const c=rollSpecialAuth?specialAuthPool[rand(specialAuthPool.length)]:weightedList[rand(weightedList.length)]
+ const c=rollSpecialAuth?specialAuthPool[rand(specialAuthPool.length)]:(rollDarkLure?darkPool[rand(darkPool.length)]:weightedList[rand(weightedList.length)])
  let id=c.id+100
  while(p.lovers.includes(id))id+=1000
  const femaleChance=["male","tomboy","lesbian"].includes(p?.gender)?60:45
