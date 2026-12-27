@@ -571,8 +571,10 @@ function advance(awake = false, locked = false) {
     if (p.sugar.daysLeft <= 0) delete p.sugar;
   }
   if (!locked && typeof billSecretConnections === "function") billSecretConnections();
-  if (!locked && typeof triggerDailyNotice === "function") triggerDailyNotice();
-  if (!locked && typeof maybeShowCurrencyNotice === "function") setTimeout(() => maybeShowCurrencyNotice(), 350);
+  if (!locked) {
+    const showedCur = typeof maybeShowCurrencyNotice === "function" && maybeShowCurrencyNotice();
+    if (typeof triggerDailyNotice === "function") setTimeout(() => triggerDailyNotice(), showedCur ? 5400 : 120);
+  }
   if (!locked && typeof checkOnlyfansExpiry === "function") setTimeout(() => checkOnlyfansExpiry(), 550);
   if (!locked && typeof checkEarlySugarAndCrunch === "function") setTimeout(() => checkEarlySugarAndCrunch(), 650);
   if (!p.onlyfans && p.ofPastStart && !p.ofPastDone && p.day - p.ofPastStart >= 20) {

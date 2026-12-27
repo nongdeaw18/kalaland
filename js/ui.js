@@ -1502,8 +1502,8 @@ async function init() {
       if(typeof genderSelectScreen==="function") genderSelectScreen();
       else creator();
     } else {
-      if (typeof maybeShowCurrencyNotice === "function") setTimeout(() => maybeShowCurrencyNotice(), 300);
-      if (typeof triggerDailyNotice === "function") setTimeout(() => triggerDailyNotice(), 450);
+      const showedCur = typeof maybeShowCurrencyNotice === "function" && maybeShowCurrencyNotice();
+      if (typeof triggerDailyNotice === "function") setTimeout(() => triggerDailyNotice(), showedCur ? 5400 : 450);
     }
     if(p.match)duels.open();
     setInterval(tick, 1000);
@@ -2212,25 +2212,25 @@ function shouldShowCurrencyOnDay(day, cs) {
   return d >= s && d <= e;
 }
 function maybeShowCurrencyNotice() {
-  if (!p || p.done || p.ev === "jail") return;
+  if (!p || p.done || p.ev === "jail") return false;
   const cs = getCurrencyCfg();
-  if (!shouldShowCurrencyOnDay(p.day || 1, cs)) return;
-  if (p.currencyNoticeDay === p.day) return;
+  if (!shouldShowCurrencyOnDay(p.day || 1, cs)) return false;
+  if (p.currencyNoticeDay === p.day) return false;
+  const el = $("dailyNoticeToast");
+  if (!el) return false;
   p.currencyNoticeDay = p.day;
   if (typeof save === "function") save();
-  if (modal && modal.open) return;
   const unit = getGameCurrencyUnit();
   const badge = String(cs.badgeText || (unit + " = หน่วยค่าเงินของเกมกะลาแลนด์"));
-  const desc = String(cs.descText || (unit + " คือหน่วยค่าเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเกมกะลาแลนด์"));
-  show(
-    "💴 แนะนำหน่วยค่าเงิน (" + unit + ")",
-    '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(12,18,38,.72),rgba(8,12,26,.94)),url(\'assets/pvp/room_corp.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:14px;border:2px solid #fde047;text-align:center;">' +
-      '<div style="font-size:38px;margin-bottom:6px;">💴</div>' +
-      '<div style="display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(253,224,71,.16);border:1.5px solid #fde047;color:#fde68a;font-size:16px;font-weight:900;margin-bottom:10px;">' + esc(badge) + '</div>' +
-      '<p style="margin:0 0 12px;font-size:13px;color:#e2e8f0;line-height:1.5;">' + esc(desc) + '</p>' +
-      button("เข้าใจแล้ว · ลุยต่อเลย!", "modal.close()", false, "gold") +
-    '</div>'
-  );
+  const desc = String(cs.descText || "");
+  clearTimeout(_dailyNoticeTimer);
+  clearTimeout(_dailyNoticeFade);
+  el.className = "cat-track";
+  el.innerHTML = '<span class="dnIco">💴</span><div class="dnBody"><b style="color:#fde68a;">' + esc(badge) + '</b>' + (desc ? '<br><span style="opacity:.9;">' + esc(desc) + '</span>' : '') + '</div>';
+  el.hidden = false;
+  _dailyNoticeFade = setTimeout(() => el.classList.add("fadeOut"), 4650);
+  _dailyNoticeTimer = setTimeout(() => { el.hidden = true; el.classList.remove("fadeOut"); }, 5000);
+  return true;
 }
 syncCurrencyCfgFromCloud();
 ensureDailyNotices();
