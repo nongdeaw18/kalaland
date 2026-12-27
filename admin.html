@@ -584,6 +584,7 @@
       <button class="tab-btn" data-tab="characterPacks">👗 ชุดตัวละคร & แฟชั่น</button>
       <button class="tab-btn" data-tab="identities">🪪 เลือกตัวละคร</button>
       <button class="tab-btn" data-tab="tracks">🧭 6 หมวดหลัก (แพ้ทาง / เกื้อหนุน)</button>
+      <button class="tab-btn" data-tab="currency">💴 หน่วยเงิน & ป้ายโนติ</button>
       <button class="tab-btn" data-tab="players">👥 จัดการผู้เล่น</button>
       <button class="tab-btn" data-tab="testLab">🧪 ทดสอบระบบ</button>
     </div>
@@ -1436,6 +1437,11 @@
           renderAll();
         });
         return;
+      } else if (tab === 'currency') {
+        catTitle.textContent = '💴 1. ตั้งค่าหน่วยเงิน';
+        categories = [
+          { key: 'currency', label: '💴 หน่วยค่าเงิน & ป้ายโนติ', count: state.currencySettings?.unit || 'K$' }
+        ];
       } else if (tab === 'players') {
         catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
         const plist = state.playersList || [];
@@ -1518,6 +1524,28 @@
       const listControls = document.getElementById('listControls');
       const levelFilter = document.getElementById('levelFilter');
       container.innerHTML = '';
+
+      if (tab === 'currency') {
+        listControls.classList.add('hidden');
+        listTitle.textContent = '💴 2. พรีวิวการตั้งค่าปัจจุบัน';
+        const cs = getCurrencySettings();
+        countBadge.textContent = 1;
+        state.selected = { item: cs, type: 'currency' };
+        const dayDesc = cs.customDays && cs.customDays.trim()
+          ? ('เฉพาะวันที่: ' + cs.customDays.trim())
+          : ('วันที่ ' + cs.startDay + ' ถึงวันที่ ' + cs.endDay + ' (รวม ' + Math.max(1, (cs.endDay - cs.startDay + 1)) + ' วัน)');
+        container.innerHTML = `
+          <div class="list-item selected" style="align-items:flex-start;">
+            <div class="list-thumb" style="font-size:20px;">💴</div>
+            <div class="list-meta" style="white-space:normal;">
+              <div class="list-title">หน่วยค่าเงิน: ${escapeAttr(cs.unit)}</div>
+              <div class="list-sub" style="white-space:normal;margin-top:3px;">${escapeAttr(cs.badgeText)}</div>
+              <div class="list-sub" style="white-space:normal;margin-top:3px;color:#fde047;">${cs.enabled ? '✅ เปิดป้ายโนติ · ' + escapeAttr(dayDesc) : '⛔ ปิดป้ายโนติ'}</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       if (tab === 'players') {
         listControls.classList.add('hidden');
@@ -1727,6 +1755,11 @@
         listTitle.textContent = catKey ? `💍 2. ${getTrackAdminLabel(catKey)}` : '💍 2. ไอเทมเสริมทั้งหมด';
       } else if (tab === 'characterPacks') {
         listTitle.textContent = catKey === 'male' ? '👨 2. ชุดตัวละครชาย' : (catKey === 'female' ? '👩 2. ชุดตัวละครหญิง' : '👗 2. ชุดตัวละครทั้งหมด');
+      } else if (tab === 'currency') {
+        catTitle.textContent = '💴 1. ตั้งค่าหน่วยเงิน';
+        categories = [
+          { key: 'currency', label: '💴 หน่วยค่าเงิน & ป้ายโนติ', count: state.currencySettings?.unit || 'K$' }
+        ];
       } else if (tab === 'players') {
         catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
         const plist = state.playersList || [];
@@ -1808,6 +1841,11 @@
             : `<div class="list-thumb">${item.gender === 'male' ? '👨' : '👩'}</div>`;
           titleText = `ชุดที่ ${item.setNo || 1} · ${item.name || ''}`;
           subText = `${item.gender === 'male' ? '👨 ชาย' : '👩 หญิง'} · ${(item.outfits || []).length} เสื้อผ้า · ${item.syncToShop !== false && !item.isBuiltin ? '🛒 ซิงก์ร้านค้า' : 'พื้นฐาน'}`;
+      } else if (tab === 'currency') {
+        catTitle.textContent = '💴 1. ตั้งค่าหน่วยเงิน';
+        categories = [
+          { key: 'currency', label: '💴 หน่วยค่าเงิน & ป้ายโนติ', count: state.currencySettings?.unit || 'K$' }
+        ];
       } else if (tab === 'players') {
         catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
         const plist = state.playersList || [];
@@ -2716,6 +2754,88 @@
           state.selected = null;
           persistAdminState(); renderAll();
         });
+      } else if (type === 'currency') {
+        const cs = getCurrencySettings();
+        container.innerHTML = `
+          <div class="summary-box" style="display:grid;gap:12px;">
+            <h3 style="margin:0;font-size:17px;">💴 ตั้งค่าหน่วยค่าเงิน & ป้ายแจ้งเตือนในเกม</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">สัญลักษณ์ / หน่วยค่าเงิน (เช่น K$, KU¥, ฿)</label>
+                <input type="text" id="csUnitInp" value="${escapeAttr(cs.unit)}" maxlength="12" style="width:100%;">
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;padding-top:18px;">
+                <input type="checkbox" id="csEnabledChk" ${cs.enabled ? 'checked' : ''} style="width:18px;height:18px;">
+                <label for="csEnabledChk" style="font-size:13px;font-weight:700;cursor:pointer;">เปิดแสดงหน้าต่างโนติแนะนำหน่วยเงิน</label>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">ข้อความป้ายหัวข้อ (Badge)</label>
+              <input type="text" id="csBadgeInp" value="${escapeAttr(cs.badgeText)}" style="width:100%;">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">คำอธิบายในหน้าต่างโนติ</label>
+              <textarea id="csDescInp" rows="3" style="width:100%;">${escapeAttr(cs.descText)}</textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:10px;">
+              <div>
+                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">เริ่มแสดงตั้งแต่วันที่</label>
+                <input type="number" id="csStartDayInp" min="1" max="365" value="${Number(cs.startDay || 1)}" style="width:100%;">
+              </div>
+              <div>
+                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">ถึงวันที่ (จำนวนวัน = จบ-เริ่ม+1)</label>
+                <input type="number" id="csEndDayInp" min="1" max="365" value="${Number(cs.endDay || 3)}" style="width:100%;">
+              </div>
+              <div>
+                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">หรือระบุวันเจาะจง (คั่นด้วย , เช่น 1,2,3,7,15)</label>
+                <input type="text" id="csCustomDaysInp" value="${escapeAttr(cs.customDays || '')}" placeholder="เว้นว่างเพื่อใช้ช่วงวันด้านซ้าย" style="width:100%;">
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="primary" id="saveCurrencyBtn">💾 บันทึก & ซิงก์ขึ้น Firebase ออนไลน์</button>
+              <button type="button" class="warn" id="resetCurrencyBtn">↺ คืนค่าเริ่มต้น (K$ · วันที่ 1–3)</button>
+            </div>
+            <div id="csSaveStatus" style="font-size:12px;color:#4ade80;"></div>
+          </div>
+        `;
+        container.querySelector('#saveCurrencyBtn').onclick = async () => {
+          const next = {
+            unit: (container.querySelector('#csUnitInp').value || 'K$').trim() || 'K$',
+            enabled: !!container.querySelector('#csEnabledChk').checked,
+            badgeText: container.querySelector('#csBadgeInp').value.trim() || 'K$ = หน่วยค่าเงินของเกมกะลาแลนด์',
+            descText: container.querySelector('#csDescInp').value.trim() || 'K$ คือหน่วยค่าเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเกมกะลาแลนด์',
+            startDay: Math.max(1, Number(container.querySelector('#csStartDayInp').value || 1)),
+            endDay: Math.max(1, Number(container.querySelector('#csEndDayInp').value || 3)),
+            customDays: container.querySelector('#csCustomDaysInp').value.trim()
+          };
+          state.currencySettings = next;
+          localStorage.setItem('kalaland_admin_currency', JSON.stringify(next));
+          const base = adminRtdbBase();
+          if (base) {
+            await fetch(base + '/gameConfig/currencySettings.json', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(next)
+            }).catch(() => {});
+          }
+          const stEl = container.querySelector('#csSaveStatus');
+          if (stEl) stEl.textContent = '✅ บันทึกและซิงก์หน่วยเงิน "' + next.unit + '" เรียบร้อยแล้ว!';
+          renderAll();
+        };
+        container.querySelector('#resetCurrencyBtn').onclick = async () => {
+          const def = defaultCurrencySettings();
+          state.currencySettings = def;
+          localStorage.setItem('kalaland_admin_currency', JSON.stringify(def));
+          const base = adminRtdbBase();
+          if (base) {
+            await fetch(base + '/gameConfig/currencySettings.json', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(def)
+            }).catch(() => {});
+          }
+          renderAll();
+        };
       } else if (type === 'players') {
         const pl = item;
         container.innerHTML = `
@@ -3174,6 +3294,11 @@
         state.characterPacks.push(newPk);
         state.selected = { item: newPk, type: 'characterPacks' };
         persistAdminState(); renderAll();
+      } else if (tab === 'currency') {
+        catTitle.textContent = '💴 1. ตั้งค่าหน่วยเงิน';
+        categories = [
+          { key: 'currency', label: '💴 หน่วยค่าเงิน & ป้ายโนติ', count: state.currencySettings?.unit || 'K$' }
+        ];
       } else if (tab === 'players') {
         catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
         const plist = state.playersList || [];
@@ -3276,6 +3401,11 @@
       } else if (tab === 'eventDirector') {
         state.eventDirector.manualNonce = (state.eventDirector.manualNonce || 0) + 1;
         persistAdminState(); renderAll();
+      } else if (tab === 'currency') {
+        catTitle.textContent = '💴 1. ตั้งค่าหน่วยเงิน';
+        categories = [
+          { key: 'currency', label: '💴 หน่วยค่าเงิน & ป้ายโนติ', count: state.currencySettings?.unit || 'K$' }
+        ];
       } else if (tab === 'players') {
         catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
         const plist = state.playersList || [];
@@ -3436,6 +3566,28 @@
       a.click();
     });
 
+    function defaultCurrencySettings() {
+      return {
+        unit: 'K$',
+        enabled: true,
+        badgeText: 'K$ = หน่วยค่าเงินของเกมกะลาแลนด์',
+        descText: 'K$ คือหน่วยค่าเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเกมกะลาแลนด์',
+        startDay: 1,
+        endDay: 3,
+        customDays: ''
+      };
+    }
+    function getCurrencySettings() {
+      if (!state.currencySettings) {
+        try {
+          const saved = JSON.parse(localStorage.getItem('kalaland_admin_currency') || 'null');
+          state.currencySettings = saved ? { ...defaultCurrencySettings(), ...saved } : defaultCurrencySettings();
+        } catch {
+          state.currencySettings = defaultCurrencySettings();
+        }
+      }
+      return state.currencySettings;
+    }
     function adminRtdbBase() {
       if (typeof FIREBASE === 'undefined' || !FIREBASE?.databaseURL) return '';
       return FIREBASE.databaseURL.replace(/\/$/, '') + (FIREBASE.namespace || '');

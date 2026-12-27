@@ -1,7 +1,11 @@
 const main = document.querySelector("main"),
   modal = $("modal"),
   panel = $("panel"),
-  html = (id, v) => ($(id).innerHTML = v);
+  html = (id, v) => {
+    const unit = typeof getGameCurrencyUnit === "function" ? getGameCurrencyUnit() : "K$";
+    const s = String(v ?? "");
+    $(id).innerHTML = unit !== "K$" ? s.replaceAll("K$", unit) : s;
+  };
 const button = (label, action, disabled = false, cls = "") =>
   '<button class="' +
   cls +
@@ -2163,22 +2167,71 @@ document.addEventListener("click", (e) => {
   e.stopImmediatePropagation();
   openCardActionConfirm(btn);
 }, true);
+function getCurrencyCfg() {
+  const def = {
+    unit: "K$",
+    enabled: true,
+    badgeText: "K$ = หน่วยค่าเงินของเกมกะลาแลนด์",
+    descText: "K$ คือหน่วยค่าเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเกมกะลาแลนด์",
+    startDay: 1,
+    endDay: 3,
+    customDays: "",
+  };
+  if (window._liveCurrencyCfg) return { ...def, ...window._liveCurrencyCfg };
+  try {
+    const local = JSON.parse(localStorage.getItem("kalaland_admin_currency") || "null");
+    if (local && typeof local === "object") return { ...def, ...local };
+  } catch {}
+  return def;
+}
+function getGameCurrencyUnit() {
+  return String(getCurrencyCfg().unit || "K$").trim() || "K$";
+}
+async function syncCurrencyCfgFromCloud() {
+  if (typeof rtdbSaveEnabled === "undefined" || !rtdbSaveEnabled || typeof rtdbBase !== "function") return;
+  try {
+    const res = await fetch(rtdbBase() + "/gameConfig/currencySettings.json", { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data === "object" && data.unit) {
+        window._liveCurrencyCfg = data;
+        localStorage.setItem("kalaland_admin_currency", JSON.stringify(data));
+      }
+    }
+  } catch {}
+}
+function shouldShowCurrencyOnDay(day, cs) {
+  if (!cs.enabled) return false;
+  const d = Number(day || 1);
+  if (cs.customDays && cs.customDays.trim()) {
+    const list = cs.customDays.split(/[,\s]+/).map((x) => Number(x.trim())).filter((n) => Number.isFinite(n) && n > 0);
+    return list.includes(d);
+  }
+  const s = Math.max(1, Number(cs.startDay || 1));
+  const e = Math.max(s, Number(cs.endDay || 3));
+  return d >= s && d <= e;
+}
 function maybeShowCurrencyNotice() {
   if (!p || p.done || p.ev === "jail") return;
-  if ((p.day || 1) < 1 || (p.day || 1) > 3) return;
+  const cs = getCurrencyCfg();
+  if (!shouldShowCurrencyOnDay(p.day || 1, cs)) return;
   if (p.currencyNoticeDay === p.day) return;
   p.currencyNoticeDay = p.day;
   if (typeof save === "function") save();
   if (modal && modal.open) return;
+  const unit = getGameCurrencyUnit();
+  const badge = String(cs.badgeText || (unit + " = หน่วยค่าเงินของเกมกะลาแลนด์"));
+  const desc = String(cs.descText || (unit + " คือหน่วยค่าเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเกมกะลาแลนด์"));
   show(
-    "💴 แนะนำหน่วยเงินในเกม (วันที่ " + p.day + "/3)",
+    "💴 แนะนำหน่วยค่าเงิน (" + unit + ")",
     '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(12,18,38,.72),rgba(8,12,26,.94)),url(\'assets/pvp/room_corp.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:14px;border:2px solid #fde047;text-align:center;">' +
       '<div style="font-size:38px;margin-bottom:6px;">💴</div>' +
-      '<div style="display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(253,224,71,.16);border:1.5px solid #fde047;color:#fde68a;font-size:16px;font-weight:900;margin-bottom:10px;">K$ = หน่วยค่าเงินของเกมกะลาแลนด์</div>' +
-      '<p style="margin:0 0 12px;font-size:13px;color:#e2e8f0;line-height:1.5;"><b>K$</b> คือหน่วยค่าเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเกมกะลาแลนด์</p>' +
+      '<div style="display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(253,224,71,.16);border:1.5px solid #fde047;color:#fde68a;font-size:16px;font-weight:900;margin-bottom:10px;">' + esc(badge) + '</div>' +
+      '<p style="margin:0 0 12px;font-size:13px;color:#e2e8f0;line-height:1.5;">' + esc(desc) + '</p>' +
       button("เข้าใจแล้ว · ลุยต่อเลย!", "modal.close()", false, "gold") +
     '</div>'
   );
 }
+syncCurrencyCfgFromCloud();
 ensureDailyNotices();
 init();
