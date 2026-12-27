@@ -1488,6 +1488,12 @@ async function init() {
     if(!cfg.events[p.ev]?.[0])p.ev="dm";
     catchUp();
     render();
+    if (p.pvpAttackNotice) {
+      const atkMsg = p.pvpAttackNotice;
+      delete p.pvpAttackNotice;
+      save();
+      setTimeout(() => gameNotice(atkMsg), 350);
+    }
     if(isNew){
       if(typeof genderSelectScreen==="function") genderSelectScreen();
       else creator();

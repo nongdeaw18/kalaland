@@ -486,7 +486,90 @@ const duels = (() => {
     };
   }
 
-  let _curRivalId = "", _curBizId = "", _hiredBuffs = [], _selectedActionId = "", _battleTimer = null;
+  let _curRivalId = "", _curBizId = "", _hiredBuffs = [], _selectedActionId = "", _battleTimer = null, _onlineRivals = [];
+
+  async function fetchOnlineRivals() {
+    if (typeof rtdbSaveEnabled === "undefined" || !rtdbSaveEnabled || typeof rtdbBase !== "function") return [];
+    try {
+      const res = await fetch(rtdbBase() + "/players.json", { cache: "no-store", signal: AbortSignal.timeout(7000) });
+      if (!res.ok) return [];
+      const obj = await res.json();
+      if (!obj || typeof obj !== "object") return [];
+      const myKey = typeof rtdbPlayerKey === "function" ? rtdbPlayerKey(p.name) : "";
+      const allBiz = typeof bizData === "function" ? (bizData()?.businesses || []) : [];
+      const tracks = Object.keys(DISTRICT_ROOMS);
+      const out = [];
+      let idx = 0;
+      for (const [rk, rec] of Object.entries(obj)) {
+        if (!rec || typeof rec !== "object" || rk === myKey) continue;
+        let d = null;
+        try { d = typeof rec.data === "string" ? JSON.parse(rec.data) : rec.data; } catch {}
+        if (!d || typeof d !== "object") continue;
+        const nm = rec.name || d.name || decodeURIComponent(rk);
+        if (!nm || nm === p.name || nm === "ผู้เล่นทั่วไป" || nm === "ผู้ทดสอบระบบ") continue;
+        const ownedIds = Array.isArray(d.biz?.owned) ? d.biz.owned : [];
+        const bizObjs = ownedIds.map((bid) => {
+          const bz = allBiz.find((x) => x.id === bid);
+          if (!bz) return null;
+          const lv = Math.max(1, Number(d.biz?.levels?.[bid] || 1));
+          return { id: bz.id, name: bz.name, img: bz.img, level: lv, value: Math.round((bz.price || 25000) * (1 + (lv - 1) * 0.45)) };
+        }).filter(Boolean);
+        const tr = d.startTrack && DISTRICT_ROOMS[d.startTrack] ? d.startTrack : tracks[idx % tracks.length];
+        out.push({
+          id: "online_" + rk,
+          rtdbKey: rk,
+          isOnlinePlayer: true,
+          name: nm,
+          title: d.pvpTitle || d.pvp?.title || "ผู้เล่นออนไลน์",
+          track: tr,
+          avatar: d.playerAvatar || "assets/pvp/my_home.jpg",
+          level: Math.max(1, Number(d.pvp?.level || 1)),
+          day: Math.max(1, Number(d.day || 1)),
+          cash: Math.max(0, Number(d.cash || 0)),
+          wealth: Math.min(100, Math.round(Math.max(0, Number(d.cash || 0)) / 5000)),
+          risk: Number(d.risk || 15),
+          connPower: 24 + (Array.isArray(d.lovers) ? d.lovers.length * 10 : 0),
+          defBuffs: Array.isArray(d.pvp?.defBuffs) ? d.pvp.defBuffs : [],
+          businesses: bizObjs,
+        });
+        idx++;
+      }
+      _onlineRivals = out;
+      return out;
+    } catch {
+      return _onlineRivals;
+    }
+  }
+
+  async function syncOnlineTakeoverToDefender(rv, targetBiz, won, cashDelta) {
+    if (!rv?.isOnlinePlayer || !rv.rtdbKey || typeof rtdbBase !== "function") return;
+    try {
+      const url = rtdbBase() + "/players/" + rv.rtdbKey + ".json";
+      const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(7000) });
+      if (!res.ok) return;
+      const rec = await res.json();
+      if (!rec || typeof rec !== "object") return;
+      const defData = typeof rec.data === "string" ? JSON.parse(rec.data) : rec.data;
+      if (!defData || typeof defData !== "object") return;
+      defData.biz ??= { owned: [], levels: {} };
+      defData.biz.owned ??= [];
+      if (won) {
+        defData.biz.owned = defData.biz.owned.filter((bid) => bid !== targetBiz.id);
+        defData.cash = Math.max(0, Number(defData.cash || 0) - cashDelta);
+        defData.pvpAttackNotice = "⚔️ คุณถูก " + p.name + " บุกยึดกิจการ " + targetBiz.name + " และเสียเงิน −" + num(cashDelta) + " KU¥!";
+      } else {
+        const gain = Math.round(cashDelta * 0.6);
+        defData.cash = Number(defData.cash || 0) + gain;
+        defData.pvpAttackNotice = "🛡️ ป้องกันเมืองสำเร็จ! " + p.name + " บุกยึด " + targetBiz.name + " ไม่ผ่าน คุณได้ค่าชดเชย +" + num(gain) + " KU¥";
+      }
+      const nextPayload = { ...rec, updatedAt: Date.now(), pvpDirty: true, data: JSON.stringify(defData) };
+      await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(nextPayload) });
+    } catch {}
+  }
+
+  function findRivalById(id) {
+    return _onlineRivals.find((x) => x.id === id) || ensureRivals().find((x) => x.id === id);
+  }
 
   function open() {
     if (p.done) return;
@@ -498,6 +581,9 @@ const duels = (() => {
     _selectedActionId = "";
     computePvpTitle();
     renderMap();
+    fetchOnlineRivals().then(() => {
+      if (!el.hidden && !_curRivalId) renderMap();
+    });
   }
 
   function close() {
@@ -532,6 +618,13 @@ const duels = (() => {
 
     const myAv = (typeof getPlayerAvatarUrl === "function" ? getPlayerAvatarUrl() : "") || "assets/pvp/my_home.jpg";
 
+    const onlineBar = _onlineRivals.length
+      ? `<div style="display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:rgba(12,24,48,.94);border-bottom:1px solid rgba(56,189,248,.35);">
+          <span style="font-size:11px;font-weight:800;color:#38bdf8;white-space:nowrap;align-self:center;">🌐 ออนไลน์ (${_onlineRivals.length}):</span>
+          ${_onlineRivals.map((rv) => `<button type="button" onclick="duels.openRival('${esc(rv.id)}')" style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#1e293b;border:1px solid #38bdf8;color:#f8fafc;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;"><img src="${esc(rv.avatar)}" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">${esc(rv.name)} (🏢${(rv.businesses||[]).length})</button>`).join("")}
+        </div>`
+      : "";
+
     el.innerHTML = `
       <div class="pvpWrap">
         <div class="pvpTopBar">
@@ -541,6 +634,7 @@ const duels = (() => {
           </div>
           <button type="button" class="pvpCloseBtn" onclick="duels.close()">× ออก</button>
         </div>
+        ${onlineBar}
         <div class="pvpMapStage" style="background-image:url('assets/pvp/pvp_map.jpg')">
           <button type="button" class="pvpPin myCityPin" style="left:${myX}%;top:${myY}%" onclick="duels.openMyCity()">
             <div class="pvpPinAv myAv"><img src="${esc(myAv)}" alt=""><span class="pvpPinShield">${st.defBuffs.length}/2</span></div>
@@ -623,8 +717,7 @@ const duels = (() => {
   }
 
   function openRival(rivalId) {
-    const rivals = ensureRivals();
-    const rv = rivals.find((x) => x.id === rivalId);
+    const rv = findRivalById(rivalId);
     if (!rv) return;
     _curRivalId = rv.id;
     _hiredBuffs = [];
@@ -658,8 +751,7 @@ const duels = (() => {
   }
 
   function renderRivalRoom() {
-    const rivals = ensureRivals();
-    const rv = rivals.find((x) => x.id === _curRivalId);
+    const rv = findRivalById(_curRivalId);
     if (!rv) return renderMap();
     const rm = DISTRICT_ROOMS[rv.track] || DISTRICT_ROOMS.corp;
     const targetBiz = (rv.businesses || []).find((b) => b.id === _curBizId) || rv.businesses?.[0];
@@ -762,8 +854,7 @@ const duels = (() => {
   }
 
   function launchTakeover(actionId) {
-    const rivals = ensureRivals();
-    const rv = rivals.find((x) => x.id === _curRivalId);
+    const rv = findRivalById(_curRivalId);
     const targetBiz = (rv?.businesses || []).find((b) => b.id === _curBizId);
     const ac = PVP_ACTIONS.find((x) => x.id === actionId);
     if (!rv || !targetBiz || !ac) return;
@@ -885,6 +976,7 @@ const duels = (() => {
       const newTitle = computePvpTitle();
       summaryLines.push("🏅 ฉายาปัจจุบัน: " + newTitle);
       p.note = "🏆 ยึด " + targetBiz.name + " จาก " + rv.name + " สำเร็จ! (+" + num(cashLoot) + " KU¥)";
+      if (rv.isOnlinePlayer) syncOnlineTakeoverToDefender(rv, targetBiz, true, cashLoot);
       sound("lottery");
     } else {
       st.losses++;
@@ -914,10 +1006,12 @@ const duels = (() => {
       summaryLines.push("⚠️ เสี่ยง +" + riskAdd + "% · ❤️ −" + (ac.energyOnLose || 8));
       summaryLines.push("🏅 ฉายาปัจจุบัน: " + newTitle);
       p.note = "💀 แพ้ศึก " + ac.name + " (" + ac.legalTag + ") เสีย −" + num(fine) + " KU¥";
+      if (rv.isOnlinePlayer) syncOnlineTakeoverToDefender(rv, targetBiz, false, fine);
       sound("siren");
     }
 
     save();
+    if (typeof syncNow === "function") syncNow();
 
     const bgUrl = won ? ac.winBg : ac.loseBg;
     const survivalHtml = !won && ac.survivalBubble

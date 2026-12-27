@@ -122,6 +122,7 @@ async function enterRTDB(n,pass){
     const cloudSaved=typeof rec.data==='string'?JSON.parse(rec.data):rec.data;
     rtdbAccount={name:rec.name||n,salt:rec.salt||'',passHash:rec.passHash||''};
     if(cloudSaved&&typeof cloudSaved.day==='number'){
+     if(rec.pvpDirty)return cloudSaved;
      if(localSaved&&localSaved.day>cloudSaved.day)return localSaved;
      return cloudSaved;
     }
