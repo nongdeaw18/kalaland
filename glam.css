@@ -245,11 +245,12 @@ main #scene #actor{bottom:-4%}
 #scene #later{background:#14233bd9;border:1px solid #ffffff99;border-radius:5cqw;padding:1cqw 3cqw}
 #scene #eventPop #bubble{display:flex;align-items:center;gap:1cqw;top:4%;right:auto;left:4%;max-width:65%;width:auto;border:1px solid #fff8;background:#10223ceb;color:white;padding:1.25cqw 3cqw;border-radius:5cqw;font-size:3.55cqw}
 #scene #bubble .head{width:7cqw;height:7cqw;margin:0}
-.episode{position:absolute;bottom:2.4%;left:3%;right:3%;padding:3cqw 3.6cqw;max-height:63%;overflow:auto;border:1px solid var(--accent);border-radius:5cqw;background:linear-gradient(130deg,#342944f5,#101e36fa 62%);box-shadow:0 0 6cqw #0006;animation:cardsIn .36s ease-out;text-align:left}
+.episode{position:absolute;bottom:2%;left:3%;right:3%;padding:2.6cqw 3.4cqw;max-height:76%;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--accent);border-radius:5cqw;background:linear-gradient(130deg,#342944f5,#101e36fa 62%);box-shadow:0 0 6cqw #0006;animation:cardsIn .36s ease-out;text-align:left}
 #scene #eventPop .episode :is(#tag,#story,#cards){all:unset;display:block;color:white}
-#scene #eventPop .episode #tag{color:var(--accent);font-size:5cqw;font-weight:900}
-#scene #eventPop .episode #story{font-size:3.6cqw;line-height:1.45;margin:.5cqw 0 2cqw}
-#scene #eventPop .episode #cards{display:grid;gap:1.4cqw}
+#scene #eventPop .episode #tag{color:var(--accent);font-size:4.6cqw;font-weight:900}
+#scene #eventPop .episode #story{font-size:3.4cqw;line-height:1.4;margin:.4cqw 0 1.6cqw}
+#scene #eventPop .episode #cards{display:grid;gap:1.2cqw;padding-bottom:1cqw}
+#scene #eventPop .episode #cards button:not(:disabled){border-color:rgba(253,224,71,.75)}
 #scene #eventPop #cards button{all:unset;cursor:pointer;display:grid;grid-template-columns:11cqw 1fr 5cqw;gap:0 1cqw;align-items:center;padding:1.45cqw;border-radius:3cqw;border:1px solid #ffffff4d;background:linear-gradient(115deg,#425370,#263752);line-height:1.35}
 #scene #eventPop #cards button:is(:hover,:focus-visible){border-color:var(--accent);background:#435d80}
 #scene #eventPop #cards button:disabled{opacity:.5}
@@ -369,7 +370,7 @@ dialog.notice form{border:none;padding:0;background:none}
 #panel .epRow .head{width:2.6em;height:2.6em;margin:0;flex:none}
 #scene #eventPop.lifeStage #bubble{display:block;position:absolute;inset:0;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden;padding:0;border:0;background:none;box-shadow:none;pointer-events:none;border-radius:0}
 #scene #eventPop.lifeStage #later{z-index:6;top:2%;right:3%}
-#scene #eventPop.lifeStage .episode{z-index:4;max-height:60%;bottom:1.6%}
+#scene #eventPop.lifeStage .episode{z-index:4;max-height:72%;bottom:1.6%}
 #scene #eventPop.lifeStage #cards button{padding:1.05cqw}
 #scene #eventPop.lifeStage #story{font-size:3.55cqw}
 #scene:has(.lifeStage) #actor{left:-19%;right:auto;bottom:13%;animation:breathe 16s infinite!important}

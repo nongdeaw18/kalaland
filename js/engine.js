@@ -145,8 +145,12 @@ function forcedWorstChoice() {
   const options = eventOptions();
   if (!options || options.length < 2) return -1;
   const req = specialStatReq();
-  const lack = p.beauty < req.beauty || p.energy < req.energy || p.iq < req.iq || p.luck < req.luck;
-  if (!lack) return -1;
+  const lackCount =
+    (p.beauty < req.beauty ? 1 : 0) +
+    (p.energy < req.energy ? 1 : 0) +
+    (p.iq < req.iq ? 1 : 0) +
+    (p.luck < req.luck ? 1 : 0);
+  if (lackCount < 2) return -1;
   const risks = options.map((a) => Number(a[3] || 0));
   const maxR = Math.max(...risks), minR = Math.min(...risks);
   let worstIdx = 0;
@@ -652,7 +656,14 @@ function act(i) {
   const forced = forcedWorstChoice();
   if (forced >= 0 && i !== forced) return;
   if(forced < 0 && cfg.paths?.[p.ev] && (p.cash+eventOptions()[i][2]<0||!eventVisible()))return;
-  if(staleStory()||(forced < 0 && p.ev==="exposure"&&(i===0&&!p.protection||i!==1&&noWork())))return;
+  if (staleStory()) {
+    p.ev = "dm";
+    p.played = true;
+    delete p.workEventActive;
+    render();
+    return;
+  }
+  if(forced < 0 && p.ev==="exposure"&&(i===0&&!p.protection||i!==1&&noWork()))return;
   let [, label, m, r, a = 0, b = 0, c = 0, d = 0, end] = eventOptions()[i];
   if(p.ev==="wife_hunt"&&forced<0){
     if(i===0&&!canGuardWifeHunt())return;
