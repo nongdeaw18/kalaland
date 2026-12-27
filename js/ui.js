@@ -2168,7 +2168,7 @@ function maybeShowCurrencyNotice() {
     "💴 แนะนำหน่วยเงินในเกม (วันที่ " + p.day + "/3)",
     '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(12,18,38,.72),rgba(8,12,26,.94)),url(\'assets/pvp/room_corp.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:14px;border:2px solid #fde047;text-align:center;">' +
       '<div style="font-size:38px;margin-bottom:6px;">💴</div>' +
-      '<div style="display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(253,224,71,.16);border:1.5px solid #fde047;color:#fde68a;font-size:17px;font-weight:900;margin-bottom:10px;">KU¥ = กาลา ยูไนเต็ด เยน</div>' +
+      '<div style="display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(253,224,71,.16);border:1.5px solid #fde047;color:#fde68a;font-size:16px;font-weight:900;margin-bottom:10px;">KU¥ = กะลา ยูไนเต็ด เยน (หน่วยการเงิน)</div>' +
       '<p style="margin:0 0 12px;font-size:13px;color:#e2e8f0;line-height:1.5;"><b>KU¥</b> คือหน่วยเงินหลักที่ใช้ซื้อขาย จ้างงาน ลงทุนกิจการ และประลอง PvP ในเมืองกะลาแลนด์</p>' +
       button("เข้าใจแล้ว · ลุยต่อเลย!", "modal.close()", false, "gold") +
     '</div>'
