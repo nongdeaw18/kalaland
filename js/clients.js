@@ -395,9 +395,14 @@ function drawDM() {
   $("receipt").hidden = true;
   $("dmAnswer").hidden = !selected && !focusedLoan;
   $("dmList").classList?.toggle("picked",!!selected||focusedLoan);
+  const brokerHtml = (typeof isDarkBrokerHere === "function" && isDarkBrokerHere())
+    ? '<button type="button" class="msg dm-gold" onclick="openDarkBrokerModal()">' +
+      '<img class="head" src="assets/npcs/vip_broker.jpg" alt="" style="object-fit:cover">' +
+      '<span><strong>🕶️ นายหน้าโลกมืด</strong><span>มีดีลลับสายพิเศษ 30%</span><b>✦ กดคุย</b></span></button>'
+    : "";
   html(
     "dmList",
-    loanHtml + offers
+    loanHtml + brokerHtml + offers
       .map((o) => {
         const pos = (o.kind === "venue" ? book().venueOffers : book().offers).indexOf(o),
           active = selected === o;

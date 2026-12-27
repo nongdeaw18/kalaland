@@ -89,6 +89,125 @@ function partnerItemBuff(track){
  return bonusPct;
 }
 const AUTH_AMULET_ITEM={id:'auth_amulet',name:'🙏 พระเครื่องโบราณ',price:15000,img:'assets/items/auth_amulet.jpg',desc:'ซื้อครั้งเดียวติดตัว · ปลดล็อกสิทธิ์สุ่มเจอ 7 NPC สายพิเศษทุกสถานที่ + 🎲 ดวง +5'};
+const WINE_ITEM={id:'auth_wine',name:'🍷 ไวน์นำเข้าพรีเมียม',price:6500,img:'assets/items/auth_wine.jpg',desc:'ซื้อเก็บไว้ได้ · เปิดใช้มีผล 7 วัน ชี้พิกัดและดึงดูดนายหน้าโลกมืดให้เจอง่ายขึ้น'};
+function wineBuffDaysLeft(){return p?.wineBuffUntil?Math.max(0,p.wineBuffUntil-(p.day||1)):0;}
+function buyPremiumWine(){
+ if(catchUp())return render();
+ if(p.done||p.ev==='jail'||p.cash<WINE_ITEM.price)return gameNotice('💰 เงินสด K$ ไม่พอ (ต้องใช้ '+num(WINE_ITEM.price)+' K$)');
+ p.cash-=WINE_ITEM.price;
+ p.wineBottles=(p.wineBottles||0)+1;
+ p.note='🍷 ซื้อไวน์นำเข้าพรีเมียมเก็บไว้แล้ว (มี '+p.wineBottles+' ขวด)';
+ sound('coin');save();render();openAuthorityGiftShop();
+}
+function usePremiumWine(){
+ if(catchUp())return render();
+ if(p.done||p.ev==='jail'||!(p.wineBottles>0))return;
+ p.wineBottles-=1;
+ p.wineBuffUntil=Math.max(p.day||1,p.wineBuffUntil||0)+7;
+ const b=ensureDarkBrokerState(true);
+ const vName=typeof venueName==='function'?venueName(b.venue):('สถานที่ #'+(b.venue+1));
+ p.note='🍷 เปิดไวน์นำเข้าพรีเมียม! (มีผล '+wineBuffDaysLeft()+' วัน) · พิกัดนายหน้าโลกมืดตอนนี้อยู่ที่ '+vName;
+ sound('coin');save();render();openAuthorityGiftShop();
+}
+function ensureDarkBrokerState(forcePull=false){
+ p.darkBroker??={nextDay:15,venue:0,cost:22000,statKey:'iq',statReq:60,lastMoveDay:0};
+ const b=p.darkBroker;
+ const maxV=Math.max(0,Number(p.unlockedVenue||0));
+ const wineOn=wineBuffDaysLeft()>0;
+ if(b.lastMoveDay!==p.day||forcePull){
+  b.lastMoveDay=p.day;
+  if(wineOn&&(forcePull||rand(100)<65)){
+   b.venue=p.venue||0;
+  }else{
+   b.venue=maxV>0?rand(maxV+1):0;
+  }
+  if(!b.cost||b.cost<15000){
+   b.cost=18000+rand(15)*1000;
+   b.statKey=['iq','beauty','luck'][rand(3)];
+   b.statReq=55+rand(21);
+  }
+ }
+ if(b.venue>maxV)b.venue=maxV;
+ return b;
+}
+function isDarkBrokerHere(){
+ if(!p||p.done||p.ev==='jail')return false;
+ const b=ensureDarkBrokerState(false);
+ const wineOn=wineBuffDaysLeft()>0;
+ const readyDay=wineOn?Math.min(b.nextDay||15,Math.max(5,(b.lastUsedDay||0)+15)):(b.nextDay||15);
+ return (p.day||1)>=readyDay && b.venue===(p.venue||0);
+}
+function openDarkBrokerModal(){
+ if(catchUp())return render();
+ if(!p||p.done||p.ev==='jail')return;
+ const b=ensureDarkBrokerState(false);
+ const statNames={iq:'🧠 ฉลาด',beauty:'✨ เสน่ห์',luck:'🎲 ดวง'};
+ const sLabel=statNames[b.statKey]||'🧠 ฉลาด';
+ const curStat=Number(p[b.statKey]||0);
+ const statOk=curStat>=b.statReq;
+ const cashOk=(p.cash||0)>=b.cost;
+ const freeSlot=(p.lovers||[]).length<slots();
+ const canHire=statOk&&cashOk&&freeSlot;
+ show(
+  '🕶️ นายหน้าโลกมืด (รอบทุก 15 วัน)',
+  '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(18,10,28,.6),rgba(8,10,22,.95)),url(\'assets/pvp/room_grey_under.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:12px;border:1.5px solid #c084fc;">'+
+   '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">'+
+    '<img src="assets/npcs/vip_broker.jpg" alt="" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2.5px solid #fde047;flex-shrink:0;">'+
+    '<div style="text-align:left;"><strong style="color:#fde68a;font-size:15px;">🕶️ นายหน้าโลกมืด</strong><div style="font-size:12px;color:#f1f5f9;margin-top:3px;line-height:1.45;">"ฉันไม่อยู่กับที่หรอกนะ เจอตัวฉันได้แสดงว่ามีวาสนา... ถ้าเงินถึงและสเตตัสผ่าน ฉันมีโอกาส <b>30%</b> ที่จะดึง 1 ใน 7 สายพิเศษระดับท็อปมาให้คุณทันที!"</div></div>'+
+   '</div>'+
+   '<div class="pvpInfoCard" style="margin-bottom:10px;">'+
+    '<div>💰 ค่าประสานงาน: <b style="color:'+(cashOk?'#4ade80':'#f87171')+';">'+num(b.cost)+' K$</b> (คุณมี '+num(p.cash)+' K$)</div>'+
+    '<div>🎯 เงื่อนไขสเตตัสสุ่มรอบนี้: <b style="color:'+(statOk?'#4ade80':'#f87171')+';">'+sLabel+' ≥ '+b.statReq+'</b> (คุณมี '+curStat+')</div>'+
+    '<div>👥 ช่อง Connection: <b style="color:'+(freeSlot?'#4ade80':'#f87171')+';">'+(p.lovers?.length||0)+'/'+slots()+'</b>'+(freeSlot?' (ว่างพร้อมรับ)':' (เต็มแล้ว ต้องว่างอย่างน้อย 1 ช่อง)')+'</div>'+
+    '<div style="font-size:11.5px;color:#fde68a;margin-top:4px;">🎲 โอกาสได้ NPC สายพิเศษ: <b>30%</b> (ใช้บริการได้ทุก 15 วัน)</div>'+
+   '</div>'+
+   '<div class="pvpTwoBtn">'+
+    button('ไว้รอบหน้า','modal.close()',false,'')+
+    button('🤝 จ้างประสานงาน ('+num(b.cost)+' K$)','hireDarkBroker()',!canHire,'gold')+
+   '</div>'+
+  '</div>'
+ );
+}
+function hireDarkBroker(){
+ if(catchUp())return render();
+ if(!p||p.done||p.ev==='jail')return;
+ const b=ensureDarkBrokerState(false);
+ if((p.cash||0)<b.cost||Number(p[b.statKey]||0)<b.statReq||(p.lovers||[]).length>=slots())return;
+ p.cash-=b.cost;
+ b.lastUsedDay=p.day;
+ b.nextDay=p.day+15;
+ b.cost=18000+rand(15)*1000;
+ b.statKey=['iq','beauty','luck'][rand(3)];
+ b.statReq=55+rand(21);
+ b.venue=rand(Math.max(1,(p.unlockedVenue||0)+1));
+ const success=rand(100)<30;
+ if(success){
+  const pool=(cfg.careers||[]).filter(c=>c&&c.enabled&&isSpecialAuthority(c));
+  const cObj=pool.length?pool[rand(pool.length)]:null;
+  if(cObj){
+   let id=cObj.id+100;
+   while(p.lovers.includes(id))id+=1000;
+   const used=Object.values(p.links||{}).map(v=>v.slot);
+   const slot=Array.from({length:slots()},(_,i)=>i).find(i=>!used.includes(i));
+   const rawPool=cfg?.npcNamesMale?.length?cfg.npcNamesMale:nicknames;
+   const nm=rawPool[rand(rawPool.length)]||'นายท่าน';
+   const rule=AUTH_REQ_MAP[cObj.id];
+   const pick1=rule?rule.sig:AUTH_GIFT_ITEMS[0].id;
+   const subPool=rule?rule.pool:AUTH_GIFT_ITEMS.map(x=>x.id).filter(x=>x!==pick1);
+   const pick2=subPool[rand(subPool.length)];
+   p.lovers.push(id);
+   p.links[id]={slot,kind:'lover',name:nm,gender:'male',avatar:cObj.avatarImage||'assets/npcs/vip_police.jpg',start:p.day,place:p.venue||0,reqGifts:[pick1,pick2],giftVerified:false,giftDueDay:p.day+1};
+   p.note='🎉 นายหน้าโลกมืดดีลสำเร็จ (30%)! ได้ '+nm+' ('+cObj.name+') เข้าช่อง Connection แล้ว!';
+   sound('lottery');modal.close();save();render();
+   setTimeout(()=>openAuthorityRequestModal(id),120);
+   return;
+  }
+ }
+ p.contacts=(p.contacts||0)+5;
+ p.luck=clamp((p.luck||0)+3);
+ p.note='🕶️ นายหน้าโลกมืดดีลไม่ติดรอบนี้ (โอกาส 30%) · ได้ข่าวกรองปลอบใจ 🤝 +5 · 🎲 +3 · เจอกันใหม่วันที่ '+b.nextDay;
+ sound('alert');modal.close();save();render();
+}
 const AUTH_GIFT_ITEMS=[
  {id:'auth_tactical',name:'🔫 ปืนพกแต่งทอง & แว่นดำ',price:11500,img:'assets/items/auth_tactical.jpg',pvpAtk:5,pvpDef:4,pvpNote:'+5% โอกาสชนะ PvP · กันบ้าน PvP −4%'},
  {id:'auth_emblem',name:'🎖️ ตรายศและเหรียญอำนาจ',price:12000,img:'assets/items/auth_emblem.jpg',pvpAtk:4,pvpDef:5,pvpNote:'+4% โอกาสชนะ PvP · กันบ้าน PvP −5%'},
@@ -136,6 +255,14 @@ function openAuthorityGiftShop(){
  const amCard='<button type="button" class="pvpFloatBubble '+(hasAm?'buffBubble':'actionBubble')+'" style="width:100%;margin-bottom:8px;" onclick="buyAncientAmulet()" '+(hasAm||p.cash<AUTH_AMULET_ITEM.price?'disabled':'')+'>'+
   '<img src="'+esc(AUTH_AMULET_ITEM.img)+'" alt="">'+
   '<span><b>'+esc(AUTH_AMULET_ITEM.name)+(hasAm?' ✅ มีแล้ว':'')+'</b><small>'+esc(AUTH_AMULET_ITEM.desc)+'</small><em>'+(hasAm?'ปลดล็อก 7 NPC พิเศษแล้ว':num(AUTH_AMULET_ITEM.price)+' K$')+'</em></span></button>';
+ const wineCnt=Number(p.wineBottles||0), wineDays=wineBuffDaysLeft();
+ const bk=ensureDarkBrokerState(false);
+ const bkVenueTxt=typeof venueName==='function'?venueName(bk.venue):('สถานที่ #'+(bk.venue+1));
+ const wineHtml='<div class="pvpSectionLbl" style="margin:6px 0;">🍷 ไวน์นำเข้าพรีเมียม & นายหน้าโลกมืด (รอบทุก 15 วัน)</div>'+
+  '<div class="pvpBubbleGrid" style="margin-bottom:8px;">'+
+   '<button type="button" class="pvpFloatBubble actionBubble" onclick="buyPremiumWine()" '+(p.cash<WINE_ITEM.price?'disabled':'')+'><img src="'+esc(WINE_ITEM.img)+'" alt=""><span><b>'+esc(WINE_ITEM.name)+(wineCnt>0?' (เก็บ '+wineCnt+')':'')+'</b><small>ซื้อเก็บไว้ได้ · เปิดใช้มีผล 7 วัน</small><em>'+num(WINE_ITEM.price)+' K$</em></span></button>'+
+   '<button type="button" class="pvpFloatBubble buffBubble" onclick="usePremiumWine()" '+(wineCnt<=0?'disabled':'')+'><img src="assets/npcs/vip_broker.jpg" alt=""><span><b>🍷 เปิดใช้ไวน์ (มี '+wineCnt+' ขวด)</b><small>'+(wineDays>0?'✅ กำลังทำงาน (เหลือ '+wineDays+' วัน) · พิกัดนายหน้า: '+esc(bkVenueTxt):'เปิดเพื่อชี้พิกัด & ดึงดูดนายหน้าโลกมืด 7 วัน')+'</small><em>'+(wineCnt>0?'กดเปิดใช้ 1 ขวด':'ยังไม่มีขวด')+'</em></span></button>'+
+  '</div>';
  const pending=(p.lovers||[]).filter(j=>isSpecialAuthority(career(j))&&p.links?.[j]&&!p.links[j].giftVerified);
  const pendingHtml=pending.length
   ? '<div class="pvpInfoCard" style="margin-bottom:8px;border-color:rgba(253,224,71,.65);"><strong style="color:#fde68a;">⏳ รายการที่สายพิเศษขอไว้ (ต้องซื้อก่อนพักผ่อนข้ามวัน):</strong>'+
@@ -157,6 +284,7 @@ function openAuthorityGiftShop(){
   '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(10,16,34,.52),rgba(8,12,26,.94)),url(\'assets/pvp/room_gov_state.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1px solid rgba(253,224,71,.45);">'+
    '<div class="pvpSectionLbl" style="margin:2px 0 6px;">🙏 เงื่อนไขปลดล็อกสุ่ม 7 NPC พิเศษ (ต้องซื้อก่อน)</div>'+
    amCard+
+   wineHtml+
    pendingHtml+
    '<div class="pvpSectionLbl" style="margin:6px 0;">🔵 ของกำนัลประจำสาย & บัฟ PvP (8 ชิ้น)</div>'+
    '<div class="pvpBubbleGrid">'+cards+'</div>'+
