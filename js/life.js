@@ -182,7 +182,7 @@ function lifeAct(n,i){
   else{p.cash+=15000;p.risk=0;p.note='สำเร็จการศึกษาและงานมั่นคง (ต้องอยู่ถึงวันที่ 90+ จึงจะจบเส้นทางนี้ได้)'}
  }
  if(next&&(![40].includes(next)||s.cleared))plan(next,3+rand(3),n)
- if([26,29].includes(n)&&i===2&&!p.rose&&(p.day>=45||p.unlockedVenue>=4)&&rand(100)<15){p.rose=p.day;msg='กุหลาบดำ • ดูเมนูสุขภาพภายใน 19 วัน'}
+ if([26,29].includes(n)&&i===2&&!p.rose&&(!p.roseCooldownUntil||p.day>=p.roseCooldownUntil)&&p.day>=35&&rand(100)<5){p.rose=p.day;msg='กุหลาบดำ • ซื้อยารักษาได้ที่เมนูสุขภาพภายใน 35 วัน'}
  if(msg)p.note+=' • '+msg
  logLife((cfg.events[p.ev]?.[1]||p.ev)+' — '+p.note)
 }
@@ -385,29 +385,65 @@ function showCast(){
 
 // Fictional time-limited story. No link to any actual illness.
 function roseDay(){return p.rose?p.day-p.rose+1:0}
-function healer(){return p.lovers.find(j=>[80,81].includes(career(j)?.id)&&p.links[j]?.kind==='lover'&&lv(j)===8)}
+function healer(){
+ return p.lovers.find(j=>{
+  const c=career(j);
+  return c&&([80,81].includes(c.id)||['gov_state','corp'].includes(c.track))&&lv(j)>=3&&!p.links?.[j]?.away;
+ });
+}
+function roseCurePrice(){
+ let base=18000;
+ if(p.insured)base=Math.round(base*0.5);
+ if(healer()!=null)base=Math.round(base*0.75);
+ return base;
+}
 function roseTick(){
  const day=roseDay()
  if(!day)return
- if(day>=4)p.beauty=clamp(p.beauty-(day<7?5:day<11?8:15))
- p.note+=' • กุหลาบดำ เหลือ '+Math.max(0,20-day)+' วัน'
- if(day>=20){p.done=9;p.note='วันที่ไม่มีใครทักมาอีกแล้ว • กุหลาบดำ'}
+ if(day>=8)p.beauty=clamp(p.beauty-(day<18?2:day<25?4:6))
+ p.note+=' • 🥀 กุหลาบดำ วันที่ '+day+'/35'
+ if(day>=35){
+  const hospFee=Math.min(Math.max(0,p.cash||0),10000);
+  p.cash-=hospFee;
+  p.day+=5;
+  p.rose=0;
+  p.roseCooldownUntil=p.day+30;
+  p.health=4;
+  p.energy=Math.max(20,Math.min(p.energy||20,35));
+  p.note='🏥 ส่งโรงพยาบาลฉุกเฉินรักษากุหลาบดำ (+5 วัน · ค่ารักษา −'+num(hospFee)+' K$ · พักฟื้น 1 วันแล้วสู้ต่อได้!)';
+ }
 }
 function roseMenu(){
  const day=roseDay()
- return '<div class="lifeSummary"><b>🥀 กุหลาบดำ • โรคสมมุติในเกม</b><br>'+(day?'วันที่ '+day+'/20 · '+(day>=15?'งดงาน':day>=7?'ลูกค้าลดลง':day>=4?'เริ่มมีผื่น':'ยังไม่มีผื่น'):'ยังไม่พบกุหลาบดำ')+'<br>ต้องมีคนวงในหมอหรือพยาบาล +8 และยาสารพัดนึก 1 ชิ้นก่อนถึงวันที่ 20</div>'+
- button(p.panacea?'มียาสารพัดนึกแล้ว':'ยาสารพัดนึก · 150,000 K$','roseCare(false)',!!p.panacea||p.cash<150000)+
- (day?button('รักษากุหลาบดำ '+(healer()!=null?'• มีคนวงในที่ช่วยรักษาได้':'• ขาดคนวงในสายแพทย์ +8'),'roseCare(true)',!p.panacea||healer()==null,'gold'):'')
+ const cureCost=roseCurePrice()
+ const discTags=[]
+ if(p.insured)discTags.push('ประกัน −50%')
+ if(healer()!=null)discTags.push('Connection ช่วย −25%')
+ const discLine=discTags.length?' ('+discTags.join(' + ')+')':''
+ return '<div class="pvpInfoCard" style="margin-top:8px;border-color:rgba(244,63,94,.45);"><b>🥀 กุหลาบดำ • โรคพิเศษในเกม</b><div style="font-size:12px;color:#cbd5e1;margin-top:3px;">'+(day?'อาการวันที่ <b>'+day+'/35</b> · '+(day>=25?'งดงานชั่วคราว':day>=15?'ลูกค้าลดลง':day>=8?'เริ่มอ่อนเพลีย':'ระยะเริ่มต้น — ซื้อยารักษาหายขาดได้ทันที'):'ยังไม่พบอาการกุหลาบดำ (ซื้อยาเตรียมไว้ก่อนได้)')+'<br>💊 ยาสารพัดนึก: <b>'+num(cureCost)+' K$</b>'+esc(discLine)+'</div></div>'+
+ '<div class="pvpBubbleGrid" style="margin-top:6px;">'+
+  '<button type="button" class="pvpFloatBubble buffBubble" onclick="roseCare(false)" '+((!!p.panacea||p.cash<cureCost)?'disabled':'')+'><img src="assets/npcs/f_gov_state_4.png" alt=""><span><b>'+(p.panacea?'✅ มียาสารพัดนึกแล้ว':'💊 ซื้อยาสารพัดนึก')+'</b><small>รักษากุหลาบดำหายขาดทันที'+esc(discLine)+'</small><em>'+(p.panacea?'พร้อมใช้':num(cureCost)+' K$')+'</em></span></button>'+
+  (day?'<button type="button" class="pvpFloatBubble actionBubble" onclick="roseCare(true)" '+(!p.panacea?'disabled':'')+'><img src="assets/npcs/f_faith_1.png" alt=""><span><b>✨ ใช้ยารักษาทันที</b><small>หายขาดจากกุหลาบดำและกันติดซ้ำ 30 วัน</small><em>'+(p.panacea?'กดรักษาเลย':'ต้องซื้อยาก่อน')+'</em></span></button>':'')+
+ '</div>'+
+ (day>=15&&!p.panacea&&p.cash<cureCost?'<div style="margin-top:6px;">'+button('🏥 คลินิกฉุกเฉินฟรี (หายขาด · ❤️ −10 · พักฟื้น 1 วัน)','roseFreeCare()',false,'gold')+'</div>':'')
+}
+function roseFreeCare(){
+ if(catchUp())return render()
+ if(!p.rose||p.done||p.ev==='jail')return
+ p.rose=0;p.health=4;p.energy=Math.max(15,(p.energy||20)-10);p.roseCooldownUntil=p.day+30;
+ p.note='🏥 รักษากุหลาบดำที่คลินิกฉุกเฉินฟรีเรียบร้อย (พักฟื้น 1 วัน)'
+ logLife(p.note);render();healthShop()
 }
 function roseCare(cure){
  if(catchUp())return render()
  if(p.done||p.ev==='jail')return
+ const cureCost=roseCurePrice()
  if(cure){
-  if(!p.rose||!p.panacea||healer()==null)return
-  p.rose=0;p.panacea=false;p.note='หายจากกุหลาบดำแล้ว'
+  if(!p.rose||!p.panacea)return
+  p.rose=0;p.panacea=false;p.roseCooldownUntil=p.day+30;p.note='💊 รักษากุหลาบดำหายขาดแล้ว! (กันติดซ้ำ 30 วัน)'
  }else{
-  if(p.panacea||p.cash<150000)return
-  p.cash-=150000;p.panacea=true;p.note='ได้รับยาสารพัดนึก'
+  if(p.panacea||p.cash<cureCost)return
+  p.cash-=cureCost;p.panacea=true;if(p.insured)p.insured=false;p.note='💊 ซื้อยาสารพัดนึกเรียบร้อย (−'+num(cureCost)+' K$)'
  }
  logLife(p.note);render();healthShop()
 }

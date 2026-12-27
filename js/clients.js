@@ -258,7 +258,7 @@ function book() {
     ledger.venueOffers = makeVenueOffers();
     const targetOffers = Math.max(3, Math.min(6, 4 + rand(3) + (p.pulledAllNighter ? 2 : 0) + (typeof currentTheme === "function" && currentTheme().id === "quiet" ? -1 : 0)));
     ledger.offers = makeKalalandOffers(targetOffers);
-    if (p.rose && roseDay() >= 7) ledger.offers = ledger.offers.slice(0, roseDay() >= 15 ? 0 : roseDay() >= 11 ? 1 : 2);
+    if (p.rose && roseDay() >= 15) ledger.offers = ledger.offers.slice(0, roseDay() >= 25 ? 0 : roseDay() >= 20 ? 1 : 2);
   }
   return ledger;
 }

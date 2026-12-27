@@ -1,5 +1,5 @@
 const healthNames=['ปกติ','รอตรวจ','เจ็บป่วย','ต้องรักษา','พักฟื้น']
-const noWork=()=>p.health>=2||!!p.rose&&roseDay()>=15
+const noWork=()=>p.health>=2||!!p.rose&&roseDay()>=25
 const hasMystic=()=>p.lovers?.some(j=>career(j)?.track===circles[4]&&!p.links[j].away)
 const hasRoughPartner=()=>p.lovers?.some(j=>[circles[0],circles[1]].includes(career(j)?.track)&&!p.links?.[j]?.away)
 const roughPartnerCount=()=>p.lovers?.filter(j=>[circles[0],circles[1]].includes(career(j)?.track)&&!p.links?.[j]?.away).length||0
@@ -47,8 +47,9 @@ function healthDay(){
  else if(p.health===1){p.health=p.infected?2:0;p.note+=' • ผลตรวจ '+healthNames[p.health]}
  else if(p.health===2)p.health=3
  if(noWork()){
-  p.beauty=clamp(p.beauty-6);p.energy=clamp(p.energy-6);p.risk=clamp(p.risk+14)
-  p.note+=' • งดงาน ไปที่ร้านค้า › สุขภาพ'
+  p.beauty=clamp(p.beauty-2);
+  p.energy=Math.max(10,clamp(p.energy-3));
+  p.note+=' • พักรักษาตัว ไปที่ร้านค้า › สุขภาพ'
  }
 }
 const pressureText=['ฝากของที่ไม่ทราบที่มา','ขอใช้บัญชีของคุณ','บังคับให้ไปส่งของผิดกฎหมาย','กดดันให้รับผิดแทน','ข่มขู่ให้เปิดบัญชีม้า','บังคับให้ไปขายยา']
@@ -74,8 +75,8 @@ function nextStory(){
   return highEvs[rand(highEvs.length)]
  }
  if(e.exposure?.[0]&&!p.health&&rand(100)<B().healthChance+Math.floor(roughBoost/2))return 'exposure'
- if(!p.rose&&(p.day>=45||p.unlockedVenue>=4)&&(hasRoughPartner()||(p.roughJobs||0)>=2)&&rand(100)<12+roughPartnerCount()*8+Math.min(15,(p.roughJobs||0)*3)){
-  p.rose=p.day;p.note=(p.note?p.note+' · ':'')+'🥀 กุหลาบดำ (จากเสี่ยงสายลุย/อิทธิพล) • ดูเมนูสุขภาพภายใน 19 วัน'
+ if(!p.rose&&(!p.roseCooldownUntil||p.day>=p.roseCooldownUntil)&&p.day>=35&&(p.roughJobs||0)>=6&&(p.risk||0)>=55&&rand(100)<Math.min(10,4+roughPartnerCount()*2)){
+  p.rose=p.day;p.note=(p.note?p.note+' · ':'')+'🥀 กุหลาบดำ • รีบไปซื้อยารักษาที่เมนูสุขภาพ (ภายใน 35 วัน)'
  }
  if(e.faith?.[0]&&hasMystic()&&rand(100)<6)return 'faith'
  return ''
