@@ -116,16 +116,111 @@ function storyEffects(i){
  if(p.ev==='adultery_suit'&&i===1&&p.source!=null){removePartner(p.source);p.note+=' • ยอมความและเลิกคบเพื่อจบคดี'}
  if(p.ev==='milestone'){p.links[p.source].rewarded=true;p.future=career(p.source)?.name||'คนรัก'}
 }
+function partnerHeldByForce(j){
+ const hold=Number(p.links?.[j]?.hold||0);
+ return hold>=65 || (hold>0 && rand(100)<hold);
+}
+function openCollisionPickModal(pair){
+ const a=pair[0], b=pair[1];
+ const la=p.links?.[a], lb=p.links?.[b];
+ const ca=career(a), cb=career(b);
+ if(!la||!lb)return;
+ const imgA=(la.avatar&&!la.avatar.startsWith('blob:'))?la.avatar:(ca?.avatarImage||'assets/npcs/face_01.png');
+ const imgB=(lb.avatar&&!lb.avatar.startsWith('blob:'))?lb.avatar:(cb?.avatarImage||'assets/npcs/face_03.png');
+ show(
+  '✂️ เลือกฝั่งที่จะเก็บไว้',
+  '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(12,16,32,.62),rgba(8,10,22,.94)),url(\'assets/pvp/room_corp.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:10px;border:1.5px solid #fde047;">'+
+   '<div class="pvpInfoCard" style="margin-bottom:8px;text-align:center;"><strong>เลือก Connection ที่จะยืนข้างด้วย (อีกฝั่งจะถูกตัดขาดทันที)</strong></div>'+
+   '<div class="pvpBubbleGrid">'+
+    '<button type="button" class="pvpFloatBubble buffBubble" onclick="resolveCollisionPick('+a+','+b+')" data-confirmed-once="1"><img src="'+esc(imgA)+'" alt=""><span><b>'+esc(la.name)+'</b><small>'+esc(ca?.name||'')+' · Lv.'+(ca?.tier||1)+' · 🔒 '+Number(la.hold||0)+'%</small><em>✓ เลือกเก็บคนนี้</em></span></button>'+
+    '<button type="button" class="pvpFloatBubble buffBubble" onclick="resolveCollisionPick('+b+','+a+')" data-confirmed-once="1"><img src="'+esc(imgB)+'" alt=""><span><b>'+esc(lb.name)+'</b><small>'+esc(cb?.name||'')+' · Lv.'+(cb?.tier||1)+' · 🔒 '+Number(lb.hold||0)+'%</small><em>✓ เลือกเก็บคนนี้</em></span></button>'+
+   '</div>'+
+  '</div>'
+ );
+}
+function resolveCollisionPick(keepId, dropId){
+ const keepC=career(keepId), dropC=career(dropId);
+ const keepName=p.links?.[keepId]?.name||'ฝั่งที่เลือก', dropName=p.links?.[dropId]?.name||'อีกฝั่ง';
+ p.collisionBias??={};
+ if(keepC?.track)p.collisionBias.boostTrack=keepC.track;
+ if(dropC?.track)p.collisionBias.penalizeTrack=dropC.track;
+ p.collisionBias.untilDay=p.day+10;
+ removePartner(dropId);
+ p.risk=clamp((p.risk||0)-5);
+ p.note='✂️ เลือกยืนข้าง '+keepName+' และตัดขาด '+dropName+' แล้ว';
+ modal.close();
+ save();
+ render();
+}
 function clash(i){
- const pair=bonds().pair
- const cs=typeof activeCollisionStory==='function'?activeCollisionStory():null
- if(cs?.extraRisk)p.risk=clamp(p.risk+Number(cs.extraRisk))
- if(i===0){removePartner(pair[0]);removePartner(pair[1]);p.note+=' • พูดความจริง ทั้งคู่บอกเลิก';return}
- if(i===1){removePartner(pair[1]);p.note+=' • เลิกคบคนที่สอง';return}
- const leaver=pair[rand(2)]
- const name=p.links[leaver]?.name||'คนรัก'
- removePartner(leaver)
- p.note+=' • ขอตัวออกไป '+name+' บอกเลิก'
+ const pair=bonds().pair;
+ const cs=typeof activeCollisionStory==='function'?activeCollisionStory():null;
+ if(cs?.extraRisk)p.risk=clamp(p.risk+Number(cs.extraRisk));
+ p.collisionBias??={};
+ if(!pair||pair.length<2)return;
+ // 0: ปฏิเสธเสียงแข็ง
+ if(i===0){
+  const smooth=((p.iq||0)+(p.beauty||0))>=115 && rand(100)<65;
+  p.collisionBias.highTierPenaltyUntil=p.day+6;
+  if(smooth){
+   p.risk=clamp(p.risk+6);
+   p.note+=' • ✋ ปฏิเสธเสียงแข็ง เอาตัวรอดมาได้แต่ทั้งคู่ยังระแวง';
+  }else{
+   const kept=[];
+   for(const id of pair){
+    if(partnerHeldByForce(id))kept.push(p.links?.[id]?.name||'');
+    else removePartner(id);
+   }
+   p.risk=clamp(p.risk+10);
+   p.note+=' • ✋ ปฏิเสธแต่โป๊ะแตก!'+(kept.length?' (🔒 บังคับอยู่ช่วยรั้ง '+kept.join(', ')+' ไว้ได้)':' เสียทั้งสองฝั่ง');
+  }
+  return;
+ }
+ // 1: นิ่ง
+ if(i===1){
+  p.risk=clamp(p.risk+5);
+  for(const id of pair){
+   if(p.links?.[id]&&!partnerHeldByForce(id)){
+    p.levels[id]=Math.max(0,(p.levels?.[id]||0)-1);
+   }
+  }
+  p.note+=' • 😐 ทำตัวนิ่งเฉย บรรยากาศตึงเครียดแต่ยังไม่แตกหัก';
+  return;
+ }
+ // 2: วิ่งหนี
+ if(i===2){
+  p.collisionBias.highTierPenaltyUntil=p.day+8;
+  p.collisionBias.badEventBoostUntil=p.day+6;
+  p.risk=clamp(p.risk+14);
+  const leaver=pair[rand(2)];
+  const name=p.links?.[leaver]?.name||'Connection';
+  if(partnerHeldByForce(leaver)){
+   p.note+=' • 🏃 วิ่งหนีออกจากวง (🔒 บังคับอยู่ช่วยรั้ง '+name+' ไม่ให้หลุด!)';
+  }else{
+   removePartner(leaver);
+   p.note+=' • 🏃 วิ่งหนีออกจากวง เสียเครดิตและ '+name+' ตัดขาด';
+  }
+  return;
+ }
+ // 3: เลือกใครคนหนึ่ง -> เปิดหน้าเลือก {A} หรือ {B}
+ if(i===3){
+  setTimeout(()=>openCollisionPickModal(pair),120);
+  p.note+=' • ✂️ กำลังตัดสินใจเลือกยืนข้างฝั่งใดฝั่งหนึ่ง';
+  return;
+ }
+ // 4: กำจัดทั้งสองฝั่ง
+ if(i===4){
+  const loot=6000+rand(9000);
+  p.cash+=loot;
+  p.risk=clamp(p.risk+24);
+  p.darkPull=(p.darkPull||0)+2;
+  p.collisionBias.boostTrack='grey_under';
+  p.collisionBias.untilDay=p.day+14;
+  removePartner(pair[0]);
+  removePartner(pair[1]);
+  p.note+=' • ☠️ กำจัดทิ้งทั้งสองฝั่ง ความสัมพันธ์จบลงถาวร · ยึดผลประโยชน์ +'+num(loot)+' K$';
+  return;
+ }
 }
 function upgradeBond(c){
  if(!c?.events)return

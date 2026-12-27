@@ -181,8 +181,8 @@ function learn(j){
  const s=life(),feeList=cfg?.courseFees||fees,nameList=cfg?.courseNames||courses
  const cost=j===8?0:(feeList[j]??fees[j])
  const [unlocked]=courseRule(j)
- if(p.done||p.ev==='jail'||s.actionDay===p.day||p.energy<=6||cost>p.cash||cost==null||!unlocked)return
- p.energy-=6;p.cash-=cost;s.actionDay=p.day
+ if(p.done||p.ev==='jail'||s.actionDay===p.day||p.energy<=4||cost>p.cash||cost==null||!unlocked)return
+ p.energy-=4;p.cash-=cost;s.actionDay=p.day
  if(j===8){
   s.help++;
   changeK(8);
@@ -194,15 +194,16 @@ function learn(j){
   s.classes++;s.school[j]=(s.school[j]||0)+1
   s.streak=s.lastStudy===p.day-1?s.streak+1:1;s.lastStudy=p.day;s.best=Math.max(s.best||0,s.streak)
   p.iq=clamp(p.iq+(j===3?6:4));changeK(j===1||j===2?5:3)
+  const riskDrop=j===5?6:3
+  p.risk=clamp((p.risk||0)-riskDrop)
   if(j===1||j===2)s.lang++
-  p.note='เรียน'+(nameList[j]||courses[j])+' • ครั้งที่ '+s.school[j]
+  p.note='เรียน'+(nameList[j]||courses[j])+' • ครั้งที่ '+s.school[j]+' · ⚠️ −'+riskDrop+'%'
   if(s.lang===3)plan(39,1)
   if(s.lang===10)plan(43,1)
   if(s.streak===7)plan(42,1)
   if(j===4||j===6)plan(47,2)
   if(s.classes>=10&&s.school[7]&&!s.degree)plan(58,1)
   if(eligible(44))plan(44,2)
-  if(j===5)p.risk=clamp(p.risk-6)
  }
  logLife(p.note);render();journal()
 }
@@ -231,12 +232,12 @@ function journal(){
   const desc=isVol
    ?'💎 มั่งคั่ง +1.5% · ช่วยสังคม'
    :(ok
-    ?('🧠 +'+(i===3?6:4)+(i===5?' · ⚠️ −6%':'')+(dailyTuition[i]?' · รายวัน '+num(dailyTuition[i])+' K$':''))
+    ?('🧠 +'+(i===3?6:4)+' · ⚠️ −'+(i===5?6:3)+'%'+(dailyTuition[i]?' · รายวัน '+num(dailyTuition[i])+' K$':''))
     :('🔒 '+why))
-  const disabled=p.done||doneToday||p.energy<=6||p.cash<cost||!ok
+  const disabled=p.done||doneToday||p.energy<=4||p.cash<cost||!ok
   return '<button type="button" class="pvpFloatBubble '+(isVol?'buffBubble':'actionBubble')+'" style="animation-delay:'+(i*0.16).toFixed(2)+'s" onclick="learn('+i+')" '+(disabled?'disabled':'')+'>'+
    '<img src="'+esc(npcImg)+'" alt="">'+
-   '<span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small><em>'+(cost?num(cost)+' K$':'ฟรี · ❤️ −6')+'</em></span></button>'
+   '<span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small><em>'+(cost?num(cost)+' K$':'ฟรี · ❤️ −4')+'</em></span></button>'
  }).join('')
  const customCards=(cfg?.customCourses||[]).filter(c=>c&&c.enabled!==false).map((c,idx)=>{
   const fee=Number(c.fee||0),eCost=Number(c.energyCost??6)

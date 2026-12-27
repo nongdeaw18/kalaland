@@ -576,7 +576,8 @@ function advance(awake = false, locked = false) {
     if (typeof triggerDailyNotice === "function") setTimeout(() => triggerDailyNotice(), showedCur ? 5400 : 120);
   }
   if (!locked && typeof checkOnlyfansExpiry === "function") setTimeout(() => checkOnlyfansExpiry(), 550);
-  if (!locked && typeof checkEarlySugarAndCrunch === "function") setTimeout(() => checkEarlySugarAndCrunch(), 650);
+  if (!locked && typeof checkBudgetOfferEvent === "function") setTimeout(() => checkBudgetOfferEvent(), 600);
+  if (!locked && typeof checkEarlySugarAndCrunch === "function") setTimeout(() => checkEarlySugarAndCrunch(), 700);
   if (!p.onlyfans && p.ofPastStart && !p.ofPastDone && p.day - p.ofPastStart >= 20) {
     p.ofPastDone = true;
     p.ofForgottenCutscene = true;

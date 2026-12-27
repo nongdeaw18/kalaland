@@ -233,6 +233,29 @@ function partnerDay(){
   if(rand(100)<(l.kind==='lover'?55:25)+(lv(j)>=2?10:0))p.contacts=(p.contacts||0)+c.tier
   if(lv(j)&&rand(100)<15){p.cash+=100*lv(j);if(lv(j)>=7)p.charges=(p.charges||0)+1}
   if(lv(j)>=5&&rand(100)<12)book().referral=rand(3)
+  if(l.hold>0){
+   const tierLv=Math.max(1,Number(c.tier||1))+Math.floor(Math.min(5,lv(j))/2);
+   const decay=l.kind==='lover'?(5+tierLv*2):(3+tierLv);
+   l.hold=Math.max(0,Math.round(l.hold-decay));
+  }
+ }
+ let synHoldBonus=0;
+ for(let a=0;a<p.lovers.length;a++){
+  for(let b=a+1;b<p.lovers.length;b++){
+   const ca=career(p.lovers[a]), cb=career(p.lovers[b]);
+   const la=p.links?.[p.lovers[a]], lb=p.links?.[p.lovers[b]];
+   if(!ca||!cb||!la||!lb||la.away||lb.away)continue;
+   if(trackMatchup(ca.track,cb.track)===1){
+    const avgHold=((la.hold||0)+(lb.hold||0))/2;
+    if(avgHold>=20)synHoldBonus+=Math.max(1,Math.round(avgHold/28));
+   }
+  }
+ }
+ if(synHoldBonus>0){
+  delta[0]+=synHoldBonus;
+  delta[1]+=synHoldBonus;
+  delta[2]+=Math.max(1,Math.floor(synHoldBonus*0.8));
+  delta[3]+=synHoldBonus;
  }
  ;['energy','iq','luck','beauty'].forEach((k,i)=>p[k]=clamp(p[k]+delta[i]))
  p.lastBuff=delta
@@ -357,11 +380,13 @@ function showLink(j){
  const relLv=Math.min(5,level)
  const bigImg=(l.avatar&&!l.avatar.startsWith('blob:')?l.avatar:(c?.avatarImage&&!c.avatarImage.startsWith('blob:')?c.avatarImage:'assets/npcs/face_01.png'));
  const gMark=l.gender==='female'?'♀':'♂';
+ const holdVal=Math.max(0,Math.min(100,Number(l.hold||0)));
+ const holdCostCash=1500+(c?.tier||1)*800;
  html("matchBody",'<div class="meet" style="display:grid;grid-template-columns:1fr 118px;gap:12px;align-items:center;text-align:left;padding:12px;">'+
   '<div style="min-width:0;">'+
    '<h3 style="margin:0 0 2px;">'+esc(l.name)+' '+gMark+' · '+(l.kind==="lover"?"คนวงใน":"เส้นสาย")+' +'+(relLv)+'/5</h3>'+
    '<div style="font-weight:700;color:#fde68a;margin-bottom:4px;">'+esc(c?.name||cfg.jobs[j])+'</div>'+
-   '<div style="font-size:.92em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'+trackIconHtml(c?.track,34)+'<span><b>Lv.'+(c?.tier||1)+'</b>'+(l.away?" · ไม่มาวันนี้":" · "+num(incomeDM(j))+" K$/วัน")+(influence(j)?' · ⚡ '+influence(j)+'%':'')+'</span></div>'+
+   '<div style="font-size:.92em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'+trackIconHtml(c?.track,34)+'<span><b>Lv.'+(c?.tier||1)+'</b>'+(l.away?" · ไม่มาวันนี้":" · "+num(incomeDM(j))+" K$/วัน")+(influence(j)?' · ⚡ '+influence(j)+'%':'')+' · 🔒 '+holdVal+'%</span></div>'+
   '</div>'+
   '<img class="bigNpcArt" src="'+esc(bigImg)+'" alt="" onerror="this.onerror=null;this.src=\'assets/npcs/face_01.png\'">'+
  '</div><div class="matchActions">'+
@@ -369,7 +394,40 @@ function showLink(j){
  button(relLv>=5?"เพิ่มความสัมพันธ์เต็ม +5/5":"เพิ่มความสัมพันธ์ +1 · "+rule("plusPrice")+" K$<small>เพิ่มความสัมพันธ์ (ปัจจุบัน +"+relLv+"/5 · เพิ่มรายได้และสเตตัส)</small>","sideAction("+j+")",relLv>=5||p.cash<rule("plusPrice"))+
  "</div>"+
  (canBaby?button("👶 ขอมีลูกด้วย","haveBaby("+j+")",false,"gold"):"")+
- button("เลิกคบ","unlinkNPC("+j+")",false,"nextNPC"))
+ button("เลิกคบ","unlinkNPC("+j+")",false,"nextNPC")+
+ '<div class="pvpInfoCard" style="margin-top:8px;">'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;"><strong>🔒 บังคับอยู่ ('+holdVal+'%)</strong><small style="color:#94a3b8;">กันหลุดตอนคู่ขัดแย้ง · ลดทุกวัน</small></div>'+
+  '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">'+
+   button("🧠<small>−4 · +24%</small>","holdConnection("+j+",'iq')",holdVal>=100||(p.iq||0)<15)+
+   button("💰<small>"+num(holdCostCash)+" K$</small>","holdConnection("+j+",'cash')",holdVal>=100||p.cash<holdCostCash,"gold")+
+   button("✨<small>−4 · +24%</small>","holdConnection("+j+",'beauty')",holdVal>=100||(p.beauty||0)<15)+
+  '</div>'+
+ '</div>')
+}
+function holdConnection(j,mode){
+ if(catchUp())return render();
+ const l=p.links?.[j], c=career(j);
+ if(!l||!c||p.done||p.ev==='jail')return;
+ const cur=Number(l.hold||0);
+ if(cur>=100)return;
+ const cashCost=1500+(c.tier||1)*800;
+ if(mode==='iq'){
+  if((p.iq||0)<15)return gameNotice("🧠 ฉลาดไม่พอ");
+  p.iq=clamp(p.iq-4);
+  l.hold=Math.min(100,cur+24);
+  p.note="🔒 ใช้ 🧠 บังคับอยู่กับ "+l.name+" ("+l.hold+"%)";
+ }else if(mode==='cash'){
+  if(p.cash<cashCost)return gameNotice("💰 เงินสด K$ ไม่พอ");
+  p.cash-=cashCost;
+  l.hold=Math.min(100,cur+28);
+  p.note="🔒 ใช้ 💰 บังคับอยู่กับ "+l.name+" ("+l.hold+"% · −"+num(cashCost)+" K$)";
+ }else if(mode==='beauty'){
+  if((p.beauty||0)<15)return gameNotice("✨ เสน่ห์ไม่พอ");
+  p.beauty=clamp(p.beauty-4);
+  l.hold=Math.min(100,cur+24);
+  p.note="🔒 ใช้ ✨ บังคับอยู่กับ "+l.name+" ("+l.hold+"%)";
+ }
+ sound("coin");save();render();showLink(j);
 }
 async function haveBaby(j){
  if(catchUp())return render()

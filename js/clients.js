@@ -86,11 +86,17 @@ const sugarDM = [
   ["เสี่ยผู้มีอิทธิพล · ส่งเสียเต็มตัว", "ไม่ต้องเหนื่อยแล้ว มาอยู่ในการดูแลของเสี่ย เดี๋ยวดูแลให้ทั้งหมด", 35000, 20, "assets/npcs/sugar_daddy_2.jpg"],
 ];
 function specialDM(ledger,kind,index,options) {
-  const [name,ask,rate,risk,portrait]=options[index];
+  const [name,ask,rate,baseRisk,portrait]=options[index];
+  const risk = Number(baseRisk || 0) + 15;
   const id=({danger:10000,gold:20000,referral:30000,sugar:35000})[kind]+index;
   const slot=rand(ledger.offers.length+1);
   const isImg=typeof portrait==="string";
   ledger.offers.splice(slot,0,{id,kind:kind==="sugar"?"gold":kind,index,name,ask,rate,risk,portrait:isImg?0:portrait,img:isImg?portrait:""});
+}
+function offerEnergyCost(o) {
+  const isDark = o?.track === "grey_under" || o?.kind === "danger";
+  if (isDark) return p?.loan ? 16 : 10;
+  return p?.loan ? 8 : 4;
 }
 function scheduleDM(ledger) {
   // Roll once per day. Keep pre-update offers and all saved answers intact.
@@ -302,7 +308,7 @@ function currentOffers() {
 }
 function drawGauge(delta = 0) {
   const wealthGoal = Number(cfg?.wealthGoal || 500000);
-  const bonusWealth = Number(p.communityWealth || 0);
+  const bonusWealth = Number(p.communityWealth || 0) - Number(p.gloryPenalty || 0);
   const freezeLeft = p.wealthFreezeUntil ? Math.max(0, p.wealthFreezeUntil - p.day) : 0;
   const wealthPct = freezeLeft > 0 ? 0 : Math.max(0, Math.min(100, Math.round((Math.max(0, p.cash || 0) / wealthGoal) * 100 + bonusWealth)));
   if ($("wealth")) {
@@ -401,7 +407,7 @@ function drawDM() {
   if (focusedLoan) {
     loanBubble();
   } else if (selected) {
-    const energyCost = p.loan ? 20 : 10;
+    const energyCost = offerEnergyCost(selected);
     const relTag = offerRelationshipLabel(selected);
     const stIconMap = { endurance: "❤️", intelligence: "🧠", luck: "🎲", charm: "✨" };
     const extraStat = selected.statEffect && selected.statEffect.delta
@@ -439,7 +445,7 @@ function drawDM() {
         button(
           "✓ รับงาน",
           "answerDM(" + selected.id + "," + p.day + ",true)",
-          p.energy <= 10,
+          p.energy <= energyCost,
         ) +
         "</div>",
     );
@@ -467,7 +473,7 @@ function selectLoanBubble() {
 function answerDM(id, day, accept) {
   if (catchUp() || day !== p.day) return render();
   const offer = currentOffers().find((o) => o.id === id);
-  const eCost = p.loan ? 20 : 10;
+  const eCost = offerEnergyCost(offer);
   if (!offer || focusedDM !== id || (accept && p.energy <= eCost)) return;
   decideDM(offer,accept);
   if(accept)sound(p.lastScamPopup?"alert":"coin");
@@ -521,10 +527,11 @@ function decideDM(offer,accept) {
     const betrayal = !cheated && typeof rollHiddenDealBetrayal === "function" ? rollHiddenDealBetrayal(offer.track, basePay) : null;
     const payAmount = betrayal ? Math.max(0, basePay - betrayal.lost) : basePay;
     p.contacts=(p.contacts||0)+rule("connect");p.cash += payAmount;
-    p.energy -= (p.loan ? 20 : 10);
+    p.energy -= offerEnergyCost(offer);
     const themeRiskMult = typeof currentTheme === "function" ? currentTheme().riskMult : 1;
     const prisonRiskMult = (p.riskDoubleUntil && p.day < p.riskDoubleUntil) ? 2 : 1;
-    p.risk = clamp(p.risk + Math.max(1, Math.round(offer.risk * themeRiskMult * prisonRiskMult)) + (betrayal ? betrayal.riskAdd * prisonRiskMult : 0));
+    const baseOfferRisk = Number(offer.risk || 0) + (offer.kind === "normal" || offer.kind === "venue" ? 10 : 0);
+    p.risk = clamp(p.risk + Math.max(1, Math.round(baseOfferRisk * themeRiskMult * prisonRiskMult)) + (betrayal ? betrayal.riskAdd * prisonRiskMult : 0));
     if (offer.kind === "venue") {
       ledger.venuePaid ??= [];
       ledger.venuePaid.push({ day: p.day, id, amount: payAmount, careerId: offer.careerId, track: offer.track });

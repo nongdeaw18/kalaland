@@ -1002,6 +1002,13 @@ function buildKalalandConfig(tracksArr, careersArr, eventsArr, adminBg = "", pla
     dm: [true, "💬 งานเข้ามาใหม่", "เลือกงานจากบับเบิ้ลด้านล่าง", "", false, 0, []],
     jail: [true, "🚔 โดนจับเข้าห้องขัง!", "ตำรวจลงพื้นที่ตรวจค้น", "เลือกทางจัดการคดี", true, 0, []],
     lotto: [true, "🎟️ ลุ้นโชคประจำวัน", "ลองเสี่ยงดวงดูสักใบไหม", "", false, 0, []],
+    collision: [true, "💥 โลกกลมเกินไป · ดีลซ้อนดีล", "นี่คุณแอบเดินดีลกับฝั่งที่ขัดผลประโยชน์กับผมอยู่เหรอ?!", "คู่ขัดผลประโยชน์มาเจอกันต่อหน้า คุณจะจัดการอย่างไร?", true, 1, [
+      ["✋", "ปฏิเสธเสียงแข็ง", 0, 0],
+      ["😐", "นิ่ง", 0, 0],
+      ["🏃", "วิ่งหนี", 0, 0],
+      ["✂️", "เลือกใครคนหนึ่ง", 0, 0],
+      ["☠️", "กำจัดทั้งสองฝั่ง", 0, 0],
+    ]],
   };
   const eventMedia = {};
 
@@ -2108,6 +2115,23 @@ function runAdminTestCase(id) {
       render();
       lotto();
       break;
+    case "budget_offer":
+      p.day = 7;
+      p.cash = 25000;
+      render();
+      openBudgetOfferEvent();
+      break;
+    case "collision_test":
+      p.lovers = [0, 6];
+      p.links = {
+        0: { name: "ต้นกล้า", kind: "lover", slot: 0, hold: 70, avatar: "assets/npcs/05.webp" },
+        6: { name: "แพรวา", kind: "fling", slot: 1, hold: 15, avatar: "assets/npcs/f_corp_5.png" },
+      };
+      p.levels = { 0: 2, 6: 2 };
+      p.ev = "collision";
+      p.played = false;
+      render();
+      break;
   }
 }
 // Universal confirmation overlay for all 2-column NPC cards (.pvpFloatBubble) outside PvP
@@ -2250,6 +2274,86 @@ function maybeShowCurrencyNotice() {
   _dailyNoticeFade = setTimeout(() => el.classList.add("fadeOut"), 4650);
   _dailyNoticeTimer = setTimeout(() => { el.hidden = true; el.classList.remove("fadeOut"); }, 5000);
   return true;
+}
+const BUDGET_OFFER_QUOTES = [
+  "มีแบบสวิงไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "รับงาน NV ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "รับงาน V ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "ออกเดี่ยวได้ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "ถ้ามีถ่ายคลิปด้วยล่ะ เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "แต่งแบบคอสเพลย์ได้ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "ไปกับแขกฝรั่งไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "ไปกับหนุ่มอินเดียไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "รับพวกทำของไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "มีแบบ B2B ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "ทำประตูหลังได้ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "คืนนี้ไปงานปาร์ตี้ปิดห้อง VIP กับกลุ่มเพื่อนพี่ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "รับงานเอ็นเตอร์เทนแขกขาใหญ่ต่างชาติทั้งคืนไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "ขอให้เซ็นสัญญารับงานลับห้ามบอกใครเลยได้ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "ช่วยแวะไปต้อนรับแขกในห้องลับหลังบ่อนหน่อยได้ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "แต่งตัวจัดเต็มลงเรือยอชต์ปาร์ตี้กลางทะเลไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "รับงานถ่ายคอนเทนต์ลับเฉพาะกลุ่มสมาชิก VIP ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "คืนนี้ไปดูแลแขกผู้ใหญ่ที่เพนต์เฮาส์ส่วนตัวไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "เป็นคู่ควงออกงานใต้ดินคืนนี้แบบไม่ถามอะไรมากได้ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "รับทริปด่วนค้างคืนต่างจังหวัดแบบไม่มีคิวพักไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+  "ยอมทำตามเงื่อนไขพิเศษของลูกค้า VIP คืนนี้ได้ไหม เดี๋ยวพี่เพิ่มบัลเจ็ตให้",
+];
+const BUDGET_OFFER_NPCS = ["assets/npcs/sugar_daddy_1.jpg", "assets/npcs/sugar_daddy_2.jpg", "assets/npcs/sugar_daddy_3.jpg", "assets/pvp/npc_seduce.jpg", "assets/pvp/npc_bribe.jpg"];
+function openBudgetOfferEvent() {
+  if (!p || p.done || p.ev === "jail") return;
+  const quote = BUDGET_OFFER_QUOTES[Math.floor(Math.random() * BUDGET_OFFER_QUOTES.length)];
+  const npcImg = BUDGET_OFFER_NPCS[Math.floor(Math.random() * BUDGET_OFFER_NPCS.length)];
+  const dayScale = 1 + Math.min(1.5, Math.max(0, (p.day || 1) - 7) * 0.03);
+  const pay = Math.round(((18000 + Math.floor(Math.random() * 27000)) * dayScale) / 100) * 100;
+  p._pendingBudgetOffer = { pay, quote, npcImg };
+  show(
+    "💎 ข้อเสนอพิเศษจากแขก VIP",
+    '<div class="bizRoomBanner" style="background-image:linear-gradient(rgba(18,8,28,.55),rgba(8,12,24,.94)),url(\'assets/pvp/act_seduce.jpg\');background-size:cover;background-position:center;border-radius:14px;padding:12px;border:1.5px solid #fde047;">' +
+      '<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">' +
+        '<img src="' + esc(npcImg) + '" alt="" style="width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #fde047;box-shadow:0 6px 18px #000a;">' +
+        '<div style="background:rgba(15,23,42,.88);border:1px solid rgba(253,224,71,.4);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;color:#f8fafc;">"' + esc(quote) + '"</div>' +
+        '<div style="font-size:18px;font-weight:900;color:#4ade80;">💰 +' + num(pay) + ' ' + esc(getGameCurrencyUnit()) + '</div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">' +
+        button("✕ ปฏิเสธ", "resolveBudgetOffer(false)") +
+        button("✓ รับข้อเสนอ", "resolveBudgetOffer(true)", false, "gold") +
+      '</div>' +
+    '</div>'
+  );
+}
+function resolveBudgetOffer(accept) {
+  const bo = p._pendingBudgetOffer;
+  delete p._pendingBudgetOffer;
+  if (bo && accept) {
+    p.cash += bo.pay;
+    p.risk = clamp((p.risk || 0) + 18 + Math.floor(Math.random() * 8));
+    p.gloryPenalty = Math.min(45, Number(p.gloryPenalty || 0) + 5);
+    p.darkPull = Math.min(8, Number(p.darkPull || 0) + 1);
+    p.note = "💰 รับข้อเสนอพิเศษ VIP +" + num(bo.pay) + " " + getGameCurrencyUnit();
+    sound("coin");
+  } else {
+    p.iq = clamp((p.iq || 0) + 2);
+    p.note = "✋ ปฏิเสธข้อเสนอพิเศษ VIP";
+  }
+  modal.close();
+  save();
+  render();
+}
+function checkBudgetOfferEvent() {
+  if (!p || p.done || p.ev === "jail" || modal.open) return;
+  if (!p.budgetOfferFirstDone && p.day >= 7) {
+    p.budgetOfferFirstDone = true;
+    p.nextBudgetOfferDay = p.day + 2 + rand(5);
+    openBudgetOfferEvent();
+    return;
+  }
+  if (p.budgetOfferFirstDone && p.day >= (p.nextBudgetOfferDay || 10)) {
+    const chance = Math.min(72, 34 + (p.darkPull || 0) * 6);
+    p.nextBudgetOfferDay = p.day + 2 + rand(5);
+    if (rand(100) < chance) {
+      openBudgetOfferEvent();
+    }
+  }
 }
 syncCurrencyCfgFromCloud();
 ensureDailyNotices();
