@@ -287,7 +287,8 @@ function workPay(o){
  const bonusPct=Number.isFinite(Number(p?.incomeBonusPct))?Number(p.incomeBonusPct):(idObj&&Number.isFinite(Number(idObj.incomeBonusPct))?Number(idObj.incomeBonusPct):(statType==="male"?0:10));
  const genderMult=Math.max(0.5,1+bonusPct/100);
  const trackSynergy=p?.startTrack&&o?.track===p.startTrack?1.08:1.0;
- return Math.floor(o.rate*(1+(p.lovers?.length?hasPair(5):0)/100)*themeMult*genderMult*trackSynergy)
+ const earlyBoost=(p?.day||1)<=10?1.45:((p?.day||1)<=15?1.25:1.0);
+ return Math.floor(o.rate*(1+(p.lovers?.length?hasPair(5):0)/100)*themeMult*genderMult*trackSynergy*earlyBoost)
 }
 function currentOffers() {
   if (noWork() || p.done || p.ev === "jail") return [];
@@ -433,6 +434,7 @@ function drawDM() {
             : (kindLabel(selected) ? kindLabel(selected) + " · " : "") + "❤️ −" + energyCost + " · ⚠️ +" + selected.risk + "%" + extraStat) +
         "</small><div>" +
         (invite?button("พักไว้","clientNotice()"):"")+
+        button("🏃 ถอยหนี", "clientNotice()") +
         button("ไม่รับ", "answerDM(" + selected.id + "," + p.day + ",false)") +
         button(
           "✓ รับงาน",

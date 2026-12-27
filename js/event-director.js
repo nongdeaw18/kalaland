@@ -340,6 +340,20 @@
     if (player?.startTrack && player?.secretConns?.[player.startTrack]) {
       g += 22;
     }
+    // Early-game progression curve: Days 1-15 smooth & rewarding, Day 16+ special events intensify
+    const pDay = Number(player?.day || 1);
+    if (pDay <= 12) {
+      g += 32;
+      b = Math.max(4, Math.round(b * 0.45));
+      u = Math.max(4, Math.round(u * 0.45));
+    } else if (pDay <= 15) {
+      g += 12;
+      b = Math.max(6, Math.round(b * 0.75));
+    } else {
+      const ramp = Math.min(26, Math.round((pDay - 15) * 1.1));
+      u += Math.round(ramp * 0.7);
+      b += Math.round(ramp * 0.55);
+    }
 
     // Adaptive Director adjustments
     if (effectiveMode === "adaptive_director" || effectiveMode === "layered_hybrid") {

@@ -397,6 +397,7 @@ function drawBizDM() {
         "%" +
         (pay.tag ? '<br><span class="' + (pay.tone === "support" ? "bizSupportTxt" : pay.tone === "enemy" ? "bizEnemyTxt" : "") + '">' + esc(pay.tag) + "</span>" : "") +
         "</small><div>" +
+        button("🏃 ถอยหนี", "focusedBizOffer=null;drawBizDM()") +
         button("ไม่ทำงาน", "answerBizOffer(" + selected.id + ",false)") +
         button("ทำงาน", "answerBizOffer(" + selected.id + ",true)", p.energy <= (p.loan ? 20 : 10)) +
         "</div>",

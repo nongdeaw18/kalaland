@@ -33,10 +33,15 @@
 .pvpBizPick small{display:block;font-size:11px;color:#cbd5e1}
 
 .pvpSectionLbl{font-size:11.5px;font-weight:800;color:#fde68a;text-shadow:0 1px 4px #000}
-.pvpBubbleGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.pvpFloatBubble{display:flex;align-items:center;gap:7px;text-align:left;padding:7px 8px;border-radius:16px;border:1.5px solid rgba(56,189,248,.6);background:rgba(15,23,42,.9);color:#f8fafc;cursor:pointer;animation:pvpBob 3.2s ease-in-out infinite;box-shadow:0 4px 12px #0007}
+.pvpBubbleGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pvpFloatBubble{display:flex;align-items:center;gap:8px;text-align:left;padding:9px 10px;min-height:54px;border-radius:16px;border:1.5px solid rgba(56,189,248,.6);background:rgba(15,23,42,.9);color:#f8fafc;cursor:pointer;animation:pvpBob 3.2s ease-in-out infinite;box-shadow:0 4px 12px #0007}
 .pvpFloatBubble:disabled{opacity:.42;cursor:not-allowed}
-.pvpFloatBubble img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #38bdf8;flex-shrink:0}
+.pvpFloatBubble img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #38bdf8;flex-shrink:0}
+@media (max-width:420px){
+  .pvpBubbleGrid{gap:9px}
+  .pvpFloatBubble{padding:8px 8px;gap:6px;min-height:52px}
+  .pvpFloatBubble img{width:34px;height:34px}
+}
 .pvpFloatBubble b{display:block;font-size:11.5px;line-height:1.2}
 .pvpFloatBubble small{display:block;font-size:10px;color:#cbd5e1;line-height:1.2;margin-top:1px}
 .pvpFloatBubble em{display:block;font-style:normal;font-size:10px;font-weight:800;color:#fde047;margin-top:2px}

@@ -220,12 +220,14 @@ function hasHighPartner(){
 function dailyDormCost(){
  const dayScale = Math.floor((p.day || 1) / 12) * 350;
  const wealthUpkeep = (p.cash || 0) > 80000 ? Math.round(((p.cash || 0) - 80000) * 0.015) : 0;
- return Math.round(1800+(p.tier-1)*900+(p.unlockedVenue||0)*500+dayScale+wealthUpkeep);
+ const earlyDisc = (p.day || 1) <= 12 ? 0.7 : 1;
+ return Math.round((1800+(p.tier-1)*900+(p.unlockedVenue||0)*500+dayScale+wealthUpkeep)*earlyDisc);
 }
 function dailyPersonalCost(){
  const base = 500+(p.tier-1)*600+(p.unlockedVenue||0)*350;
  const mult = typeof onlyfansPriceMult==="function"?onlyfansPriceMult():1;
- return Math.round(base*mult);
+ const earlyDisc = (p.day || 1) <= 12 ? 0.7 : 1;
+ return Math.round(base*mult*earlyDisc);
 }
 function dailyChildCost(){
  if(!p.singleMom)return 0;

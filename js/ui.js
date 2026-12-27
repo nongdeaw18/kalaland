@@ -1718,7 +1718,7 @@ function checkEarlySugarAndCrunch() {
     openSugarDaddyEvent();
     return;
   }
-  if (p.day >= 4 && !p.loan && (p.cash || 0) >= 6500 && (!p.lastCrunchDay || p.day - p.lastCrunchDay >= 6) && Math.random() < 0.25) {
+  if (p.day >= 14 && !p.loan && (p.cash || 0) >= 6500 && (!p.lastCrunchDay || p.day - p.lastCrunchDay >= 6) && Math.random() < 0.25) {
     triggerCashCrunchEvent();
   }
 }

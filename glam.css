@@ -511,3 +511,20 @@ button.danger{background:linear-gradient(#c53348,#932c42);border-color:#e06878;c
 #dailyNoticeToast .dnFx{display:inline-block;margin-left:1.2cqw;font-size:2.45cqw;font-weight:800;color:#fde047;background:rgba(255,255,255,.1);padding:.2cqw 1.2cqw;border-radius:999px;white-space:nowrap}
 @keyframes dnSlideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes npcPopIn{from{opacity:0;transform:scale(.75) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* Touch-friendly spacing for LINE / Messenger In-App Browsers & Mobile */
+#dmAnswer>div:last-child{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#dmAnswer>div:last-child button{flex:1 1 28%;min-height:42px;padding:8px 6px}
+#cards{display:grid;gap:8px!important}
+#cards button{min-height:44px;padding:10px 12px!important}
+#pageView .services{gap:9px!important}
+#pageView .services button{min-height:44px;padding:10px 8px!important}
+#dock{gap:6px!important;padding-bottom:max(10px,env(safe-area-inset-bottom))!important}
+#dock button{min-height:44px}
+#modal{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#modal #panel>button:not(.close){margin-top:8px;min-height:44px}
+@media (max-width:480px){
+  #workBar{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;padding:6px 8px!important}
+  #workBar button,#workBar select{width:100%!important;min-height:38px!important;margin:0!important}
+  #dailyNoticeToast{top:21cqw}
+}
