@@ -584,6 +584,7 @@
       <button class="tab-btn" data-tab="characterPacks">👗 ชุดตัวละคร & แฟชั่น</button>
       <button class="tab-btn" data-tab="identities">🪪 เลือกตัวละคร</button>
       <button class="tab-btn" data-tab="tracks">🧭 6 หมวดหลัก (แพ้ทาง / เกื้อหนุน)</button>
+      <button class="tab-btn" data-tab="players">👥 จัดการผู้เล่น</button>
       <button class="tab-btn" data-tab="testLab">🧪 ทดสอบระบบ</button>
     </div>
 
@@ -683,6 +684,7 @@
     </div>
   </div>
 
+  <script src="js/firebase-config.js?v=3"></script>
   <script src="js/portraits.js"></script>
   <script src="js/event-director.js?v=1"></script>
   <script src="data/integrity.js"></script>
@@ -1434,6 +1436,30 @@
           renderAll();
         });
         return;
+      } else if (tab === 'players') {
+        catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
+        const plist = state.playersList || [];
+        const cloudCnt = plist.filter(x => x.inCloud).length;
+        const localCnt = plist.filter(x => x.inLocal).length;
+        categories = [
+          { key: '', label: '🌐 ผู้เล่นทั้งหมด', count: plist.length },
+          { key: 'cloud', label: '☁️ ออนไลน์ (Firebase)', count: cloudCnt },
+          { key: 'local', label: '💾 ในเครื่องนี้', count: localCnt }
+        ];
+        const actBox = document.createElement('div');
+        actBox.className = 'summary-box';
+        actBox.style.marginTop = '8px';
+        actBox.innerHTML = `
+          <button type="button" class="primary" id="reloadPlayersBtn" style="width:100%;">🔄 โหลดรายชื่อผู้เล่นล่าสุด</button>
+          <button type="button" class="danger" id="wipeAllPlayersBtn" style="width:100%;margin-top:6px;">🧹 ลบผู้เล่นทั้งหมด</button>
+        `;
+        setTimeout(() => {
+          const rBtn = document.getElementById('reloadPlayersBtn');
+          const wBtn = document.getElementById('wipeAllPlayersBtn');
+          if (rBtn) rBtn.onclick = () => loadAdminPlayers(true);
+          if (wBtn) wBtn.onclick = () => deleteAllPlayers();
+        }, 0);
+        state._playersActBox = actBox;
       } else if (tab === 'testLab') {
         catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
         categories = [
@@ -1492,6 +1518,52 @@
       const listControls = document.getElementById('listControls');
       const levelFilter = document.getElementById('levelFilter');
       container.innerHTML = '';
+
+      if (tab === 'players') {
+        listControls.classList.add('hidden');
+        listTitle.textContent = '📋 2. รายชื่อผู้เล่น (เรียงตามสกอร์)';
+        if (!state._playersLoaded && !state._playersLoading) {
+          loadAdminPlayers(false);
+        }
+        if (state._playersActBox && document.getElementById('categoryList')) {
+          document.getElementById('categoryList').appendChild(state._playersActBox);
+          state._playersActBox = null;
+        }
+        const catFilter = state.activeCategory.players || '';
+        const allP = state.playersList || [];
+        const filtered = catFilter === 'cloud' ? allP.filter(x => x.inCloud) : (catFilter === 'local' ? allP.filter(x => x.inLocal) : allP);
+        countBadge.textContent = filtered.length;
+        if (state._playersLoading) {
+          container.innerHTML = '<div class="summary-box">⏳ กำลังโหลดรายชื่อผู้เล่น...</div>';
+          return;
+        }
+        if (!filtered.length) {
+          container.innerHTML = '<div class="summary-box">ยังไม่มีข้อมูลผู้เล่น กด 🔄 โหลดรายชื่อผู้เล่นล่าสุด</div>';
+          return;
+        }
+        if (!state.selected || state.selected.type !== 'players' || !filtered.some(x => x.key === state.selected.item?.key)) {
+          state.selected = { item: filtered[0], type: 'players' };
+        }
+        filtered.forEach((pl, idx) => {
+          const isSel = state.selected?.type === 'players' && state.selected?.item?.key === pl.key;
+          const row = document.createElement('div');
+          row.className = 'list-item' + (isSel ? ' selected' : '');
+          row.innerHTML = `
+            <div class="list-thumb" style="font-size:15px;font-weight:900;flex-shrink:0;">#${idx + 1}</div>
+            <div class="list-meta">
+              <div class="list-title">${escapeAttr(pl.name)}</div>
+              <div class="list-sub">⭐ ${Number(pl.score || 0).toLocaleString()} PTS · วันที่ ${pl.day || 1} · ${pl.hasPass ? '🔒 มีรหัสผ่าน' : '🔓 ไม่ตั้งรหัส'}</div>
+            </div>
+            <span class="badge ${pl.inCloud ? 'good' : 'info'}" style="flex-shrink:0;">${pl.inCloud ? '☁️' : '💾'}</span>
+          `;
+          row.addEventListener('click', () => {
+            state.selected = { item: pl, type: 'players' };
+            renderAll();
+          });
+          container.appendChild(row);
+        });
+        return;
+      }
 
       if (tab === 'testLab') {
         listControls.classList.add('hidden');
@@ -1655,6 +1727,30 @@
         listTitle.textContent = catKey ? `💍 2. ${getTrackAdminLabel(catKey)}` : '💍 2. ไอเทมเสริมทั้งหมด';
       } else if (tab === 'characterPacks') {
         listTitle.textContent = catKey === 'male' ? '👨 2. ชุดตัวละครชาย' : (catKey === 'female' ? '👩 2. ชุดตัวละครหญิง' : '👗 2. ชุดตัวละครทั้งหมด');
+      } else if (tab === 'players') {
+        catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
+        const plist = state.playersList || [];
+        const cloudCnt = plist.filter(x => x.inCloud).length;
+        const localCnt = plist.filter(x => x.inLocal).length;
+        categories = [
+          { key: '', label: '🌐 ผู้เล่นทั้งหมด', count: plist.length },
+          { key: 'cloud', label: '☁️ ออนไลน์ (Firebase)', count: cloudCnt },
+          { key: 'local', label: '💾 ในเครื่องนี้', count: localCnt }
+        ];
+        const actBox = document.createElement('div');
+        actBox.className = 'summary-box';
+        actBox.style.marginTop = '8px';
+        actBox.innerHTML = `
+          <button type="button" class="primary" id="reloadPlayersBtn" style="width:100%;">🔄 โหลดรายชื่อผู้เล่นล่าสุด</button>
+          <button type="button" class="danger" id="wipeAllPlayersBtn" style="width:100%;margin-top:6px;">🧹 ลบผู้เล่นทั้งหมด</button>
+        `;
+        setTimeout(() => {
+          const rBtn = document.getElementById('reloadPlayersBtn');
+          const wBtn = document.getElementById('wipeAllPlayersBtn');
+          if (rBtn) rBtn.onclick = () => loadAdminPlayers(true);
+          if (wBtn) wBtn.onclick = () => deleteAllPlayers();
+        }, 0);
+        state._playersActBox = actBox;
       } else if (tab === 'testLab') {
         catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
         categories = [
@@ -1712,6 +1808,30 @@
             : `<div class="list-thumb">${item.gender === 'male' ? '👨' : '👩'}</div>`;
           titleText = `ชุดที่ ${item.setNo || 1} · ${item.name || ''}`;
           subText = `${item.gender === 'male' ? '👨 ชาย' : '👩 หญิง'} · ${(item.outfits || []).length} เสื้อผ้า · ${item.syncToShop !== false && !item.isBuiltin ? '🛒 ซิงก์ร้านค้า' : 'พื้นฐาน'}`;
+      } else if (tab === 'players') {
+        catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
+        const plist = state.playersList || [];
+        const cloudCnt = plist.filter(x => x.inCloud).length;
+        const localCnt = plist.filter(x => x.inLocal).length;
+        categories = [
+          { key: '', label: '🌐 ผู้เล่นทั้งหมด', count: plist.length },
+          { key: 'cloud', label: '☁️ ออนไลน์ (Firebase)', count: cloudCnt },
+          { key: 'local', label: '💾 ในเครื่องนี้', count: localCnt }
+        ];
+        const actBox = document.createElement('div');
+        actBox.className = 'summary-box';
+        actBox.style.marginTop = '8px';
+        actBox.innerHTML = `
+          <button type="button" class="primary" id="reloadPlayersBtn" style="width:100%;">🔄 โหลดรายชื่อผู้เล่นล่าสุด</button>
+          <button type="button" class="danger" id="wipeAllPlayersBtn" style="width:100%;margin-top:6px;">🧹 ลบผู้เล่นทั้งหมด</button>
+        `;
+        setTimeout(() => {
+          const rBtn = document.getElementById('reloadPlayersBtn');
+          const wBtn = document.getElementById('wipeAllPlayersBtn');
+          if (rBtn) rBtn.onclick = () => loadAdminPlayers(true);
+          if (wBtn) wBtn.onclick = () => deleteAllPlayers();
+        }, 0);
+        state._playersActBox = actBox;
       } else if (tab === 'testLab') {
         catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
         categories = [
@@ -2596,6 +2716,38 @@
           state.selected = null;
           persistAdminState(); renderAll();
         });
+      } else if (type === 'players') {
+        const pl = item;
+        container.innerHTML = `
+          <div class="summary-box" style="display:grid;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div>
+                <h3 style="margin:0;font-size:18px;">👤 ${escapeAttr(pl.name)}</h3>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+                  แหล่งข้อมูล: ${pl.inCloud ? '☁️ Firebase ออนไลน์' : ''}${pl.inCloud && pl.inLocal ? ' + ' : ''}${pl.inLocal ? '💾 ในเครื่องนี้' : ''}
+                </div>
+              </div>
+              <span class="badge good" style="font-size:14px;padding:6px 12px;">⭐ ${Number(pl.score || 0).toLocaleString()} PTS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:13px;">
+              <div class="summary-box"><strong>🔑 สถานะรหัสผ่าน</strong><br><span style="color:${pl.hasPass ? '#fde047' : '#94a3b8'};">${pl.hasPass ? 'ตั้งรหัสผ่านไว้ (เข้ารหัส PBKDF2)' : 'ไม่ได้ตั้งรหัสผ่าน (เข้าด้วยชื่อได้เลย)'}</span></div>
+              <div class="summary-box"><strong>🏅 ฉายาปัจจุบัน</strong><br><span>${escapeAttr(pl.title || 'มือใหม่หัดเดิน')}</span></div>
+              <div class="summary-box"><strong>📅 วันที่เล่นถึง</strong><br><span>วันที่ ${pl.day || 1}</span></div>
+              <div class="summary-box"><strong>💰 เงินสดล่าสุด</strong><br><span>${pl.cash !== null && pl.cash !== undefined ? Number(pl.cash).toLocaleString() + ' KU¥' : '—'}</span></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              ${pl.hasPass ? '<button type="button" class="warn" id="resetPassPlayerBtn">🔑 ล้างรหัสผ่านผู้เล่นนี้</button>' : ''}
+              <button type="button" class="danger" id="deleteOnePlayerBtn">🗑️ ลบผู้เล่นนี้</button>
+              <button type="button" class="primary" id="refreshPlayersDetailBtn">🔄 รีเฟรชรายชื่อ</button>
+            </div>
+          </div>
+        `;
+        const delBtn = container.querySelector('#deleteOnePlayerBtn');
+        const rstBtn = container.querySelector('#resetPassPlayerBtn');
+        const refBtn = container.querySelector('#refreshPlayersDetailBtn');
+        if (delBtn) delBtn.onclick = () => deleteSinglePlayer(pl);
+        if (rstBtn) rstBtn.onclick = () => resetSinglePlayerPass(pl);
+        if (refBtn) refBtn.onclick = () => loadAdminPlayers(true);
       } else if (type === 'testLab') {
         const tc = item;
         const testUrl = 'index.html?test=' + encodeURIComponent(tc.id) + '&ts=' + Date.now();
@@ -3022,6 +3174,30 @@
         state.characterPacks.push(newPk);
         state.selected = { item: newPk, type: 'characterPacks' };
         persistAdminState(); renderAll();
+      } else if (tab === 'players') {
+        catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
+        const plist = state.playersList || [];
+        const cloudCnt = plist.filter(x => x.inCloud).length;
+        const localCnt = plist.filter(x => x.inLocal).length;
+        categories = [
+          { key: '', label: '🌐 ผู้เล่นทั้งหมด', count: plist.length },
+          { key: 'cloud', label: '☁️ ออนไลน์ (Firebase)', count: cloudCnt },
+          { key: 'local', label: '💾 ในเครื่องนี้', count: localCnt }
+        ];
+        const actBox = document.createElement('div');
+        actBox.className = 'summary-box';
+        actBox.style.marginTop = '8px';
+        actBox.innerHTML = `
+          <button type="button" class="primary" id="reloadPlayersBtn" style="width:100%;">🔄 โหลดรายชื่อผู้เล่นล่าสุด</button>
+          <button type="button" class="danger" id="wipeAllPlayersBtn" style="width:100%;margin-top:6px;">🧹 ลบผู้เล่นทั้งหมด</button>
+        `;
+        setTimeout(() => {
+          const rBtn = document.getElementById('reloadPlayersBtn');
+          const wBtn = document.getElementById('wipeAllPlayersBtn');
+          if (rBtn) rBtn.onclick = () => loadAdminPlayers(true);
+          if (wBtn) wBtn.onclick = () => deleteAllPlayers();
+        }, 0);
+        state._playersActBox = actBox;
       } else if (tab === 'testLab') {
         catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
         categories = [
@@ -3100,6 +3276,30 @@
       } else if (tab === 'eventDirector') {
         state.eventDirector.manualNonce = (state.eventDirector.manualNonce || 0) + 1;
         persistAdminState(); renderAll();
+      } else if (tab === 'players') {
+        catTitle.textContent = '👥 1. แหล่งข้อมูลผู้เล่น';
+        const plist = state.playersList || [];
+        const cloudCnt = plist.filter(x => x.inCloud).length;
+        const localCnt = plist.filter(x => x.inLocal).length;
+        categories = [
+          { key: '', label: '🌐 ผู้เล่นทั้งหมด', count: plist.length },
+          { key: 'cloud', label: '☁️ ออนไลน์ (Firebase)', count: cloudCnt },
+          { key: 'local', label: '💾 ในเครื่องนี้', count: localCnt }
+        ];
+        const actBox = document.createElement('div');
+        actBox.className = 'summary-box';
+        actBox.style.marginTop = '8px';
+        actBox.innerHTML = `
+          <button type="button" class="primary" id="reloadPlayersBtn" style="width:100%;">🔄 โหลดรายชื่อผู้เล่นล่าสุด</button>
+          <button type="button" class="danger" id="wipeAllPlayersBtn" style="width:100%;margin-top:6px;">🧹 ลบผู้เล่นทั้งหมด</button>
+        `;
+        setTimeout(() => {
+          const rBtn = document.getElementById('reloadPlayersBtn');
+          const wBtn = document.getElementById('wipeAllPlayersBtn');
+          if (rBtn) rBtn.onclick = () => loadAdminPlayers(true);
+          if (wBtn) wBtn.onclick = () => deleteAllPlayers();
+        }, 0);
+        state._playersActBox = actBox;
       } else if (tab === 'testLab') {
         catTitle.textContent = '🧪 1. หมวดหมู่ทดสอบ';
         categories = [
@@ -3236,6 +3436,149 @@
       a.click();
     });
 
+    function adminRtdbBase() {
+      if (typeof FIREBASE === 'undefined' || !FIREBASE?.databaseURL) return '';
+      return FIREBASE.databaseURL.replace(/\/$/, '') + (FIREBASE.namespace || '');
+    }
+    function adminPlayerKey(name) {
+      return encodeURIComponent(String(name || '').normalize('NFC').toLowerCase().replace(/[.#$\[\]/]/g, '_'));
+    }
+    async function loadAdminPlayers(force = false) {
+      if (state._playersLoading) return;
+      state._playersLoading = true;
+      if (force) renderAll();
+      const map = new Map();
+      const upsert = (name, patch) => {
+        if (!name) return;
+        const k = name.normalize('NFC').toLowerCase();
+        const prev = map.get(k) || { key: k, rtdbKey: adminPlayerKey(name), name, score: 0, day: 1, cash: null, title: '', hasPass: false, inCloud: false, inLocal: false };
+        const merged = {
+          ...prev,
+          ...patch,
+          score: Math.max(Number(prev.score || 0), Number(patch.score || 0)),
+          day: Math.max(Number(prev.day || 1), Number(patch.day || 1)),
+          hasPass: !!(prev.hasPass || patch.hasPass),
+          inCloud: !!(prev.inCloud || patch.inCloud),
+          inLocal: !!(prev.inLocal || patch.inLocal),
+          title: patch.title || prev.title,
+          cash: patch.cash !== undefined && patch.cash !== null ? patch.cash : prev.cash
+        };
+        map.set(k, merged);
+      };
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const lk = localStorage.key(i);
+          if (lk && lk.startsWith('KalalandLocal:') && lk.endsWith(':save')) {
+            const raw = JSON.parse(localStorage.getItem(lk) || 'null');
+            if (raw && raw.name) {
+              const idPrefix = lk.slice(0, -5);
+              const hasLocalHash = !!localStorage.getItem(idPrefix + ':hash');
+              const estScore = Math.round((Math.max(0, Number(raw.cash || 0)) / 500) + (Number(raw.day || 1) * 25));
+              upsert(raw.name, { day: raw.day || 1, cash: raw.cash, score: estScore, title: raw.pvpTitle || raw.pvp?.title || '', hasPass: hasLocalHash, inLocal: true, localSaveKey: lk });
+            }
+          }
+        }
+        const dmBoard = JSON.parse(localStorage.dmBoard || '[]');
+        if (Array.isArray(dmBoard)) {
+          dmBoard.forEach(r => { if (r && r.name) upsert(r.name, { score: Number(r.points || 0), title: r.rank || '', inLocal: true }); });
+        }
+      } catch {}
+      const base = adminRtdbBase();
+      if (base) {
+        try {
+          const [pRes, lbRes] = await Promise.all([
+            fetch(base + '/players.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) }),
+            fetch(base + '/leaderboard.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+          ]);
+          if (pRes.ok) {
+            const pObj = await pRes.json();
+            if (pObj && typeof pObj === 'object') {
+              for (const [rk, rec] of Object.entries(pObj)) {
+                if (!rec || typeof rec !== 'object') continue;
+                let parsed = null;
+                try { parsed = typeof rec.data === 'string' ? JSON.parse(rec.data) : rec.data; } catch {}
+                const nm = rec.name || parsed?.name || decodeURIComponent(rk);
+                const estScore = parsed ? Math.round((Math.max(0, Number(parsed.cash || 0)) / 500) + (Number(parsed.day || 1) * 25)) : 0;
+                upsert(nm, { rtdbKey: rk, day: parsed?.day || 1, cash: parsed?.cash ?? null, score: estScore, title: parsed?.pvpTitle || parsed?.pvp?.title || '', hasPass: !!rec.passHash, inCloud: true });
+              }
+            }
+          }
+          if (lbRes.ok) {
+            const lbObj = await lbRes.json();
+            if (lbObj && typeof lbObj === 'object') {
+              for (const [rk, rec] of Object.entries(lbObj)) {
+                if (!rec || typeof rec !== 'object' || !rec.name) continue;
+                upsert(rec.name, { rtdbKey: rk, score: Number(rec.score || 0), day: rec.day || 1, title: rec.title || '', inCloud: true });
+              }
+            }
+          }
+        } catch {}
+      }
+      state.playersList = [...map.values()].sort((a, b) => (b.score || 0) - (a.score || 0));
+      state._playersLoaded = true;
+      state._playersLoading = false;
+      renderAll();
+    }
+    async function deleteSinglePlayer(pl) {
+      if (!pl || !confirm('ยืนยันลบผู้เล่น "' + pl.name + '" ออกจากระบบ (ทั้งออนไลน์และในเครื่อง)?')) return;
+      const base = adminRtdbBase();
+      if (base) {
+        const rk = pl.rtdbKey || adminPlayerKey(pl.name);
+        await Promise.allSettled([
+          fetch(base + '/players/' + rk + '.json', { method: 'DELETE' }),
+          fetch(base + '/leaderboard/' + rk + '.json', { method: 'DELETE' })
+        ]);
+      }
+      try {
+        const pfx = 'KalalandLocal:' + pl.name.normalize('NFC').toLowerCase();
+        localStorage.removeItem(pfx + ':save');
+        localStorage.removeItem(pfx + ':hash');
+        localStorage.removeItem(pfx + ':salt');
+        const dmBoard = JSON.parse(localStorage.dmBoard || '[]').filter(r => r && r.name !== pl.name);
+        localStorage.dmBoard = JSON.stringify(dmBoard);
+      } catch {}
+      state.selected = null;
+      await loadAdminPlayers(true);
+    }
+    async function resetSinglePlayerPass(pl) {
+      if (!pl || !confirm('ล้างรหัสผ่านของผู้เล่น "' + pl.name + '" เพื่อให้เข้าเล่นได้โดยไม่ต้องใส่รหัสผ่านใช่ไหม?')) return;
+      const base = adminRtdbBase();
+      if (base) {
+        const rk = pl.rtdbKey || adminPlayerKey(pl.name);
+        await fetch(base + '/players/' + rk + '.json', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passHash: '', salt: '' })
+        }).catch(() => {});
+      }
+      try {
+        const pfx = 'KalalandLocal:' + pl.name.normalize('NFC').toLowerCase();
+        localStorage.removeItem(pfx + ':hash');
+        localStorage.removeItem(pfx + ':salt');
+      } catch {}
+      await loadAdminPlayers(true);
+    }
+    async function deleteAllPlayers() {
+      if (!confirm('⚠️ ยืนยันลบข้อมูลผู้เล่น "ทั้งหมด" (ทั้ง Firebase ออนไลน์และในเครื่องนี้)? การกระทำนี้ย้อนกลับไม่ได้!')) return;
+      const base = adminRtdbBase();
+      if (base) {
+        await Promise.allSettled([
+          fetch(base + '/players.json', { method: 'DELETE' }),
+          fetch(base + '/leaderboard.json', { method: 'DELETE' })
+        ]);
+      }
+      try {
+        const keysToDel = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const lk = localStorage.key(i);
+          if (lk && lk.startsWith('KalalandLocal:')) keysToDel.push(lk);
+        }
+        keysToDel.forEach(k => localStorage.removeItem(k));
+        localStorage.removeItem('dmBoard');
+      } catch {}
+      state.selected = null;
+      await loadAdminPlayers(true);
+    }
     loadData();
   </script>
 </body>

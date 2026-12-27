@@ -2099,5 +2099,62 @@ function runAdminTestCase(id) {
       break;
   }
 }
+// Universal confirmation overlay for all 2-column NPC cards (.pvpFloatBubble) outside PvP
+function openCardActionConfirm(btn) {
+  const existing = document.getElementById("cardConfirmOverlay");
+  if (existing) existing.remove();
+  const img = btn.querySelector("img")?.getAttribute("src") || "";
+  const title = btn.querySelector("b")?.textContent?.trim() || "ยืนยันการเลือก";
+  const desc = btn.querySelector("small")?.textContent?.trim() || "";
+  const price = btn.querySelector("em")?.textContent?.trim() || "";
+  const actAttr = btn.getAttribute("onclick") || "";
+  let yesLabel = "✓ ยืนยัน / ทำเลย";
+  if (/buy|accountHelp|buyBodyguard|buySecret|buyLawyer|buyRisk|careBuy/i.test(actAttr)) yesLabel = "✓ ซื้อ / จ้างเลย";
+  else if (/severSecret/i.test(actAttr)) yesLabel = "✓ ยืนยันตัดขาด";
+  else if (/onlyfansSubscribe/i.test(actAttr)) yesLabel = "✓ เปิดช่องเลย";
+  else if (/learn/i.test(actAttr)) yesLabel = "✓ เรียน / ทำกิจกรรม";
+  else if (/runClinic|runGym/i.test(actAttr)) yesLabel = "✓ ทำรายการนี้";
+
+  const ov = document.createElement("div");
+  ov.id = "cardConfirmOverlay";
+  ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(4,8,20,.78);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);";
+  ov.innerHTML =
+    '<div style="width:100%;max-width:360px;background:linear-gradient(160deg,#131f3b,#0a1024);border:2px solid #fde047;border-radius:18px;padding:16px;box-shadow:0 16px 40px #000c;color:#f8fafc;display:flex;flex-direction:column;gap:12px;">' +
+      '<div style="display:flex;align-items:center;gap:12px;">' +
+        (img ? '<img src="' + esc(img) + '" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2.5px solid #fde047;flex-shrink:0;">' : '') +
+        '<div style="min-width:0;text-align:left;">' +
+          '<strong style="display:block;font-size:15px;color:#fde68a;line-height:1.25;">' + esc(title) + '</strong>' +
+          (price ? '<div style="font-size:13px;font-weight:800;color:#4ade80;margin-top:3px;">' + esc(price) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      (desc ? '<div style="background:rgba(30,41,59,.8);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.45;color:#e2e8f0;text-align:left;">💬 ' + esc(desc) + '</div>' : '') +
+      '<div style="display:flex;gap:10px;">' +
+        '<button type="button" id="ccNoBtn" style="flex:1;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:#1e293b;color:#f8fafc;font-weight:800;font-size:13.5px;cursor:pointer;">✕ ไม่ทำ</button>' +
+        '<button type="button" id="ccYesBtn" style="flex:1;min-height:44px;border-radius:12px;border:1.5px solid #fef08a;background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827;font-weight:900;font-size:13.5px;cursor:pointer;">' + yesLabel + '</button>' +
+      '</div>' +
+    '</div>';
+  ov.addEventListener("click", (ev) => { if (ev.target === ov) ov.remove(); });
+  document.body.appendChild(ov);
+  ov.querySelector("#ccNoBtn").onclick = () => ov.remove();
+  ov.querySelector("#ccYesBtn").onclick = () => {
+    ov.remove();
+    btn.dataset.confirmedOnce = "1";
+    btn.click();
+  };
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target?.closest?.("button.pvpFloatBubble");
+  if (!btn || btn.disabled) return;
+  if (btn.closest("#ring")) return; // PvP has its own confirmation modal
+  const act = btn.getAttribute("onclick") || "";
+  if (/previewAcquireBiz|lawInfo|riskBrokerModal|openSeverSecretModal/.test(act)) return; // Already opens a detail/preview screen
+  if (btn.dataset.confirmedOnce === "1") {
+    delete btn.dataset.confirmedOnce;
+    return;
+  }
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  openCardActionConfirm(btn);
+}, true);
 ensureDailyNotices();
 init();
